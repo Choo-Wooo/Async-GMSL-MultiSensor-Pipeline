@@ -1,0 +1,29 @@
+# Assignment PDFs and local planning notes (never push to git)
+*.pdf
+docs/INTEGRATED_DESIGN.md
+
+# Build & CMake
+build/
+out/
+CMakeUserPresets.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Runtime / recordings / temp
+*.part/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.h264
+*.yuv
+
+# IDE / OS
+.vscode/.cache/
+.DS_Store
+Thumbs.db
