@@ -1,0 +1,35 @@
+{
+  "collector_id": "sv-01",
+  "out": "out",
+  "idle": false,
+  "segment_sec": 180,
+  "codec": "x264",
+  "queue_depth": 3,
+  "pool_slots": 8,
+  "storage_capacity": 64,
+  "min_free_bytes": 67108864,
+  "prefetch_ms": 250,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 25,
+    "fps_den": 1,
+    "x264_threads": 1,
+    "opencv_threads": 0,
+    "crf": 23
+  },
+  "sources": [
+    {"type": "synthetic"},
+    {"type": "synthetic"},
+    {"type": "synthetic"}
+  ],
+  "sensor": {"type": "simulated", "seed": 42},
+  "sensor_hz": 10,
+  "network": {
+    "enabled": true,
+    "http_url": "http://127.0.0.1:8000/status",
+    "mqtt_host": "127.0.0.1",
+    "mqtt_port": 1883,
+    "tls": {"ca_file": "", "cert_file": "", "key_file": ""}
+  }
+}
