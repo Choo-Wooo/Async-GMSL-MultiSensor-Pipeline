@@ -73,7 +73,13 @@ public:
                     ended_ = true;
                     return Eof{};
                 }
-                if (!open() || !capture_.grab()) return SourceError{"Cannot restart video file"};
+                // Prefer seeking to frame 0 so the FFmpeg demuxer and decoder
+                // thread pool stay alive across loops; fall back to reopen for
+                // non-seekable containers.
+                if (!(capture_.set(cv::CAP_PROP_POS_FRAMES, 0) && capture_.grab()) &&
+                    !(open() && capture_.grab())) {
+                    return SourceError{"Cannot restart video file"};
+                }
                 ++epoch_;
                 sequence_ = 0;
             }

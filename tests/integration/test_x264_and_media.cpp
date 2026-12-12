@@ -479,6 +479,52 @@ TEST_F(FileSourceIntegration, WithoutLoopEndsWithEof) {
     EXPECT_TRUE(std::holds_alternative<sv::Eof>(results.back()));
 }
 
+TEST_F(FileSourceIntegration, LoopRewindPreservesFrameZeroPixelsAcrossEpochs) {
+    SV_SPEC("REQ-3.1", "INV-6", "파일 소스 반복 되감기가 전 에포크에서 프레임 0 픽셀을 보존하고 재오픈 지연을 피함",
+            "바코드가 그려진 10프레임 MJPG AVI와 loop=true 파일 소스",
+            "6회전(60 tick) 동안 슬롯을 즉시 반납하며 연속 읽고 경계 읽기 지연과 프레임 0 바이트를 비교",
+            "모든 에포크에서 프레임 0 픽셀과 바코드가 동일하며 source_epoch·source_seq가 정확히 갱신됨");
+    std::unique_ptr<sv::IVideoSource> source;
+    ASSERT_NO_THROW(source = sv::make_file_source(video_, sv::FileSourceConfig{video_path_, true, false}));
+    ASSERT_TRUE(source);
+
+    constexpr std::uint64_t kTotalTicks = 60;
+    const sv::TimePoint t0 = clock_.now() + 2s;
+    std::vector<std::uint8_t> frame0_bytes;
+    double max_wrap_ms = 0.0;
+    for (std::uint64_t tick = 0; tick < kTotalTicks; ++tick) {
+        const auto start = std::chrono::steady_clock::now();
+        const sv::VideoRequest request{std::size_t{0}, tick, t0,
+                                       t0 + sv::Nanoseconds(static_cast<std::int64_t>(tick) * kPeriodNs),
+                                       sv::Nanoseconds(kPeriodNs), pool_, clock_, stop_};
+        sv::ReadVideo res = source->read(request);
+        const double elapsed_ms =
+            std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+        if (tick > 0 && tick % kFrames == 0) {
+            max_wrap_ms = std::max(max_wrap_ms, elapsed_ms);
+        }
+        ASSERT_TRUE(std::holds_alternative<sv::PreparedFrame>(res)) << "tick " << tick;
+        const auto& frame = std::get<sv::PreparedFrame>(res);
+        EXPECT_EQ(frame.info.source_epoch, tick / kFrames);
+        EXPECT_EQ(frame.info.source_seq, tick % kFrames);
+        ASSERT_TRUE(frame.lease);
+        const auto decoded = sv_it::decode_barcode(frame.lease->data(), 320, 320, 240);
+        ASSERT_EQ(decoded.status, sv_it::BarcodeStatus::Ok) << sv_it::to_string(decoded.status);
+        EXPECT_EQ(decoded.payload, (sv_it::BarcodePayload{0, static_cast<std::uint32_t>(tick % kFrames), 0}));
+        if (tick % kFrames == 0) {
+            std::vector<std::uint8_t> current(frame.lease->data(), frame.lease->data() + frame.lease->size());
+            if (frame0_bytes.empty()) {
+                frame0_bytes = std::move(current);
+            } else {
+                EXPECT_EQ(current, frame0_bytes) << "epoch " << (tick / kFrames) << " frame 0 differed";
+            }
+        }
+    }
+    SV_METRIC("epochs_verified", kTotalTicks / kFrames);
+    SV_METRIC("max_wrap_ms", max_wrap_ms);
+    EXPECT_EQ(pool_.available(), pool_.capacity());
+}
+
 // ============================================================ media session
 
 // Three file channels + CSV sensor + real x264 + SegmentWriter, D = 1 s. The
