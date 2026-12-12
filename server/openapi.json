@@ -1,0 +1,895 @@
+{
+  "components": {
+    "schemas": {
+      "ChannelStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "encoded_fps": {
+            "title": "Encoded Fps",
+            "type": "number"
+          },
+          "fps": {
+            "title": "Fps",
+            "type": "number"
+          },
+          "id": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Id",
+            "type": "integer"
+          },
+          "queue_length": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Queue Length",
+            "type": "integer"
+          },
+          "source_epoch": {
+            "default": 0,
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Source Epoch",
+            "type": "integer"
+          },
+          "sync_basis": {
+            "enum": [
+              "simulation",
+              "host_observation",
+              "source_clock",
+              "hardware"
+            ],
+            "title": "Sync Basis",
+            "type": "string"
+          },
+          "written_fps": {
+            "title": "Written Fps",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "fps",
+          "queue_length",
+          "encoded_fps",
+          "written_fps",
+          "sync_basis"
+        ],
+        "title": "ChannelStatus",
+        "type": "object"
+      },
+      "Command": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "enum": [
+              "start",
+              "stop"
+            ],
+            "title": "Command",
+            "type": "string"
+          },
+          "command_id": {
+            "minLength": 1,
+            "title": "Command Id",
+            "type": "string"
+          },
+          "target_boot_seq": {
+            "anyOf": [
+              {
+                "maximum": 1.8446744073709552e+19,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Boot Seq"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "title": "Command",
+        "type": "object"
+      },
+      "CommandReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "minLength": 1,
+            "title": "Command Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id"
+        ],
+        "title": "CommandReceipt",
+        "type": "object"
+      },
+      "Dropped": {
+        "additionalProperties": false,
+        "properties": {
+          "missing": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Missing",
+            "type": "integer"
+          },
+          "offset": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "overload": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Overload",
+            "type": "integer"
+          },
+          "timeout": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Timeout",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "offset",
+          "missing",
+          "timeout",
+          "overload"
+        ],
+        "title": "Dropped",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "SavedFile": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "maximum": 1.8446744073709552e+19,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "path": {
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "segment_id": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Segment Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "run_id",
+          "segment_id",
+          "bytes",
+          "channel"
+        ],
+        "title": "SavedFile",
+        "type": "object"
+      },
+      "SensorStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "acceleration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acceleration"
+          },
+          "age_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age Ms"
+          },
+          "humidity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Humidity"
+          },
+          "temperature": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temperature"
+          }
+        },
+        "required": [
+          "temperature",
+          "humidity",
+          "acceleration",
+          "age_ms"
+        ],
+        "title": "SensorStatus",
+        "type": "object"
+      },
+      "Status": {
+        "additionalProperties": false,
+        "properties": {
+          "boot_seq": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Boot Seq",
+            "type": "integer"
+          },
+          "channel_status": {
+            "items": {
+              "$ref": "#/components/schemas/ChannelStatus"
+            },
+            "title": "Channel Status",
+            "type": "array"
+          },
+          "collector_id": {
+            "minLength": 1,
+            "title": "Collector Id",
+            "type": "string"
+          },
+          "generated_at": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "http_failures": {
+            "default": 0,
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Http Failures",
+            "type": "integer"
+          },
+          "incomplete_segments": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Incomplete Segments",
+            "type": "integer"
+          },
+          "last_command_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Command Id"
+          },
+          "last_command_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Command Result"
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "saved_files": {
+            "items": {
+              "$ref": "#/components/schemas/SavedFile"
+            },
+            "title": "Saved Files",
+            "type": "array"
+          },
+          "schema_version": {
+            "maximum": 1.0,
+            "minimum": 1.0,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "sensor_status": {
+            "$ref": "#/components/schemas/SensorStatus"
+          },
+          "state": {
+            "enum": [
+              "idle",
+              "starting",
+              "running",
+              "stopping",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "status_seq": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Status Seq",
+            "type": "integer"
+          },
+          "sync_status": {
+            "$ref": "#/components/schemas/SyncStatus"
+          },
+          "total_files": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Total Files",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema_version",
+          "collector_id",
+          "boot_seq",
+          "run_id",
+          "status_seq",
+          "state",
+          "generated_at",
+          "channel_status",
+          "sync_status",
+          "sensor_status",
+          "saved_files",
+          "total_files",
+          "incomplete_segments",
+          "last_command_id",
+          "last_command_result",
+          "last_error"
+        ],
+        "title": "Status",
+        "type": "object"
+      },
+      "StatusResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "boot_seq": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Boot Seq",
+            "type": "integer"
+          },
+          "channel_status": {
+            "items": {
+              "$ref": "#/components/schemas/ChannelStatus"
+            },
+            "title": "Channel Status",
+            "type": "array"
+          },
+          "collector_id": {
+            "minLength": 1,
+            "title": "Collector Id",
+            "type": "string"
+          },
+          "generated_at": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+            "title": "Generated At",
+            "type": "string"
+          },
+          "http_failures": {
+            "default": 0,
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Http Failures",
+            "type": "integer"
+          },
+          "incomplete_segments": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Incomplete Segments",
+            "type": "integer"
+          },
+          "last_command_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Command Id"
+          },
+          "last_command_result": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Command Result"
+          },
+          "last_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error"
+          },
+          "last_http_at": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Http At"
+          },
+          "received_at": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+            "title": "Received At",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "saved_files": {
+            "items": {
+              "$ref": "#/components/schemas/SavedFile"
+            },
+            "title": "Saved Files",
+            "type": "array"
+          },
+          "schema_version": {
+            "maximum": 1.0,
+            "minimum": 1.0,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "sensor_status": {
+            "$ref": "#/components/schemas/SensorStatus"
+          },
+          "stale": {
+            "title": "Stale",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "idle",
+              "starting",
+              "running",
+              "stopping",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "status_seq": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Status Seq",
+            "type": "integer"
+          },
+          "sync_status": {
+            "$ref": "#/components/schemas/SyncStatus"
+          },
+          "total_files": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Total Files",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema_version",
+          "collector_id",
+          "boot_seq",
+          "run_id",
+          "status_seq",
+          "state",
+          "generated_at",
+          "channel_status",
+          "sync_status",
+          "sensor_status",
+          "saved_files",
+          "total_files",
+          "incomplete_segments",
+          "last_command_id",
+          "last_command_result",
+          "last_error",
+          "received_at",
+          "last_http_at",
+          "stale"
+        ],
+        "title": "StatusResponse",
+        "type": "object"
+      },
+      "SyncStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "accepted_sets": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Accepted Sets",
+            "type": "integer"
+          },
+          "dropped": {
+            "$ref": "#/components/schemas/Dropped"
+          },
+          "dropped_sets": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Dropped Sets",
+            "type": "integer"
+          },
+          "expected_sets": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Expected Sets",
+            "type": "integer"
+          },
+          "exposure_verified": {
+            "title": "Exposure Verified",
+            "type": "boolean"
+          },
+          "last_valid_time": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Valid Time"
+          },
+          "locked": {
+            "title": "Locked",
+            "type": "boolean"
+          },
+          "max_lateness_ms": {
+            "title": "Max Lateness Ms",
+            "type": "number"
+          },
+          "max_offset_ms": {
+            "title": "Max Offset Ms",
+            "type": "number"
+          },
+          "max_source_age_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Source Age Ms"
+          },
+          "min_prefetch_margin_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Prefetch Margin Ms"
+          },
+          "p99_offset_ms": {
+            "title": "P99 Offset Ms",
+            "type": "number"
+          },
+          "sync_basis": {
+            "enum": [
+              "simulation",
+              "host_observation",
+              "source_clock",
+              "hardware"
+            ],
+            "title": "Sync Basis",
+            "type": "string"
+          },
+          "sync_passed": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Sync Passed",
+            "type": "integer"
+          },
+          "sync_success_rate": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Sync Success Rate",
+            "type": "number"
+          },
+          "written_sets": {
+            "maximum": 1.8446744073709552e+19,
+            "minimum": 0.0,
+            "title": "Written Sets",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "max_offset_ms",
+          "p99_offset_ms",
+          "locked",
+          "exposure_verified",
+          "sync_basis",
+          "expected_sets",
+          "sync_passed",
+          "accepted_sets",
+          "written_sets",
+          "dropped_sets",
+          "dropped",
+          "sync_success_rate",
+          "min_prefetch_margin_ms",
+          "max_lateness_ms",
+          "max_source_age_ms",
+          "last_valid_time"
+        ],
+        "title": "SyncStatus",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "SV Recorder",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/control": {
+      "post": {
+        "operationId": "control_control_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflicting command ID"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Broker did not acknowledge"
+          }
+        },
+        "summary": "Control"
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "health_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/status": {
+      "get": {
+        "operationId": "get_status_status_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "collector_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Collector Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "No status received"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Status"
+      },
+      "post": {
+        "operationId": "post_status_status_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Status"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Post Status Status Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Post Status"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+**
+!CMakeLists.txt
+!include/
+!include/**
+!src/
+!src/**
+**/*.pdf
+**/*.PDF
+**/.git
+**/tests
+**/docs

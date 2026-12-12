@@ -1,0 +1,19 @@
+FROM debian:bookworm-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    cmake ninja-build g++ pkg-config libopencv-dev libx264-dev \
+    libcurl4-openssl-dev libmosquitto-dev nlohmann-json3-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY CMakeLists.txt ./
+COPY include/ include/
+COPY src/ src/
+RUN cmake -S . -B /build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
+    && cmake --build /build --target sv_recorder --parallel 2
+
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates libopencv-videoio406 libopencv-imgproc406 libx264-164 libcurl4 libmosquitto1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /build/sv_recorder /usr/local/bin/
+WORKDIR /recordings
+ENTRYPOINT ["sv_recorder"]
