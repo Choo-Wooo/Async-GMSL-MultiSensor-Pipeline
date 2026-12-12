@@ -1,0 +1,64 @@
+# MediaMTX test feed for ST-08 (RTSP/HLS ingest, disconnect and recovery).
+#
+# Image: bluenviron/mediamtx:1-ffmpeg (ffmpeg is required by runOnInit).
+# Mount read-only at /mediamtx.yml, publish only on loopback, e.g.
+#   docker run -d --name "sv-smoke-$$-mediamtx" \
+#     -v "${REPO_ROOT}/tests/e2e/mediamtx.yml:/mediamtx.yml:ro" \
+#     -p 127.0.0.1::8554 -p 127.0.0.1::8888 -p 127.0.0.1::9997 \
+#     bluenviron/mediamtx:1-ffmpeg
+#
+# The publishers are part of the server configuration (runOnInit) and
+# runOnInitRestart re-launches them whenever they exit, so `docker restart`
+# of the container (the ST-08 outage) brings both feeds back without any
+# action from the test runner: the recovery path is exercised end to end
+# instead of being re-staged by the script.
+#
+# Feeds are synthetic (lavfi), so no sample file has to be mounted; every
+# frame is H.264 baseline-compatible, closed GOP, no B-frames, IDR each 1 s,
+# which matches what NetworkStreamVideoSource must decode in OpenCV/FFmpeg.
+
+logLevel: info
+logDestinations: [stdout]
+
+readTimeout: 10s
+writeTimeout: 10s
+
+api: yes
+apiAddress: :9997
+
+rtsp: yes
+rtspAddress: :8554
+
+hls: yes
+hlsAddress: :8888
+hlsVariant: mpegts
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsAlwaysRemux: yes
+
+rtmp: no
+webrtc: no
+srt: no
+
+paths:
+  # 1080p25 moving test pattern: RTSP rtsp://<host>:<port>/cam0, HLS http://<host>:<port>/cam0/index.m3u8
+  cam0:
+    runOnInit: >-
+      ffmpeg -hide_banner -loglevel warning -re
+      -f lavfi -i testsrc2=size=1920x1080:rate=25
+      -an -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p
+      -g 25 -keyint_min 25 -bf 0 -sc_threshold 0 -b:v 4M
+      -f rtsp -rtsp_transport tcp rtsp://localhost:$RTSP_PORT/$MTX_PATH
+    runOnInitRestart: yes
+
+  # Second, visually different feed so channel swaps are detectable.
+  cam1:
+    runOnInit: >-
+      ffmpeg -hide_banner -loglevel warning -re
+      -f lavfi -i smptehdbars=size=1920x1080:rate=25
+      -f lavfi -i testsrc2=size=320x180:rate=25
+      -filter_complex '[0:v][1:v]overlay=x=mod(t*120\,1600):y=450,format=yuv420p'
+      -an -c:v libx264 -preset ultrafast -tune zerolatency
+      -g 25 -keyint_min 25 -bf 0 -sc_threshold 0 -b:v 4M
+      -f rtsp -rtsp_transport tcp rtsp://localhost:$RTSP_PORT/$MTX_PATH
+    runOnInitRestart: yes
