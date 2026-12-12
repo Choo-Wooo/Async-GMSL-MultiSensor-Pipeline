@@ -11,7 +11,7 @@
 
 ### 1.1 시스템 목적과 범위
 
-본 시스템은 물리적 GMSL(Gigabit Multimedia Serial Link) 프레임 그래버 보드가 없는 환경에서 **3~4채널 1920×1080 (20~30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화·인코딩·분할 저장하고, HTTP/MQTT 기반 원격 관제 및 OpenAPI 상태 서버와 연동하는 소프트웨어 수집 플랫폼이다.
+본 시스템은 물리적 GMSL(Gigabit Multimedia Serial Link) 프레임 그래버 보드가 없는 환경에서 **3–4채널 1920×1080 (20–30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화·인코딩·분할 저장하고, HTTP/MQTT 기반 원격 관제 및 OpenAPI 상태 서버와 연동하는 소프트웨어 수집 플랫폼이다.
 
 - **포함 범위 (In Scope)**
   - C++17 비동기 수집·동기화·인코딩·저장 코어 (`sv_core`, `sv_media`, `sv_bench`, `sv_net`, `sv_recorder`)
@@ -44,7 +44,7 @@
 | **REQ-3.1** | 다중 영상(`File`/`Webcam`/`Network`/`Synthetic`) 및 센서(`CSV`/`Simulated`) 입력 추상화 | `IVideoSource`, `ISensorSource`, `LatestFrameGrabber`, `FileVideoSource`, `CsvSensorSource` | GTest `sv_unit_lsp_contracts`, `sv_integration_media` |
 | **REQ-3.2** | 비동기 Producer–Consumer 파이프라인, `steady_clock`, 채널 간 `<= 2 ms` 동기화 검증·로그·API | `Session`, `TickSchedule`, `FrameSetAssembler`, `SyncMonitor`, `BoundedQueue` | GTest `sv_unit_sync_and_assembler`, `sv_integration_core`, `verify_run.py` |
 | **REQ-3.3** | `libx264` 인코딩, 동기화 검증 후 인코딩, 설정 주기 분할 저장(`std::filesystem`) | `X264Encoder`, `EncodeFanout`, `SegmentClock`, `SegmentWriter` | GTest `sv_integration_media`, `h264_inspect.py`, `ST-04/05/07` |
-| **REQ-3.4** | 20~30초 주기 HTTP POST 상태 전송(`libcurl`), 네트워크 장애 격리 | `StatusReporter`, `HttpCurlClient`, `status_json` | GTest `sv_unit_session_and_controller`, `sv_integration_net`, `ST-10/14` |
+| **REQ-3.4** | 20–30초 주기 HTTP POST 상태 전송(`libcurl`), 네트워크 장애 격리 | `StatusReporter`, `HttpCurlClient`, `status_json` | GTest `sv_unit_session_and_controller`, `sv_integration_net`, `ST-10/14` |
 | **REQ-3.5** | MQTT `video/status` 상태 발행, `video/control` `start`/`stop` 수신, LWT | `MqttMosquittoClient`, `Controller`, `server/app/mqtt_bridge.py` | GTest `sv_unit_gmock_interactions`, `ST-11/15` |
 | **REQ-3.6** | OpenAPI 서버(`POST/GET /status`, `POST /control`) + Docker Compose 연동 | `server/app/main.py`, `schemas.py`, `store.py`, `compose.yaml` | `pytest server/tests` (37/37), `tests/e2e/run_e2e_timeline.py` |
 | **REQ-3.7** | 단위·통합 테스트, 스모크/게이트, 4채널 성능 벤치마크, 문서화 | `tests/`, `tools/gate.sh`, `smoke_test.sh`, `bench_suite.sh`, `gen_gtest_docs.py` | `gate.sh`, `smoke_test.sh --full`, `bench_suite.sh`, `run_gtest_docs.sh` |
@@ -401,7 +401,7 @@ stateDiagram-v2
 | 영역 | 현재 구현 | 상용화 확장 방안 |
 |---|---|---|
 | **하드웨어 동기화** | `IVideoSource` + `SourceTraits` (`clock_domain`, `reference_event` 예약) | GMSL2 Deserializer(MAX9296) FSYNC 트리거 + PTP(IEEE 1588, `ptp4l`/`phc2sys`) 연동 어댑터 추가 → `sync_basis=hardware`, `exposure_verified=true` 자동 승격 |
-| **하드웨어 가속 인코딩** | `IEncoder` (`X264Encoder` CPU) | Jetson `NvVideoEncoder`(V4L2 M2M) 또는 `NVENC` 구현체 추가. CPU 점유율을 1코어 미만으로 낮추고 4~8채널 `H.265` 4K/60fps 실시간 인코딩 지원 |
+| **하드웨어 가속 인코딩** | `IEncoder` (`X264Encoder` CPU) | Jetson `NvVideoEncoder`(V4L2 M2M) 또는 `NVENC` 구현체 추가. CPU 점유율을 1코어 미만으로 낮추고 4–8채널 `H.265` 4K/60fps 실시간 인코딩 지원 |
 | **컨테이너 및 원격 스토리지** | Raw Annex-B `.h264` + 사이드카 CSV + 로컬 ext4 | 구간 완료(`CommitHandler`) 훅에 fMP4/MCAP 패키징 및 비동기 업로더(S3/MinIO, 체크섬 검증·대역폭 제한·로컬 Ring-Buffer 디스크 순환 삭제) 연결 |
 | **보안 및 다중 수집기 관제** | `network.tls` 설정 슬롯 예약, `collector_id` 멀티테넌트 저장소 | mTLS(클라이언트 인증서) + MQTT ACL + API JWT/RBAC 인증, PostgreSQL/TimescaleDB 백엔드 교체 |
 | **운영 관측성 및 복원력** | HTTP/MQTT 상태 JSON, `incomplete_segments` 집계 | Prometheus `/metrics` 노출 + Grafana 대시보드(오프셋 p99, 드롭률, 디스크 잔여 시간 경보), `systemd` Watchdog + A/B 파티션 OTA 업데이트 |

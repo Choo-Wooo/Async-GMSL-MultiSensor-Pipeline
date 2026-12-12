@@ -5,7 +5,7 @@
 ![Gate: Release+ASan+TSan](https://img.shields.io/badge/Gate-Release%20%2B%20ASan%20%2B%20TSan-blue)
 ![4ch 1080p30: 30.000 fps / p99 0.16ms](https://img.shields.io/badge/4ch%201080p30-30.000%20fps%20%7C%20p99%200.16ms-brightgreen)
 
-물리적 GMSL 보드 없이 **3~4채널 1920×1080 (20~30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화(`<= 2 ms`)·`libx264` 인코딩·원자적 구간 분할 저장하고, HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
+물리적 GMSL 보드 없이 **3–4채널 1920×1080 (20–30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화(`<= 2 ms`)·`libx264` 인코딩·원자적 구간 분할 저장하고, HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
 
 - **시스템 설계 문서**: [docs/design.md](docs/design.md) (아키텍처 구도도, 스레드·동기화·원자적 저장 설계, 디자인 패턴/RAII, ADR, FMEA, 상용화 로드맵)
 - **인터페이스·스키마 계약서**: [docs/CONTRACTS.md](docs/CONTRACTS.md)
@@ -124,11 +124,11 @@ python3 -m unittest tests/tools/test_verifiers.py -v
 | 구분 | 검증 ID | 검증한 기능 및 확인 내용 | 결과 |
 |---|---|---|---|
 | **빌드·정적·새니타이저** | `gate.sh` | Release `159/159`, `shellcheck` 7/7, `clang-tidy` 29 TUs(0 경고), ASan+UBSan `159/159`, Clang TSan `155/155` + 동시성 50회 반복 + 100회 재시작, `SV_CORE_ONLY` `155/155` | **PASS** (180 s) |
-| **CLI·설정·단위/통합** | `ST-01`~`03` | `--validate-only` 정상/오류 종료 코드, 단위·통합 스위트, `server/tests` API 계약 테스트 37/37 | **PASS** |
-| **동기화·분할·단독 디코딩** | `ST-04`~`06` | 3ch·4ch 1080p 합성/파일 입력, 구간 분할(`segment_000~002`), 각 구간 첫 AU `SPS/PPS+IDR`, 오프셋 위반(`>2 ms`)·결손 틱의 세트 단위 드롭 및 빈 영상 구간(`video_empty=true`) 처리 | **PASS** |
-| **센서·백프레셔·I/O 실패** | `ST-07`~`09` | CSV malformed 행 복구 및 오프라인 경계 조인(`D-1/D/D+1`), 느린 인코더/디스크 백프레셔 시 채널 정렬 유지, 쓰기·rename 실패 시 `.part` 비공개 및 이전 구간 보존 | **PASS** |
-| **HTTP·MQTT·OpenAPI E2E** | `ST-10`~`14` | 최초 `404` → 기동 첫 `POST(H0)` 및 25초 주기(`H1`~`H3`), `POST /control` `start/stop` `202`, 동일 `command_id` 멱등/`409` 충돌/`422` 스키마 거부, 역순 `POST /status` `200` 유지, API 다운(`T_recover 18.841 s`) 및 브로커 재시작(`T_recover 4.030 s`) 자동 복구 | **PASS** |
-| **크래시·LWT·정상 종료** | `ST-15`~`16` | `SIGKILL` 직후 브로커 LWT `video/availability` `retained offline` 확인, 재기동 시 잔여 `.part` `incomplete_segments` 집계 보고, `SIGTERM` 정상 드레인 및 종료 코드 0 확인 | **PASS** |
+| **CLI·설정·단위/통합** | `ST-01`–`03` | `--validate-only` 정상/오류 종료 코드, 단위·통합 스위트, `server/tests` API 계약 테스트 37/37 | **PASS** |
+| **동기화·분할·단독 디코딩** | `ST-04`–`06` | 3ch·4ch 1080p 합성/파일 입력, 구간 분할(`segment_000~002`), 각 구간 첫 AU `SPS/PPS+IDR`, 오프셋 위반(`>2 ms`)·결손 틱의 세트 단위 드롭 및 빈 영상 구간(`video_empty=true`) 처리 | **PASS** |
+| **센서·백프레셔·I/O 실패** | `ST-07`–`09` | CSV malformed 행 복구 및 오프라인 경계 조인(`D-1/D/D+1`), 느린 인코더/디스크 백프레셔 시 채널 정렬 유지, 쓰기·rename 실패 시 `.part` 비공개 및 이전 구간 보존 | **PASS** |
+| **HTTP·MQTT·OpenAPI E2E** | `ST-10`–`14` | 최초 `404` → 기동 첫 `POST(H0)` 및 25초 주기(`H1`–`H3`), `POST /control` `start/stop` `202`, 동일 `command_id` 멱등/`409` 충돌/`422` 스키마 거부, 역순 `POST /status` `200` 유지, API 다운(`T_recover 18.841 s`) 및 브로커 재시작(`T_recover 4.030 s`) 자동 복구 | **PASS** |
+| **크래시·LWT·정상 종료** | `ST-15`–`16` | `SIGKILL` 직후 브로커 LWT `video/availability` `retained offline` 확인, 재기동 시 잔여 `.part` `incomplete_segments` 집계 보고, `SIGTERM` 정상 드레인 및 종료 코드 0 확인 | **PASS** |
 
 ---
 
@@ -161,8 +161,8 @@ bash tools/tdd_loop.sh --preset release --filter 'FrameSetAssembler.*'
 | **ASan + UBSan** | GCC 11.4.0 | 13 | 190 | **190** | 0 | 0 | 35.1 s | **GREEN** |
 | **Clang TSan** (`SV_CORE_ONLY`) | Clang 14.0.0 | 10 | 163 | **163** | 0 | 0 | 27.6 s | **GREEN** |
 
-- **요구사항 커버리지**: `REQ-3.1` ~ `REQ-3.7` **7 / 7 COVERED**
-- **불변식 커버리지**: `INV-1` ~ `INV-7` **7 / 7 COVERED**
+- **요구사항 커버리지**: `REQ-3.1`–`REQ-3.7` **7 / 7 COVERED**
+- **불변식 커버리지**: `INV-1`–`INV-7` **7 / 7 COVERED**
 - 190개 전체 케이스의 Given/When/Then 명세, 요구사항 추적표(RTM), 실측 메트릭은 GoogleTest `--gtest_output=json` + `RecordProperty(SV_SPEC / SV_METRIC)`로부터 자동 생성된 [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) 및 [docs/reports/gtest/gtest_summary.json](docs/reports/gtest/gtest_summary.json)에서 확인할 수 있습니다.
 
 ### 3.3 GTest 네이티브 실행 출력 발췌 (LSP 계약 · GMock · 동기화 경계)
@@ -248,10 +248,10 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 
 | 설계 항목 | 채택안 | 채택 근거 (실측 기반) |
 |---|---|---|
-| **실시간 저장 코덱** | **`libx264` (`ultrafast`, `zerolatency`, Annex-B, `x264_threads=1`/ch)** | Raw `YUV420p`는 4채널 기준 250 MB/s 이상 디스크 대역폭이 필요해 장시간 녹화가 불가능하고, CPU `libx265`는 고엔트로피 4채널에서 4코어 포화(189 fps)로 실시간 여유가 부족함. `libx264`는 1.67~2.96코어로 4ch 30fps와 `p99 < 0.16 ms`를 여유 있게 달성. (`x264_threads=2`는 3.215코어로 오버헤드만 증가) |
+| **실시간 저장 코덱** | **`libx264` (`ultrafast`, `zerolatency`, Annex-B, `x264_threads=1`/ch)** | Raw `YUV420p`는 4채널 기준 250 MB/s 이상 디스크 대역폭이 필요해 장시간 녹화가 불가능하고, CPU `libx265`는 고엔트로피 4채널에서 4코어 포화(189 fps)로 실시간 여유가 부족함. `libx264`는 1.67–2.96코어로 4ch 30fps와 `p99 < 0.16 ms`를 여유 있게 달성. (`x264_threads=2`는 3.215코어로 오버헤드만 증가) |
 | **레이트 컨트롤 전략** | **기본 `CRF 23` + 상용 배포 시 `ABR + VBV` 권장** | 검증·품질 기준은 `CRF 23`이 단순하며, 고정 디스크 용량·전송 대역폭 보장이 필요한 차량 배포 환경에서는 `VBV`가 IDR 스파이크를 3배 줄여 가장 예측 가능함 |
 | **프레임 버퍼 포맷** | **캡처 단계 `I420` 선변환 + 고정 `BufferPool` (`pool_slots=8`/ch)** | `BGR24` 대비 메모리 대역폭 50% 절감 및 런타임 동적 할당 0건(`Preloaded` 실행 시 전 구간 RSS 0 KB 변동) |
-| **파일 루프 재생** | **`CAP_PROP_POS_FRAMES=0` 시크 우선 + `open()` 폴백** | FFmpeg 디코더 스레드풀 재생성 스톨(~20 ms → ~7 ms)과 glibc 아레나 단편화를 제거해 4ch 30fps 무손실 달성 |
+| **파일 루프 재생** | **`CAP_PROP_POS_FRAMES=0` 시크 우선 + `open()` 폴백** | FFmpeg 디코더 스레드풀 재생성 스톨(약 20 ms → 약 7 ms)과 glibc 아레나 단편화를 제거해 4ch 30fps 무손실 달성 |
 
 ---
 
