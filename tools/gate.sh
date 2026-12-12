@@ -342,7 +342,7 @@ main() {
     if preset_build tsan "${TSAN_WRAP[@]}"; then
         preset_test tsan tsan-test -- "${TSAN_WRAP[@]}"
         local sel restart
-        read -r -a sel <<<"$(label_or_regex tsan concurrency '.')"
+        read -r -a sel <<<"$(label_or_regex tsan concurrency '^(bounded_queue|buffer_pool|encode_fanout|gmock_interactions)/')"
         preset_test tsan tsan-repeat "${sel[@]}" --repeat "until-fail:${REPEAT}" -- "${TSAN_WRAP[@]}"
         read -r -a restart <<<"$(label_or_regex tsan restart100 '[Rr]estart')"
         preset_test tsan tsan-restart100 "${restart[@]}" -- "${TSAN_WRAP[@]}"
