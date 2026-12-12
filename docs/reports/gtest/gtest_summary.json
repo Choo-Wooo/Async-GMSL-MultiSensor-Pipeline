@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T15:05:14Z",
+  "generated_at": "2026-12-12T17:39:10Z",
   "git": {
-    "commit": "f043ce06ab9e",
+    "commit": "9161de62a753",
     "branch": "main",
-    "dirty": true
+    "dirty": false
   },
   "host": "Linux 6.18.58.1-microsoft-standard-WSL2 · x86_64 · Python 3.10.12",
   "environment": {
@@ -17,19 +17,19 @@
     "release": {
       "label": "Release",
       "files": [
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_integration_bench.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_integration_media.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_integration_net.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.kulYKC/release/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_integration_bench.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_integration_media.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_integration_net.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/release/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_bench",
@@ -46,32 +46,32 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 33252.0,
+      "wall_time_ms": 33383.0,
       "totals": {
         "total": 190,
         "passed": 190,
         "failed": 0,
         "skipped": 0,
         "disabled": 0,
-        "time_ms": 33196.0
+        "time_ms": 33331.0
       }
     },
     "asan": {
       "label": "ASan+UBSan",
       "files": [
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_integration_bench.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_integration_media.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_integration_net.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.kulYKC/asan-ubsan/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_integration_bench.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_integration_media.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_integration_net.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/asan-ubsan/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_bench",
@@ -88,29 +88,29 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 33931.0,
+      "wall_time_ms": 34102.0,
       "totals": {
         "total": 190,
         "passed": 190,
         "failed": 0,
         "skipped": 0,
         "disabled": 0,
-        "time_ms": 33861.0
+        "time_ms": 34034.0
       }
     },
     "tsan": {
       "label": "Clang TSan",
       "files": [
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.kulYKC/tsan/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.j8yDoZ/tsan/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_core",
@@ -124,14 +124,14 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 28109.0,
+      "wall_time_ms": 28237.0,
       "totals": {
         "total": 163,
         "passed": 163,
         "failed": 0,
         "skipped": 0,
         "disabled": 0,
-        "time_ms": 28053.0
+        "time_ms": 28179.0
       }
     }
   },
@@ -935,12 +935,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         }
       }
@@ -969,12 +969,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 36.0,
+          "time_ms": 42.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 53.0,
+          "time_ms": 65.0,
           "failures": []
         }
       }
@@ -998,7 +998,7 @@
       ],
       "inv": [],
       "metrics": {
-        "events_ms": "0.785637"
+        "events_ms": "0.835477"
       },
       "runs": {
         "release": {
@@ -1008,7 +1008,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 39.0,
+          "time_ms": 57.0,
           "failures": []
         }
       }
@@ -1071,17 +1071,17 @@
       ],
       "metrics": {
         "expected_sets": "50",
-        "accepted_sets": "50"
+        "accepted_sets": "49"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2221.0,
+          "time_ms": 2215.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2214.0,
+          "time_ms": 2220.0,
           "failures": []
         }
       }
@@ -1108,12 +1108,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 16.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 26.0,
           "failures": []
         }
       }
@@ -1187,12 +1187,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 16.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 21.0,
+          "time_ms": 29.0,
           "failures": []
         }
       }
@@ -1229,7 +1229,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -1339,7 +1339,7 @@
         "expected_sets": "150",
         "accepted_sets": "148",
         "dropped_missing": "2",
-        "max_offset_ms": "0.1114"
+        "max_offset_ms": "1.37785"
       },
       "runs": {
         "release": {
@@ -1349,12 +1349,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6241.0,
+          "time_ms": 6238.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6239.0,
+          "time_ms": 6240.0,
           "failures": []
         }
       }
@@ -1390,22 +1390,22 @@
         "expected_sets": "150",
         "accepted_sets": "148",
         "dropped_missing": "2",
-        "max_offset_ms": "0.128912"
+        "max_offset_ms": "0.887385"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6217.0,
+          "time_ms": 6215.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6238.0,
+          "time_ms": 6241.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6242.0,
+          "time_ms": 6239.0,
           "failures": []
         }
       }
@@ -1438,8 +1438,8 @@
       "metrics": {
         "dropped_offset": "50",
         "accepted_sets": "100",
-        "max_offset_ms": "8.07983",
-        "p99_offset_ms": "8.04045"
+        "max_offset_ms": "8.10866",
+        "p99_offset_ms": "8.08997"
       },
       "runs": {
         "release": {
@@ -1449,12 +1449,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6232.0,
+          "time_ms": 6226.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6228.0,
+          "time_ms": 6238.0,
           "failures": []
         }
       }
@@ -1485,23 +1485,23 @@
       ],
       "metrics": {
         "sink_stalls": "42",
-        "accepted_sets": "70",
-        "dropped_overload": "30"
+        "accepted_sets": "71",
+        "dropped_overload": "29"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4219.0,
+          "time_ms": 4218.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4231.0,
+          "time_ms": 4228.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4227.0,
+          "time_ms": 4232.0,
           "failures": []
         }
       }
@@ -1536,17 +1536,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3423.0,
+          "time_ms": 3438.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3434.0,
+          "time_ms": 3441.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 3442.0,
+          "time_ms": 3450.0,
           "failures": []
         }
       }
@@ -1579,12 +1579,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 16.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 25.0,
           "failures": []
         }
       }
@@ -1617,12 +1617,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 124.0,
+          "time_ms": 141.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 188.0,
+          "time_ms": 213.0,
           "failures": []
         }
       }
@@ -1657,7 +1657,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         }
       }
@@ -1690,7 +1690,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         }
       }
@@ -1723,7 +1723,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         }
       }
@@ -1756,7 +1756,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         }
       }
@@ -1786,12 +1786,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 184.0,
+          "time_ms": 185.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 185.0,
+          "time_ms": 187.0,
           "failures": []
         }
       }
@@ -1818,7 +1818,7 @@
         "INV-6"
       ],
       "metrics": {
-        "grabber_shutdown_ms": "0.069451"
+        "grabber_shutdown_ms": "0.132655"
       },
       "runs": {
         "release": {
@@ -1828,7 +1828,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 51.0,
+          "time_ms": 53.0,
           "failures": []
         }
       }
@@ -1860,7 +1860,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 27.0,
+          "time_ms": 36.0,
           "failures": []
         }
       }
@@ -1887,12 +1887,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 16.0,
+          "time_ms": 21.0,
           "failures": []
         }
       }
@@ -1919,17 +1919,17 @@
       ],
       "metrics": {
         "epochs_verified": "6",
-        "max_wrap_ms": "0.305737"
+        "max_wrap_ms": "0.384981"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 24.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 46.0,
+          "time_ms": 59.0,
           "failures": []
         }
       }
@@ -1965,17 +1965,17 @@
         "expected_sets": "30",
         "accepted_sets": "30",
         "sensor_rows": "12",
-        "max_offset_ms": "0.084186"
+        "max_offset_ms": "1.73471"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1440.0,
+          "time_ms": 1447.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1479.0,
+          "time_ms": 1472.0,
           "failures": []
         }
       }
@@ -2011,7 +2011,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         }
       }
@@ -2044,7 +2044,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -2080,7 +2080,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 7.0,
           "failures": []
         }
       }
@@ -2113,7 +2113,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -2205,17 +2205,17 @@
         "INV-6"
       ],
       "metrics": {
-        "refused_post_ms": "0.381609"
+        "refused_post_ms": "1.41478"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         }
       }
@@ -2286,12 +2286,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1415.0,
+          "time_ms": 1417.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1420.0,
+          "time_ms": 1418.0,
           "failures": []
         }
       }
@@ -2585,17 +2585,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 276.0,
+          "time_ms": 279.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 301.0,
+          "time_ms": 314.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 293.0,
+          "time_ms": 299.0,
           "failures": []
         }
       }
@@ -2624,17 +2624,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         }
       }
@@ -2663,7 +2663,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
@@ -2673,7 +2673,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         }
       }
@@ -2702,17 +2702,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         }
       }
@@ -2741,7 +2741,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
@@ -2751,7 +2751,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         }
       }
@@ -3168,7 +3168,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "tsan": {
@@ -3400,12 +3400,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         },
         "tsan": {
@@ -3440,7 +3440,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
@@ -3450,7 +3450,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 82.0,
           "failures": []
         }
       }
@@ -3723,7 +3723,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -3758,12 +3758,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -3802,17 +3802,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 68.0,
+          "time_ms": 69.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 73.0,
+          "time_ms": 74.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 74.0,
+          "time_ms": 75.0,
           "failures": []
         }
       }
@@ -3848,7 +3848,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "tsan": {
@@ -3885,12 +3885,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
@@ -4095,7 +4095,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -4295,7 +4295,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -4329,12 +4329,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -4408,7 +4408,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         },
         "tsan": {
@@ -4525,7 +4525,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -4570,7 +4570,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 12.0,
           "failures": []
         }
       }
@@ -4599,7 +4599,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
@@ -4609,7 +4609,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -4638,7 +4638,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
@@ -4648,7 +4648,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         }
       }
@@ -4678,17 +4678,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 7.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 8.0,
           "failures": []
         }
       }
@@ -4727,7 +4727,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -4757,12 +4757,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "tsan": {
@@ -4796,7 +4796,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
@@ -4806,7 +4806,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 4.0,
           "failures": []
         }
       }
@@ -5021,17 +5021,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -5061,7 +5061,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
@@ -5101,17 +5101,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -5141,17 +5141,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -5260,12 +5260,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -5297,17 +5297,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 29.0,
+          "time_ms": 28.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 31.0,
+          "time_ms": 33.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         }
       }
@@ -5336,7 +5336,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         },
         "asan": {
@@ -5377,7 +5377,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "asan": {
@@ -5387,7 +5387,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         }
       }
@@ -5423,7 +5423,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 8.0,
           "failures": []
         },
         "tsan": {
@@ -5494,7 +5494,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
@@ -5573,12 +5573,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 25.0,
+          "time_ms": 26.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 25.0,
+          "time_ms": 26.0,
           "failures": []
         }
       }
@@ -5608,7 +5608,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
@@ -5686,12 +5686,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "tsan": {
@@ -5725,7 +5725,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
@@ -5762,12 +5762,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "tsan": {
@@ -5800,17 +5800,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 34.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 48.0,
+          "time_ms": 54.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 52.0,
+          "time_ms": 59.0,
           "failures": []
         }
       }
@@ -5840,17 +5840,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 86.0,
+          "time_ms": 125.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 252.0,
+          "time_ms": 278.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 254.0,
+          "time_ms": 298.0,
           "failures": []
         }
       }
@@ -6070,12 +6070,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "tsan": {
@@ -6160,7 +6160,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         }
       }
@@ -6195,12 +6195,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -6231,7 +6231,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
@@ -6282,7 +6282,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 14.0,
           "failures": []
         }
       }
@@ -6313,7 +6313,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
@@ -6323,7 +6323,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -6354,7 +6354,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
@@ -6395,7 +6395,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "asan": {
@@ -6436,7 +6436,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
@@ -6477,17 +6477,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         }
       }
@@ -6518,12 +6518,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 11.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 15.0,
           "failures": []
         },
         "tsan": {
@@ -6559,7 +6559,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
@@ -6600,7 +6600,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "asan": {
@@ -6641,12 +6641,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 8.0,
           "failures": []
         },
         "tsan": {
@@ -6687,12 +6687,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -6728,7 +6728,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "tsan": {
@@ -6767,7 +6767,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -7761,12 +7761,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         }
       }

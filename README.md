@@ -1,0 +1,286 @@
+# Async-GMSL-MultiSensor-Pipeline (`sv_recorder`)
+
+![GTest: 190/190 PASS](https://img.shields.io/badge/GTest-190%2F190%20PASS-brightgreen)
+![Smoke E2E: 47/47 PASS](https://img.shields.io/badge/Smoke%20E2E-47%2F47%20PASS-brightgreen)
+![Gate: Release+ASan+TSan](https://img.shields.io/badge/Gate-Release%20%2B%20ASan%20%2B%20TSan-blue)
+![4ch 1080p30: 30.000 fps / p99 0.16ms](https://img.shields.io/badge/4ch%201080p30-30.000%20fps%20%7C%20p99%200.16ms-brightgreen)
+
+물리적 GMSL 보드 없이 **3~4채널 1920×1080 (20~30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화(`<= 2 ms`)·`libx264` 인코딩·원자적 구간 분할 저장하고, HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
+
+- **시스템 설계 문서**: [docs/design.md](docs/design.md) (아키텍처 구도도, 스레드·동기화·원자적 저장 설계, 디자인 패턴/RAII, ADR, FMEA, 상용화 로드맵)
+- **인터페이스·스키마 계약서**: [docs/CONTRACTS.md](docs/CONTRACTS.md)
+- **GTest 자동 생성 테스트 명세서**: [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md)
+- **4채널 성능 벤치마크 리포트**: [docs/reports/perf_report.md](docs/reports/perf_report.md)
+
+---
+
+## 1. 빌드 및 실행 예시
+
+> 권장 환경: **Ubuntu 22.04 LTS** (또는 Windows WSL2 `Ubuntu-22.04`). CMake 프리셋 기본 빌드 경로는 `$HOME/build/sv-recorder/<preset>`(리눅스 ext4)이며, 소스가 공백이 포함된 경로에 있어도 모든 스크립트가 정상 동작합니다.
+
+### 1.1 의존 패키지 설치 (Ubuntu 22.04)
+
+```bash
+sudo apt-get update && sudo apt-get install -y \
+  build-essential clang-14 clang-tidy-14 cmake ninja-build pkg-config \
+  libopencv-dev libx264-dev libx265-dev libcurl4-openssl-dev \
+  libmosquitto-dev nlohmann-json3-dev libgtest-dev libgmock-dev \
+  ffmpeg mosquitto-clients shellcheck stress-ng python3-venv python3-pip
+```
+
+### 1.2 CMake Preset 빌드
+
+```bash
+# 1) Release 빌드 (수집기 + 전체 단위/통합 테스트)
+cmake --preset release
+cmake --build --preset release
+
+# 2) ASan + UBSan 빌드 (메모리·정의되지 않은 동작 검증)
+cmake --preset asan-ubsan
+cmake --build --preset asan-ubsan
+
+# 3) Clang 14 TSan 빌드 (sv_core 동시성 검증, WSL2에서는 setarch -R 권장)
+cmake --preset tsan
+setarch "$(uname -m)" -R cmake --build --preset tsan
+```
+
+### 1.3 수집기 로컬 단독 실행 (4채널 1080p 30fps, 10초 분할 저장)
+
+```bash
+RECORDER="$HOME/build/sv-recorder/release/sv_recorder"
+
+# 합성 4채널(바코드 삽입) + 시뮬레이션 센서 10Hz, 300세트(10초) × 5초 구간 분할
+"$RECORDER" --no-network \
+  --out "$HOME/sv-data/quickstart" \
+  --channels 4 --width 1920 --height 1080 --fps 30 \
+  --segment-sec 5 --max-sets 300 --codec x264
+
+# 독립 검증기로 Annex-B(SPS/PPS+IDR), 바코드, frames/sets/sensors CSV, manifest 일괄 검증
+python3 tools/verify_run.py "$HOME/sv-data/quickstart"/run_* --channels 4
+```
+
+### 1.4 Docker Compose 전체 관제 스택 실행 (FastAPI OpenAPI + Mosquitto + 수집기)
+
+```bash
+# 1) MQTT 브로커 + FastAPI OpenAPI 서버 기동 (고정 포트 지정)
+SV_API_HOST_PORT=8000 SV_BROKER_HOST_PORT=1883 docker compose up -d --build
+
+# 2) 수집기를 대기(--idle) 모드로 기동 (HTTP 25s 보고 + MQTT video/status·video/control 연동)
+"$HOME/build/sv-recorder/release/sv_recorder" \
+  --config config/default_config.json --idle \
+  --out "$HOME/sv-data/live-run" --segment-sec 10 \
+  --http-url http://127.0.0.1:8000/status \
+  --mqtt-host 127.0.0.1 --mqtt-port 1883 &
+
+# 3) REST API로 녹화 시작 / 상태 조회 / 중지 제어
+curl -s http://127.0.0.1:8000/status | python3 -m json.tool
+curl -s -X POST http://127.0.0.1:8000/control \
+  -H 'Content-Type: application/json' \
+  -d '{"command":"start","command_id":"demo-start-1"}'
+sleep 12
+curl -s -X POST http://127.0.0.1:8000/control \
+  -H 'Content-Type: application/json' \
+  -d '{"command":"stop","command_id":"demo-stop-1"}'
+
+# 4) 스택 정리
+docker compose down -v
+```
+
+---
+
+## 2. 시뮬레이션 입력 동기화 검증 & 스모크 테스트
+
+### 2.1 테스트 재현 방법
+
+```bash
+# [1] 테스트 샘플(L/H 1080p30 바코드 영상 + 센서 CSV) 및 Release 빌드 준비
+bash tools/smoke_test.sh --prepare
+
+# [2] 빠른 스모크 테스트 (Docker 불필요, 약 60초)
+bash tools/smoke_test.sh --fast
+
+# [3] 전체 E2E 스모크 테스트 (Docker Compose + API/Broker 장애 복구 + SIGKILL 포함, 약 3분)
+bash tools/smoke_test.sh --full
+
+# [4] 전체 Quality Gate (Release + shellcheck + clang-tidy + ASan+UBSan + Clang TSan 50회/100재시작 + Core-Only, 약 3분)
+bash tools/gate.sh
+
+# [5] 독립 검증기 자체의 반례 TDD (SPS 누락·전 채널 1프레임 밀림 등 22건)
+python3 -m unittest tests/tools/test_verifiers.py -v
+```
+
+### 2.2 시뮬레이션 입력 동기화 검증 원리
+
+단순히 마스터 타이머 시각을 전 채널에 복사하면 오차가 항상 0이 되어 검증이 무의미해집니다. 본 시스템은 다음 3중 검증 체계로 실제 동기화 정합성을 입증합니다.
+
+1. **채널별 독립 게시 시각(`publish_ns`) 측정**: 각 캡처 스레드는 `ready_ns`(선변환 완료)와 분리해 목표 틱 도달 시 `steady_clock::now()`를 독립 샘플링하며, 조립기(`FrameSetAssembler`)는 마감(`target + period/2`) 안에 도착한 전 채널 표본의 `max(publish_ns) - min(publish_ns) <= 2,000,000 ns`를 판정합니다.
+2. **바코드·색인·정답표 삼자 대조 (`tools/verify_run.py`)**: 모든 영상 프레임 좌상단 `(0,0)`에 `[0xB2 | ch(1B) | seq(4B BE) | epoch(1B) | CRC-8(1B)]` 64비트 바코드를 삽입합니다. 녹화 종료 후 독립 검증기가 `.h264`를 실제 `ffmpeg`로 엄격 디코딩하여 바코드 디코딩 결과, `frames.csv`, `sets.csv` 승인 열, 원본 정답표를 삼자 대조합니다.
+3. **반례(Counterexample) TDD 22/22 PASS**: `ffprobe`가 종료 코드 0으로 통과시켜 버리는 `SPS` 제거 스트림이나, 채널 간 상호 비교만으로는 잡히지 않는 "전 채널 동시 1프레임 밀림" 같은 함정 7종을 실제 `ffmpeg`로 합성해 `verify_run.py`가 모두 `FAIL`로 차단함을 선행 검증했습니다.
+
+### 2.3 스모크 테스트 검증 항목 및 실측 결과
+
+최근 실행 리포트: [docs/reports/smoke/90fd0610000f-20261212T145241Z-198763/smoke_report.md](docs/reports/smoke/90fd0610000f-20261212T145241Z-198763/smoke_report.md) (**총 174초, `47 / 47 PASS`, `0 FAIL`, `0 WARN`**)
+
+| 구분 | 검증 ID | 검증한 기능 및 확인 내용 | 결과 |
+|---|---|---|---|
+| **빌드·정적·새니타이저** | `gate.sh` | Release `159/159`, `shellcheck` 7/7, `clang-tidy` 29 TUs(0 경고), ASan+UBSan `159/159`, Clang TSan `155/155` + 동시성 50회 반복 + 100회 재시작, `SV_CORE_ONLY` `155/155` | **PASS** (180 s) |
+| **CLI·설정·단위/통합** | `ST-01`~`03` | `--validate-only` 정상/오류 종료 코드, 단위·통합 스위트, `server/tests` API 계약 테스트 37/37 | **PASS** |
+| **동기화·분할·단독 디코딩** | `ST-04`~`06` | 3ch·4ch 1080p 합성/파일 입력, 구간 분할(`segment_000~002`), 각 구간 첫 AU `SPS/PPS+IDR`, 오프셋 위반(`>2 ms`)·결손 틱의 세트 단위 드롭 및 빈 영상 구간(`video_empty=true`) 처리 | **PASS** |
+| **센서·백프레셔·I/O 실패** | `ST-07`~`09` | CSV malformed 행 복구 및 오프라인 경계 조인(`D-1/D/D+1`), 느린 인코더/디스크 백프레셔 시 채널 정렬 유지, 쓰기·rename 실패 시 `.part` 비공개 및 이전 구간 보존 | **PASS** |
+| **HTTP·MQTT·OpenAPI E2E** | `ST-10`~`14` | 최초 `404` → 기동 첫 `POST(H0)` 및 25초 주기(`H1`~`H3`), `POST /control` `start/stop` `202`, 동일 `command_id` 멱등/`409` 충돌/`422` 스키마 거부, 역순 `POST /status` `200` 유지, API 다운(`T_recover 18.841 s`) 및 브로커 재시작(`T_recover 4.030 s`) 자동 복구 | **PASS** |
+| **크래시·LWT·정상 종료** | `ST-15`~`16` | `SIGKILL` 직후 브로커 LWT `video/availability` `retained offline` 확인, 재기동 시 잔여 `.part` `incomplete_segments` 집계 보고, `SIGTERM` 정상 드레인 및 종료 코드 0 확인 | **PASS** |
+
+---
+
+## 3. GTest 기반 단위·통합 테스트 & Living Documentation
+
+### 3.1 테스트 재현 방법
+
+```bash
+# [1] CTest로 전체 단위·통합 190개 케이스 실행 (Release)
+ctest --preset release --output-on-failure
+
+# [2] 특정 GTest 바이너리만 필터 실행 (예: 동기화·LSP 계약·GMock 상호작용)
+"$HOME/build/sv-recorder/release/tests/unit/sv_unit_sync_and_assembler" \
+  --gtest_filter='FrameSetAssembler.*:SyncMonitor.*'
+"$HOME/build/sv-recorder/release/tests/unit/sv_unit_lsp_contracts"
+"$HOME/build/sv-recorder/release/tests/unit/sv_unit_gmock_interactions"
+
+# [3] Release + ASan+UBSan + Clang TSan 전체 실행 및 Living Documentation 자동 재생성
+bash tools/run_gtest_docs.sh --variants release,asan-ubsan,tsan --strict
+
+# [4] 개발 중 빠른 Red-Green-Refactor TDD 루프 실행
+bash tools/tdd_loop.sh --preset release --filter 'FrameSetAssembler.*'
+```
+
+### 3.2 빌드 변형별 GTest 실행 결과
+
+| 빌드 변형 | 컴파일러 | 테스트 바이너리 | 케이스 | PASS | FAIL | SKIP | 실행 시간 | 판정 |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| **Release** | GCC 11.4.0 | 13 | 190 | **190** | 0 | 0 | 34.4 s | **GREEN** |
+| **ASan + UBSan** | GCC 11.4.0 | 13 | 190 | **190** | 0 | 0 | 35.1 s | **GREEN** |
+| **Clang TSan** (`SV_CORE_ONLY`) | Clang 14.0.0 | 10 | 163 | **163** | 0 | 0 | 27.6 s | **GREEN** |
+
+- **요구사항 커버리지**: `REQ-3.1` ~ `REQ-3.7` **7 / 7 COVERED**
+- **불변식 커버리지**: `INV-1` ~ `INV-7` **7 / 7 COVERED**
+- 190개 전체 케이스의 Given/When/Then 명세, 요구사항 추적표(RTM), 실측 메트릭은 GoogleTest `--gtest_output=json` + `RecordProperty(SV_SPEC / SV_METRIC)`로부터 자동 생성된 [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) 및 [docs/reports/gtest/gtest_summary.json](docs/reports/gtest/gtest_summary.json)에서 확인할 수 있습니다.
+
+### 3.3 GTest 네이티브 실행 출력 발췌 (LSP 계약 · GMock · 동기화 경계)
+
+`TYPED_TEST_SUITE`(인터페이스 LSP 계약 14건), `StrictMock`+`InSequence`(상호작용 순서·예외 격리 5건), `TEST_P`(13종 장애 주입 매트릭스·큐 깊이·저장 경계 실패)를 포함한 실제 GTest 실행 출력입니다.
+
+```text
+[==========] Running 14 tests from 5 test suites.
+[----------] 4 tests from VideoSourceContract/FakeVideoSource
+[       OK ] VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable (0 ms)
+[       OK ] VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick (0 ms)
+[       OK ] VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks (0 ms)
+[       OK ] VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking (0 ms)
+[----------] 4 tests from VideoSourceContract/SyntheticVideoSource
+[       OK ] VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable (0 ms)
+[       OK ] VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick (0 ms)
+[       OK ] VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks (0 ms)
+[       OK ] VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking (0 ms)
+[----------] 2 tests from SensorSourceContract/FakeSensorSource
+[----------] 2 tests from SensorSourceContract/CsvSensorSource
+[----------] 2 tests from SensorSourceContract/SimulatedSensorSource
+[==========] 14 tests from 5 test suites ran. (4 ms total)
+[  PASSED  ] 14 tests.
+
+[==========] Running 5 tests from 4 test suites.
+[       OK ] GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish (68 ms)
+[       OK ] GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures (1 ms)
+[       OK ] GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce (1 ms)
+[       OK ] Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows (4 ms)
+[       OK ] Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows (8 ms)
+[==========] 5 tests from 4 test suites ran. (84 ms total)
+[  PASSED  ] 5 tests.
+```
+
+---
+
+## 4. 4채널 멀티코덱 성능 테스트 및 채택 근거
+
+### 4.1 벤치마크 재현 방법
+
+```bash
+# [1] 샘플 및 Release 바이너리 준비 (최초 1회)
+bash tools/smoke_test.sh --prepare
+
+# [2] 빠른 멀티코덱·부하·소크 벤치마크 (약 4분, 15개 런 + perf_report.md 자동 생성)
+bash tools/bench_suite.sh --profile quick
+
+# [3] (선택) 전체 Must 벤치마크 (3회 반복 중앙값 + 3×20/3×30/4×20/4×30 전 매트릭스 + 30분 소크, 약 2시간 무인 실행)
+bash tools/bench_suite.sh --profile must
+
+# [4] (선택) 오프라인 x264 vs x265 화질/속도/레이트 컨트롤 단독 실행
+bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
+```
+
+### 4.2 수행한 성능 테스트와 실측 결과
+
+전체 원시 데이터 요약 및 위협 요인: [docs/reports/perf_report.md](docs/reports/perf_report.md) (`--profile quick`, **15 / 15 runs `verify_run.py PASS`, `0 INVALID`**)
+
+#### (1) 사전 등록 M4 목표 검증 (4채널 × 1080p × 30 fps, 고엔트로피 H 콘텐츠, `libx264`)
+사전 등록 목표: 채널당 `written_fps >= 29.9`, `dropped_overload == 0`, `sync_success_rate >= 0.99`, `p99 <= 1.0 ms`.
+
+| 입력 모드 | `written_fps` (최저 채널) | `dropped_overload` | `sync_success_rate` | `p99` 오프셋 | CPU 사용량 | 목표 달성 |
+|---|---:|---:|---:|---:|---:|---|
+| **File (`--loop`, 디코딩 포함)** | **30.000 fps** | **0** | **1.000000** | **0.1583 ms** | 2.958 cores (`24.65 core ms/f`) | **달성** |
+| **Preloaded (순수 파이프라인)** | **30.000 fps** | **0** | **1.000000** | **0.0872 ms** | 1.674 cores (`19.53 core ms/f`) | **달성** |
+
+#### (2) 코덱·포맷·레이트 컨트롤 다면 비교 (BM-A)
+
+| 비교 실험 | 조건 | 주요 실측 결과 |
+|---|---|---|
+| **실시간 파이프라인 Raw `YUV420p` vs `libx264`** | 4ch 1080p30 L, 2 s 워밍업 + 10 s 측정 (`fdatasync` 포함) | Raw: **`4.24 GB`** (`246.23 MB/s`, `28.100 fps`) vs `libx264`: **`427 KB`** (`30.000 fps`, 용량 **약 9,900× 절감**) |
+| **오프라인 4채널 동시 인코딩 `x264` vs `x265`** | `ffmpeg` 순수 코덱, 1080p L/H 콘텐츠 | `x264`: **`3809.5 fps (L)` / `2711.9 fps (H)`** vs `x265`: `663.9 fps (L)` / `189.3 fps (H)` (`x264`가 고엔트로피 기준 **14.3× 빠름**). L 콘텐츠 동일 SSIM-Y 기준 `x265`가 `18.76%` 비트레이트 절감 |
+| **레이트 컨트롤 용량 예측성 (`x264` H 콘텐츠)** | `CRF 23` vs `ABR 6M` vs `ABR 6M + VBV (6M/12M)` | `CRF 23`: `24.1 Mbps` (IDR 피크 `183 KB`), `ABR 6M`: `6.6 Mbps` (IDR 피크 `248 KB`), **`VBV 6M/12M`**: `6.98 Mbps` (**IDR 피크 `78 KB`로 3× 억제**, 1초 창 변동계수 CV `0.265 → 0.206`) |
+
+#### (3) vCPU 제한 · 소크 안정성 · 벤치마크 기반 실측 최적화 (`9a3de1f`)
+
+- **2 vCPU 과부하 스트레스 (`taskset -c 0,2`)**: `23.200 fps`로 저하되나 **`verify_run.py PASS`** — 극한 자원 부족에서도 채널 정합성과 구간 단독 디코딩 무결성이 깨지지 않음을 확인.
+- **소크 테스트 중 발견한 루프 병목 최적화 (`FileVideoSource`)**: 최초 60초 소크(`E-soak-mini`)에서 10초 루프 경계마다 `cv::VideoCapture::open()`이 4채널×16스레드(64개 FFmpeg 디코더 스레드)를 재생성하며 2프레임 드롭(`29.800 fps`)과 RSS 상승(`+1236 MiB/10m`)을 유발함을 발견했습니다. `cv::CAP_PROP_POS_FRAMES=0` 시크 우선(비지원 컨테이너 폴백)으로 수정한 결과:
+  - M4 File 입력: **`29.800 fps → 30.000 fps`**, `sync_rate` `0.9933 → 1.0000`, CPU `3.179 → 2.958 cores` (-7%)
+  - 60초 소크: FD `15` 고정, 스레드 `91` 고정, RSS는 최초 시크 이후 **`893.5 MiB` 평탄 수렴**(`t=51~60 s` 변동 `+4 KiB`).
+
+### 4.3 성능 테스트 기반 최종 채택 구성
+
+| 설계 항목 | 채택안 | 채택 근거 (실측 기반) |
+|---|---|---|
+| **실시간 저장 코덱** | **`libx264` (`ultrafast`, `zerolatency`, Annex-B, `x264_threads=1`/ch)** | Raw `YUV420p`는 4채널 기준 250 MB/s 이상 디스크 대역폭이 필요해 장시간 녹화가 불가능하고, CPU `libx265`는 고엔트로피 4채널에서 4코어 포화(189 fps)로 실시간 여유가 부족함. `libx264`는 1.67~2.96코어로 4ch 30fps와 `p99 < 0.16 ms`를 여유 있게 달성. (`x264_threads=2`는 3.215코어로 오버헤드만 증가) |
+| **레이트 컨트롤 전략** | **기본 `CRF 23` + 상용 배포 시 `ABR + VBV` 권장** | 검증·품질 기준은 `CRF 23`이 단순하며, 고정 디스크 용량·전송 대역폭 보장이 필요한 차량 배포 환경에서는 `VBV`가 IDR 스파이크를 3배 줄여 가장 예측 가능함 |
+| **프레임 버퍼 포맷** | **캡처 단계 `I420` 선변환 + 고정 `BufferPool` (`pool_slots=8`/ch)** | `BGR24` 대비 메모리 대역폭 50% 절감 및 런타임 동적 할당 0건(`Preloaded` 실행 시 전 구간 RSS 0 KB 변동) |
+| **파일 루프 재생** | **`CAP_PROP_POS_FRAMES=0` 시크 우선 + `open()` 폴백** | FFmpeg 디코더 스레드풀 재생성 스톨(~20 ms → ~7 ms)과 glibc 아레나 단편화를 제거해 4ch 30fps 무손실 달성 |
+
+---
+
+## 5. 저장소 구조 및 제출 문서 안내
+
+```text
+.
+├── README.md                          # 빌드/실행, 스모크·GTest·성능 테스트 요약 및 재현 가이드
+├── docs/
+│   ├── design.md                      # 시스템 설계 문서 (아키텍처, 동시성, 패턴/RAII, ADR, FMEA, 상용화 로드맵)
+│   ├── CONTRACTS.md                   # C++ API, CLI, 디스크 스키마, REST/MQTT 권위 계약서
+│   ├── TEST_SPECIFICATION.md          # GTest Living Documentation (190건 자동 생성 명세서)
+│   └── reports/
+│       ├── perf_report.md             # 4채널 멀티코덱·안정성 벤치마크 리포트
+│       ├── gtest/gtest_summary.json   # GTest 변형별 기계 판독 요약 JSON
+│       └── smoke/.../smoke_report.md  # Full E2E Smoke 47/47 PASS 실행 리포트
+├── include/sv/                        # C++17 공개 헤더 (24개)
+├── src/
+│   ├── core/                          # sv_core (표준 라이브러리 전용 파이프라인·동기화·저장·제어)
+│   ├── media/                         # sv_media (OpenCV, libx264) + sv_bench (Raw, Preloaded, NullSink)
+│   ├── net/                           # sv_net (libcurl, libmosquitto, JSON 직렬화)
+│   └── app/                           # sv_recorder CLI 및 Factory 조립
+├── server/                            # FastAPI OpenAPI 서버, SQLite 저장소, MQTT 브리지, 계약 테스트(37건)
+├── tests/
+│   ├── unit/                          # GTest 단위 테스트 9개 바이너리 (LSP, GMock, 장애 매트릭스 포함)
+│   ├── integration/                   # GTest 통합 테스트 4개 바이너리 (x264, OpenCV, Net, Bench)
+│   ├── e2e/                           # Docker Compose E2E 타임라인 테스트
+│   └── tools/                         # 독립 검증기(22건) 및 Living Docs 생성기(17건) 단위 테스트
+├── tools/                             # gate.sh, smoke_test.sh, bench_suite.sh, verify_run.py, run_gtest_docs.sh 등
+├── compose.yaml                       # Mosquitto + FastAPI Docker Compose 정의
+└── config/default_config.json         # 기본 수집기 설정
+```
