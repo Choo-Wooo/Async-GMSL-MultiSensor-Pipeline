@@ -1,17 +1,126 @@
 #include "sv/encode_fanout.hpp"
+#include "sv/spsc_ring_buffer.hpp"
 
+#include <algorithm>
+#include <atomic>
+#include <exception>
 #include <stdexcept>
+#include <thread>
 #include <utility>
 
 namespace sv {
 
-EncodeFanout::EncodeFanout(std::size_t channels, std::size_t capacity) : rings_(channels) {
+struct EncodeFanout::Spsc {
+    // One owner per endpoint. Sequential consistency ensures either the owner
+    // sees stopped or shutdown sees active and waits for the operation to end.
+    struct Endpoint {
+        std::atomic<bool> active{false}, stopped{false};
+
+        bool enter() noexcept {
+            active.store(true);
+            if (!stopped.load()) return true;
+            leave();
+            return false;
+        }
+        void leave() noexcept { active.store(false, std::memory_order_release); }
+        void stop() noexcept {
+            stopped.store(true);
+            while (active.load()) std::this_thread::yield();
+        }
+    };
+
+    struct Channel {
+        explicit Channel(std::size_t capacity) : ring(capacity) {}
+        SpscRingBuffer<EncodeJob> ring;
+        Endpoint consumer;
+        std::atomic<bool> sleeping{false};
+        std::mutex mutex;
+        std::condition_variable ready;
+
+        void signal() {
+            if (sleeping.exchange(false)) {
+                std::lock_guard<std::mutex> lock(mutex);
+                ready.notify_one();
+            }
+        }
+    };
+
+    Spsc(std::size_t count, std::size_t capacity) : depth(capacity) {
+        channels.reserve(count);
+        for (std::size_t i = 0; i < count; ++i)
+            channels.push_back(std::make_unique<Channel>(capacity));
+    }
+
+    bool push(std::vector<EncodeJob>& jobs) {
+        if (jobs.size() != channels.size() || !producer.enter()) return false;
+        // Only this producer adds jobs, so a free slot stays free until publication.
+        for (const auto& channel : channels) {
+            if (channel->ring.size_approx() >= depth) {
+                producer.leave();
+                return false;
+            }
+        }
+        for (std::size_t i = 0; i < channels.size(); ++i) {
+            if (!channels[i]->ring.try_push(std::move(jobs[i]))) std::terminate();
+        }
+        producer.leave();
+        for (auto& channel : channels) channel->signal();
+        return true;
+    }
+
+    std::optional<EncodeJob> pop(std::size_t index) {
+        auto& channel = *channels.at(index);
+        for (;;) {
+            if (!channel.consumer.enter()) return std::nullopt;
+            const bool draining = closed.load();
+            auto job = channel.ring.try_pop();
+            channel.consumer.leave();
+            if (job || draining) return job;
+
+            std::unique_lock<std::mutex> lock(channel.mutex);
+            // Paired exchanges: observe an earlier publication on recheck,
+            // or force a later signal to synchronize with the wait.
+            channel.sleeping.exchange(true);
+            channel.ready.wait(lock, [&] {
+                return !channel.sleeping.load() || closed.load() || !channel.ring.empty();
+            });
+            channel.sleeping.exchange(false);
+        }
+    }
+
+    void shutdown(bool discard) {
+        producer.stop();
+        closed.store(true);
+        for (auto& channel : channels) {
+            if (discard) {
+                channel->consumer.stop();
+                while (channel->ring.try_pop()) {}
+            }
+            channel->signal();
+        }
+    }
+
+    const std::size_t depth;
+    std::vector<std::unique_ptr<Channel>> channels;
+    Endpoint producer;
+    std::atomic<bool> closed{false};
+};
+
+EncodeFanout::EncodeFanout(std::size_t channels, std::size_t capacity, QueueMode mode) {
     if (!channels || !capacity) throw std::invalid_argument("empty fanout");
+    if (mode == QueueMode::LockFreeSpsc) {
+        spsc_ = std::make_unique<Spsc>(channels, capacity);
+        return;
+    }
+    rings_.resize(channels);
     for (auto& ring : rings_) ring.slots.resize(capacity);
 }
 
+EncodeFanout::~EncodeFanout() = default;
+
 bool EncodeFanout::try_push(std::vector<EncodeJob> jobs) {
     static_assert(std::is_nothrow_move_constructible_v<EncodeJob>);
+    if (spsc_) return spsc_->push(jobs);
     {
         std::lock_guard<std::mutex> lock(mutex_);
         if (closed_ || jobs.size() != rings_.size()) return false;
@@ -29,6 +138,7 @@ bool EncodeFanout::try_push(std::vector<EncodeJob> jobs) {
 }
 
 std::optional<EncodeJob> EncodeFanout::pop(std::size_t channel) {
+    if (spsc_) return spsc_->pop(channel);
     std::unique_lock<std::mutex> lock(mutex_);
     auto& ring = rings_.at(channel);
     ready_.wait(lock, [this, &ring] { return closed_ || ring.size; });
@@ -41,6 +151,7 @@ std::optional<EncodeJob> EncodeFanout::pop(std::size_t channel) {
 }
 
 std::size_t EncodeFanout::queue_length(std::size_t channel) const {
+    if (spsc_) return std::min(spsc_->depth, spsc_->channels.at(channel)->ring.size_approx());
     std::lock_guard<std::mutex> lock(mutex_);
     return rings_.at(channel).size;
 }
@@ -48,6 +159,7 @@ std::size_t EncodeFanout::queue_length(std::size_t channel) const {
 void EncodeFanout::close() noexcept {
     {
         std::lock_guard<std::mutex> lock(mutex_);
+        if (spsc_) return spsc_->shutdown(false);
         closed_ = true;
     }
     ready_.notify_all();
@@ -56,6 +168,7 @@ void EncodeFanout::close() noexcept {
 void EncodeFanout::abort() noexcept {
     {
         std::lock_guard<std::mutex> lock(mutex_);
+        if (spsc_) return spsc_->shutdown(true);
         closed_ = true;
         for (auto& ring : rings_) {
             for (auto& slot : ring.slots) slot.reset();

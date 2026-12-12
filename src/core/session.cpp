@@ -20,6 +20,15 @@ namespace sv {
 namespace {
 constexpr auto end_stream = std::numeric_limits<std::uint64_t>::max();
 
+// The assembler and each encoder write disjoint cache lines. Publication
+// samples cumulative counters, so a concurrent increment is never cleared.
+struct alignas(64) CaptureCount {
+    std::atomic<std::uint64_t> frames{0}, epoch{0};
+};
+struct alignas(64) EncodeCount {
+    std::atomic<std::uint64_t> frames{0};
+};
+
 std::int64_t delay_for(const VideoSourceConfig& config, std::uint64_t tick) {
     const auto* source = std::get_if<SyntheticSourceConfig>(&config);
     if (!source) return 0;
@@ -124,8 +133,10 @@ struct Session::Impl {
     bool eof{}, video_done{};
     std::int64_t sensor_limit{};
     std::optional<std::int64_t> last_sensor;
-    std::optional<TimePoint> last_valid;
-    std::vector<std::uint64_t> captured, encoded;
+    std::atomic<bool> status_ready{false};
+    std::atomic<std::int64_t> last_valid_ns{-1}, last_refresh_ns{0};
+    std::vector<CaptureCount> captured;
+    std::vector<EncodeCount> encoded;
     std::vector<std::future<void>> results;
     std::vector<JoiningThread> threads;
 
@@ -133,7 +144,8 @@ struct Session::Impl {
         : config(std::move(cfg)), run{std::move(id), {}, {}}, resources(std::move(res)),
           clock(timer), board(status), channels(config.sources.size()),
           ticks(config.video.fps_num, config.video.fps_den), segments(config.segment_ns),
-          assembler(channels), fanout(channels, config.queue_depth), storage(config.storage_capacity),
+          assembler(channels), fanout(channels, config.queue_depth, config.queue_mode),
+          storage(config.storage_capacity),
           remaining(2 * channels + 2), inputs(channels), captured(channels), encoded(channels) {
         validate_config(config);
         if (resources.sources.size() != channels || resources.encoders.size() != channels ||
@@ -146,25 +158,34 @@ struct Session::Impl {
 
     void stop_video() noexcept {
         video_stop.request_stop();
+        bool first;
         {
             std::lock_guard<std::mutex> lock(gate);
-            if (video_done) return;
-            video_done = true;
+            first = !std::exchange(video_done, true);
         }
-        changed.notify_all();
-        expire_status();
-        for (auto& source : resources.sources) source->request_stop();
+        if (first) {
+            changed.notify_all();
+            for (auto& source : resources.sources) source->request_stop();
+        }
+        poll_status(true);
     }
 
-    // Poll also refreshes the process snapshot while the assembler is stalled
-    // on a full storage queue or waiting for the next low-rate tick.
-    void expire_status() noexcept {
+    bool batch_due(std::int64_t elapsed) const noexcept {
+        const auto previous = last_refresh_ns.load(std::memory_order_relaxed);
+        return elapsed >= previous && elapsed - previous >= config.status_batch_ms * 1'000'000;
+    }
+
+    // Keep the one-second lock expiry even for long batches and stalled input.
+    // Cancellation can also arrive before the initial snapshot exists.
+    void poll_status(bool force = false) noexcept {
+        if (!status_ready.load(std::memory_order_acquire)) return;
         try {
-            board.update([this](StatusSnapshot& s) {
-                if (video_stop.stop_requested() ||
-                    (last_valid && clock.now() - *last_valid >= std::chrono::seconds(1)))
-                    s.sync_status.locked = false;
-            });
+            const auto elapsed = relative_ns(clock.now(), run.t0);
+            const auto valid = last_valid_ns.load(std::memory_order_relaxed);
+            const bool expired = valid >= 0 && elapsed >= valid && elapsed - valid >= 1'000'000'000 &&
+                last_refresh_ns.load(std::memory_order_relaxed) - valid < 1'000'000'000;
+            if (force || (config.status_batch_ms && batch_due(elapsed)) || expired)
+                refresh_status();
         } catch (...) {
             // Telemetry must not interrupt cancellation.
         }
@@ -212,9 +233,13 @@ struct Session::Impl {
         try {
             threads.reserve(2 * channels + 3);
             results.reserve(2 * channels + 3);
-            for (const auto& source : resources.sources) {
-                traits.push_back(source->traits());
-                pools.push_back(std::make_unique<BufferPool>(config.pool_slots, config.video.i420_bytes()));
+            for (std::size_t i = 0; i < channels; ++i) {
+                traits.push_back(resources.sources[i]->traits());
+                const auto* file = std::get_if<FileSourceConfig>(&config.sources[i]);
+                const bool gpu_zero_copy = file && file->backend == FileBackend::FfmpegCuda;
+                pools.push_back(std::make_unique<BufferPool>(
+                    gpu_zero_copy ? std::size_t{1} : config.pool_slots,
+                    gpu_zero_copy ? std::size_t{64} : config.video.i420_bytes()));
             }
             monitor = std::make_unique<SyncMonitor>(std::chrono::seconds(1), common_traits(traits));
             const auto lead = std::chrono::milliseconds(config.prefetch_ms);
@@ -237,9 +262,10 @@ struct Session::Impl {
                     s.channel_status[i].sync_basis = traits[i].sync_basis;
                 }
             });
+            status_ready.store(true, std::memory_order_release);
             CommitHandler commit = [this](const SegmentManifest& manifest) {
                 board.record_segment(manifest);
-                refresh_rates();
+                refresh_status();
             };
             if (resources.sink_factory) sink = resources.sink_factory(config, run, std::move(commit));
             else sink = std::make_unique<SegmentWriter>(config, run, std::move(commit));
@@ -293,8 +319,7 @@ struct Session::Impl {
         if (!started || joined) return;
         auto failure = drain();
         monitor->stop();
-        board.update([](StatusSnapshot& s) { s.sync_status.locked = false; });
-        refresh_rates();
+        refresh_status();
         if (failure) report(failure);
     }
 
@@ -368,43 +393,47 @@ struct Session::Impl {
         }
     }
 
-    void refresh_rates() {
-        const auto elapsed = relative_ns(clock.now(), run.t0);
-        board.update([this, elapsed](StatusSnapshot& s) {
-            const auto duration = std::max(elapsed, ticks.target_ns(s.sync_status.expected_sets));
+    void refresh_status() {
+        // Sample under the board lock so a concurrent commit, poll or stop
+        // cannot overwrite a newer snapshot with an earlier observation.
+        board.update([this](StatusSnapshot& s) {
+            const auto now = clock.now();
+            const auto elapsed = relative_ns(now, run.t0);
+            auto sync = monitor->sync_status(now);
+            sync.written_sets = s.sync_status.written_sets;
+            if (video_stop.stop_requested()) sync.locked = false;
+            const auto valid = last_valid_ns.load(std::memory_order_relaxed);
+            if (valid >= 0) sync.last_valid_time = format_utc(run.t0_utc + Nanoseconds(valid));
+            const auto duration = std::max(elapsed, ticks.target_ns(sync.expected_sets));
             const auto scale = duration > 0 ? 1e9 / static_cast<double>(duration) : 0.0;
             for (std::size_t i = 0; i < channels; ++i) {
                 auto& channel = s.channel_status[i];
                 channel.queue_length = fanout.queue_length(i);
-                channel.fps = static_cast<double>(captured[i]) * scale;
-                channel.encoded_fps = static_cast<double>(encoded[i]) * scale;
-                channel.written_fps = static_cast<double>(s.sync_status.written_sets) * scale;
+                channel.source_epoch = captured[i].epoch.load(std::memory_order_relaxed);
+                channel.fps = static_cast<double>(captured[i].frames.load(std::memory_order_relaxed)) * scale;
+                channel.encoded_fps = static_cast<double>(encoded[i].frames.load(std::memory_order_relaxed)) * scale;
+                channel.written_fps = static_cast<double>(sync.written_sets) * scale;
             }
+            s.sync_status = std::move(sync);
             if (last_sensor)
                 s.sensor_status.age_ms = std::max(0.0, static_cast<double>(elapsed - *last_sensor) / 1e6);
+            last_refresh_ns.store(std::max<std::int64_t>(0, elapsed), std::memory_order_relaxed);
         });
     }
 
     void account(const SetRecord& record) {
         const auto now = clock.now();
-        monitor->observe(record, now);
-        auto sync = monitor->sync_status(now);
+        const auto elapsed = relative_ns(now, run.t0);
+        for (std::size_t i = 0; i < channels; ++i) {
+            const auto& info = record.channels[i];
+            if (!info.publish_ns) continue;
+            captured[i].frames.fetch_add(1, std::memory_order_relaxed);
+            captured[i].epoch.store(info.source_epoch, std::memory_order_relaxed);
+        }
         if (record.accepted() || record.drop_reason == DropReason::Overload)
-            sync.last_valid_time = format_utc(run.t0_utc + (now - run.t0));
-        board.update([this, now, &sync, &record](StatusSnapshot& s) {
-            sync.written_sets = s.sync_status.written_sets;
-            if (sync.last_valid_time) last_valid = now;
-            else sync.last_valid_time = s.sync_status.last_valid_time;
-            if (video_stop.stop_requested()) sync.locked = false;
-            s.sync_status = std::move(sync);
-            for (std::size_t i = 0; i < channels; ++i) {
-                if (record.channels[i].publish_ns) {
-                    ++captured[i];
-                    s.channel_status[i].source_epoch = record.channels[i].source_epoch;
-                }
-            }
-        });
-        refresh_rates();
+            last_valid_ns.store(elapsed, std::memory_order_relaxed);
+        monitor->observe(record, now);
+        if (!config.status_batch_ms || batch_due(elapsed)) refresh_status();
     }
 
     void assemble() {
@@ -434,6 +463,8 @@ struct Session::Impl {
             changed.notify_all();
             const auto segment = segments.segment_for_ns(target);
             if (segment > previous) {
+                // Publish accepted sets before the writer can commit their segment.
+                if (config.status_batch_ms) refresh_status();
                 if (!storage.push(SegmentDone{Producer::Assembler, 0, segment - 1})) return;
                 previous = segment;
             }
@@ -502,8 +533,9 @@ struct Session::Impl {
         auto emit = [this, i](std::vector<AccessUnit> units) {
             for (auto& unit : units) {
                 if (unit.info.channel != i) throw std::runtime_error("wrong output channel");
+                // A writer awakened by push may immediately commit this segment.
+                encoded[i].frames.fetch_add(1, std::memory_order_relaxed);
                 if (!storage.push(std::move(unit))) return;
-                board.update([this, i](StatusSnapshot&) { ++encoded[i]; });
             }
         };
         while (auto job = fanout.pop(i)) emit(encoder.encode(std::move(*job)));
@@ -535,7 +567,7 @@ void Session::start() { impl_->start(); }
 void Session::request_stop() noexcept { impl_->stop(); }
 void Session::abort_all_noexcept() noexcept { impl_->abort(); }
 bool Session::finished() const noexcept {
-    if (!impl_->done) impl_->expire_status();
+    if (!impl_->done) impl_->poll_status();
     return impl_->done;
 }
 void Session::join() { impl_->join(); }
