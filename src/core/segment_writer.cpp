@@ -176,8 +176,10 @@ struct Segment {
             throw std::runtime_error("Invalid access unit");
         auto& track = tracks.at(info.channel);
         if (!track.video) {
-            const auto name = "channel_" + std::to_string(info.channel) +
-                              (config.codec == Codec::Raw ? ".yuv" : ".h264");
+            const char* ext = ".h264";
+            if (config.codec == Codec::Raw) ext = ".yuv";
+            else if (config.codec == Codec::HevcNvenc) ext = ".h265";
+            const auto name = "channel_" + std::to_string(info.channel) + ext;
             track.video.emplace(part / name);
         }
         // Index exactly the contiguous range appended to this channel.

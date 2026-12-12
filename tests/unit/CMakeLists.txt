@@ -47,10 +47,15 @@ set(SV_UNIT_TESTS
     bounded_queue
     sync_and_assembler
     encode_fanout
+    spsc_and_batch_bench
     segment_writer_and_sensors
     session_and_controller
+    session_status_batch
     lsp_contracts
     gmock_interactions)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/test_frame_payload_and_pool_bench.cpp")
+    list(APPEND SV_UNIT_TESTS frame_payload_and_pool_bench)
+endif()
 # Tests that need GMock in addition to GTest.
 set(SV_UNIT_GMOCK_TESTS gmock_interactions)
 

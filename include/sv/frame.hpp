@@ -39,9 +39,27 @@ struct FrameInfo {
     std::optional<std::int64_t> arrival_ns{}, ready_ns{}, publish_ns{}, hardware_time{};
 };
 
+enum class FrameMemoryKind { CpuI420, CudaHwFrame, DmaBuf };
+
+// Type-erased RAII handle for zero-copy hardware/DMA frames (e.g. CUDA AVFrame, V4L2 DMABUF).
+// sv_core stays free of FFmpeg/CUDA/V4L2 headers; media adapters supply the deleter in owner.
+struct HwFrameHandle {
+    FrameMemoryKind kind{FrameMemoryKind::CpuI420};
+    int width{};
+    int height{};
+    std::uint64_t native_format{};
+    int dmabuf_fd{-1};
+    std::shared_ptr<void> owner{};
+    [[nodiscard]] explicit operator bool() const noexcept { return owner != nullptr; }
+};
+
 struct PreparedFrame {
     FrameInfo info{};
     BufferLease lease{};
+    HwFrameHandle hw{};
+    [[nodiscard]] bool has_payload() const noexcept {
+        return static_cast<bool>(lease) || static_cast<bool>(hw);
+    }
 };
 struct Missing {
     std::string reason{"not_ready"};

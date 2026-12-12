@@ -58,15 +58,29 @@ if(NOT SV_CORE_ONLY)
     pkg_check_modules(X264 REQUIRED IMPORTED_TARGET x264)
     pkg_check_modules(MOSQUITTO REQUIRED IMPORTED_TARGET libmosquitto)
     pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
+    pkg_check_modules(FFMPEG QUIET IMPORTED_TARGET libavformat libavcodec libavutil)
+    pkg_check_modules(GSTREAMER QUIET IMPORTED_TARGET gstreamer-1.0 gstreamer-app-1.0 gstreamer-video-1.0)
     find_package(nlohmann_json REQUIRED)
     add_library(sv_media
         src/media/file_video_source.cpp
+        src/media/ffmpeg_video_source.cpp
+        src/media/gstreamer_video_source.cpp
+        src/media/cuda_video_source.cpp
+        src/media/nvenc_encoder.cpp
         src/media/webcam_video_source.cpp
         src/media/network_stream_video_source.cpp
         src/media/latest_frame_grabber.cpp
         src/media/x264_encoder.cpp)
     target_include_directories(sv_media SYSTEM PRIVATE ${OpenCV_INCLUDE_DIRS})
     target_link_libraries(sv_media PUBLIC sv_core PRIVATE sv_warnings ${OpenCV_LIBS} PkgConfig::X264)
+    if(FFMPEG_FOUND)
+        target_compile_definitions(sv_media PUBLIC SV_HAS_FFMPEG=1)
+        target_link_libraries(sv_media PRIVATE PkgConfig::FFMPEG)
+    endif()
+    if(GSTREAMER_FOUND)
+        target_compile_definitions(sv_media PUBLIC SV_HAS_GSTREAMER=1)
+        target_link_libraries(sv_media PRIVATE PkgConfig::GSTREAMER)
+    endif()
 
     add_library(sv_bench
         src/media/raw_file_encoder.cpp

@@ -10,10 +10,14 @@
 
 namespace sv {
 
+enum class FileBackend { OpenCV, FfmpegCpu, GStreamer, FfmpegCuda };
+
 struct FileSourceConfig {
     std::filesystem::path path{};
     bool loop{};
     bool preloaded{};
+    FileBackend backend{FileBackend::OpenCV};
+    int decoder_threads{1};
 };
 struct WebcamSourceConfig { int device{}; };
 struct NetworkSourceConfig {
@@ -32,7 +36,8 @@ using VideoSourceConfig = std::variant<FileSourceConfig, WebcamSourceConfig,
 struct CsvSensorConfig { std::filesystem::path path{}; };
 struct SimulatedSensorConfig { std::uint32_t seed{42}; };
 using SensorConfig = std::variant<CsvSensorConfig, SimulatedSensorConfig>;
-enum class Codec { X264, Raw, Null };
+enum class Codec { X264, Raw, Null, H264Nvenc, HevcNvenc };
+enum class QueueMode { Mutex, LockFreeSpsc };
 
 struct VideoConfig {
     int width{1920}, height{1080};
@@ -67,6 +72,8 @@ struct Config {
     std::int64_t prefetch_ms{250};
     bool idle{false};
     NetworkConfig network{};
+    QueueMode queue_mode{QueueMode::Mutex};
+    std::int64_t status_batch_ms{50}; // Zero publishes rates on every tick.
 };
 
 // Throws std::invalid_argument for invalid settings. JSON belongs to the app.

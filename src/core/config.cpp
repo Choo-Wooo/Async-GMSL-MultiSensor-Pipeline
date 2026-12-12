@@ -18,6 +18,7 @@ void validate_source(const VideoSourceConfig& source) {
     require(!source.valueless_by_exception(), "missing video source");
     if (const auto* file = std::get_if<FileSourceConfig>(&source)) {
         require(!file->path.empty(), "empty video path");
+        require(file->decoder_threads >= 0, "negative decoder thread count");
     } else if (const auto* webcam = std::get_if<WebcamSourceConfig>(&source)) {
         require(webcam->device >= 0, "negative webcam index");
     } else if (const auto* stream = std::get_if<NetworkSourceConfig>(&source)) {
@@ -56,7 +57,7 @@ void validate_config(const Config& config) {
     require(!config.collector_id.empty(), "empty collector ID");
     require(!config.out.empty(), "empty output path");
     const auto channels = config.sources.size();
-    require(channels >= 1 && channels <= 4, "expected one to four channels");
+    require(channels >= 1 && channels <= 16, "expected one to sixteen channels");
     for (const auto& source : config.sources) validate_source(source);
 
     const auto& video = config.video;
@@ -64,7 +65,8 @@ void validate_config(const Config& config) {
     require(video.x264_threads > 0 && video.opencv_threads >= 0, "invalid video thread count");
     require(std::isfinite(video.crf) && video.crf >= 0 && video.crf <= 51, "invalid CRF");
     require(config.codec == Codec::X264 || config.codec == Codec::Raw ||
-            config.codec == Codec::Null, "invalid codec");
+            config.codec == Codec::Null || config.codec == Codec::H264Nvenc ||
+            config.codec == Codec::HevcNvenc, "invalid codec");
 
     const TickSchedule schedule(video.fps_num, video.fps_den);
     require(schedule.period_ns() > 0, "video period below one nanosecond");
@@ -72,6 +74,10 @@ void validate_config(const Config& config) {
     constexpr auto max_ns = std::numeric_limits<std::int64_t>::max();
     require(config.prefetch_ms >= 0 && config.prefetch_ms <= max_ns / 1'000'000,
             "invalid prefetch interval");
+    require(config.queue_mode == QueueMode::Mutex || config.queue_mode == QueueMode::LockFreeSpsc,
+            "invalid queue mode");
+    require(config.status_batch_ms >= 0 && config.status_batch_ms <= max_ns / 1'000'000,
+            "invalid status batch interval");
     if (config.max_sets) {
         require(*config.max_sets > 0, "max_sets must be positive");
         try {

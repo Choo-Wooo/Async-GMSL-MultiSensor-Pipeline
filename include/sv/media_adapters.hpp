@@ -5,14 +5,25 @@
 
 namespace sv {
 
+[[nodiscard]] bool has_ffmpeg_backend() noexcept;
+[[nodiscard]] bool has_gstreamer_backend() noexcept;
+[[nodiscard]] bool has_cuda_nvenc_backend() noexcept;
+
 void set_opencv_threads(int threads);
 [[nodiscard]] std::unique_ptr<IVideoSource> make_file_source(VideoConfig video,
+                                                             FileSourceConfig source);
+[[nodiscard]] std::unique_ptr<IVideoSource> make_ffmpeg_source(VideoConfig video,
+                                                               FileSourceConfig source);
+[[nodiscard]] std::unique_ptr<IVideoSource> make_gstreamer_source(VideoConfig video,
+                                                                  FileSourceConfig source);
+[[nodiscard]] std::unique_ptr<IVideoSource> make_cuda_source(VideoConfig video,
                                                              FileSourceConfig source);
 [[nodiscard]] std::unique_ptr<IVideoSource> make_webcam_source(VideoConfig video,
                                                                WebcamSourceConfig source);
 [[nodiscard]] std::unique_ptr<IVideoSource> make_network_source(VideoConfig video,
                                                                 NetworkSourceConfig source);
 [[nodiscard]] std::unique_ptr<IEncoder> make_x264_encoder(VideoConfig video);
+[[nodiscard]] std::unique_ptr<IEncoder> make_nvenc_encoder(VideoConfig video, Codec codec);
 
 // Decorates a blocking, free-running live source. Owns a private buffer pool.
 // The underlying read stamps arrival_ns right after grab and before retrieve.
