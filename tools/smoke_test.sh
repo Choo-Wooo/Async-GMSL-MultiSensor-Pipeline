@@ -685,7 +685,7 @@ st07_cases() {
         fi
     fi
     local bad=0 msg=""
-    for args in "--channels 9" "--fps 0" "--width 1921" "--segment-sec 0"; do
+    for args in "--channels 17" "--fps 0" "--width 1921" "--segment-sec 0"; do
         # shellcheck disable=SC2086 # intentional word splitting of the option pair
         if timeout 10 "${RECORDER}" --validate-only ${args} >>"${LOG_DIR}/st07_invalid.log" 2>&1; then
             bad=1

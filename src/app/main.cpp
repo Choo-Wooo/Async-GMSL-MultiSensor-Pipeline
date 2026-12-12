@@ -27,10 +27,14 @@ static_assert(std::atomic<bool>::is_always_lock_free);
 void interrupt(int) noexcept { interrupted.store(true); }
 
 constexpr char usage[] = R"(sv_recorder [--config FILE] [--validate-only] [--help]
-  --max-sets N --out DIR --segment-sec S --codec x264|raw|null
-  --source-mode synthetic|file|preloaded|webcam|network --input PATH_OR_URL (repeat) --loop
-  --channels 3|4 --width W --height H --fps NUM[/DEN]
-  --x264-threads N --opencv-threads N --queue-depth N --pool-slots N
+  --max-sets N --out DIR --segment-sec S --codec x264|raw|null|h264_nvenc|hevc_nvenc
+  --source-mode synthetic|file|opencv|ffmpeg|gstreamer|cuda|preloaded|webcam|network
+  --input PATH_OR_URL (repeat per channel) --loop   (file uses OpenCV)
+  --channels 1..16 (default 3) --width W --height H --fps NUM[/DEN]
+  --decoder-threads N (default 1) --x264-threads N --opencv-threads N
+  --queue-depth N --pool-slots N
+  --queue-mode mutex|spsc (default mutex, JSON queue_mode)
+  --status-batch-ms N (default 50, 0 publishes every tick, JSON status_batch_ms)
   --sensor-csv FILE --seed N
   --idle --no-network --http-url URL --mqtt-host HOST --mqtt-port PORT
 )";
@@ -47,12 +51,13 @@ T number(const std::string& value) {
 struct SourceOptions {
     std::string mode;
     std::optional<std::size_t> channels;
+    std::optional<int> decoder_threads;
     std::vector<std::string> inputs;
     bool loop{};
 
     void apply(Config& c) const {
         const auto count = channels.value_or(inputs.empty() ? c.sources.size() : inputs.size());
-        if ((count != 3 && count != 4) || (!inputs.empty() && inputs.size() != count)) {
+        if (count < 1 || count > 16 || (!inputs.empty() && inputs.size() != count)) {
             throw std::invalid_argument("invalid channel count");
         }
         c.sources.resize(count, SyntheticSourceConfig{});
@@ -60,9 +65,15 @@ struct SourceOptions {
             auto& s = c.sources[i];
             if (mode == "synthetic") {
                 if (!std::holds_alternative<SyntheticSourceConfig>(s)) s = SyntheticSourceConfig{};
-            } else if (mode == "file" || mode == "preloaded") {
+            } else if (mode == "file" || mode == "opencv" || mode == "preloaded" ||
+                       mode == "ffmpeg" || mode == "gstreamer" || mode == "cuda") {
                 if (!std::holds_alternative<FileSourceConfig>(s)) s = FileSourceConfig{};
-                std::get<FileSourceConfig>(s).preloaded = mode == "preloaded";
+                auto& file = std::get<FileSourceConfig>(s);
+                file.preloaded = mode == "preloaded";
+                if (mode == "ffmpeg") file.backend = FileBackend::FfmpegCpu;
+                else if (mode == "gstreamer") file.backend = FileBackend::GStreamer;
+                else if (mode == "cuda") file.backend = FileBackend::FfmpegCuda;
+                else file.backend = FileBackend::OpenCV;
             } else if (mode == "network") {
                 if (!std::holds_alternative<NetworkSourceConfig>(s)) s = NetworkSourceConfig{};
             } else if (mode == "webcam") {
@@ -71,6 +82,7 @@ struct SourceOptions {
 
             if (auto* file = std::get_if<FileSourceConfig>(&s)) {
                 if (!inputs.empty()) file->path = inputs[i];
+                if (decoder_threads) file->decoder_threads = *decoder_threads;
                 if (loop) file->loop = true;
             } else if (!inputs.empty()) {
                 if (auto* net = std::get_if<NetworkSourceConfig>(&s)) net->url = inputs[i];
@@ -113,10 +125,16 @@ Config options(int argc, char** argv, bool& validate_only) {
             if (value == "x264") c.codec = Codec::X264;
             else if (value == "raw") c.codec = Codec::Raw;
             else if (value == "null") c.codec = Codec::Null;
+            else if (value == "h264_nvenc") c.codec = Codec::H264Nvenc;
+            else if (value == "hevc_nvenc") c.codec = Codec::HevcNvenc;
             else throw std::invalid_argument("unknown codec");
         } else if (key == "--source-mode" || key == "--source") sources.mode = value;
         else if (key == "--input" || key == "--uri") sources.inputs.push_back(value);
         else if (key == "--channels") sources.channels = number<std::size_t>(value);
+        else if (key == "--decoder-threads") {
+            sources.decoder_threads = number<int>(value);
+            if (*sources.decoder_threads < 0) throw std::invalid_argument("negative decoder thread count");
+        }
         else if (key == "--width") v.width = number<int>(value);
         else if (key == "--height") v.height = number<int>(value);
         else if (key == "--fps") {
@@ -126,6 +144,11 @@ Config options(int argc, char** argv, bool& validate_only) {
         } else if (key == "--x264-threads") v.x264_threads = number<int>(value);
         else if (key == "--opencv-threads") v.opencv_threads = number<int>(value);
         else if (key == "--queue-depth") c.queue_depth = number<std::size_t>(value);
+        else if (key == "--queue-mode") {
+            if (value == "mutex") c.queue_mode = QueueMode::Mutex;
+            else if (value == "spsc") c.queue_mode = QueueMode::LockFreeSpsc;
+            else throw std::invalid_argument("unknown queue mode");
+        } else if (key == "--status-batch-ms") c.status_batch_ms = number<std::int64_t>(value);
         else if (key == "--pool-slots") c.pool_slots = number<std::size_t>(value);
         else if (key == "--sensor-csv") c.sensor = CsvSensorConfig{value};
         else if (key == "--seed") c.sensor = SimulatedSensorConfig{number<std::uint32_t>(value)};

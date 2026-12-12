@@ -54,12 +54,20 @@ void read(const Json& obj, const char* key, T& dest) {
 VideoSourceConfig source_config(const Json& j, std::size_t channel) {
     const auto type = j.at("type").get<std::string>();
     if (type == "file" || type == "preloaded") {
-        fields(j, {"type", "path", "loop", "preloaded"});
+        fields(j, {"type", "path", "loop", "preloaded", "backend", "decoder_threads"});
         FileSourceConfig s;
         s.preloaded = type == "preloaded";
         read(j, "path", s.path);
         read(j, "loop", s.loop);
         read(j, "preloaded", s.preloaded);
+        read(j, "decoder_threads", s.decoder_threads);
+        if (j.contains("backend")) {
+            const auto& backend = j.at("backend");
+            if (backend == "ffmpeg") s.backend = FileBackend::FfmpegCpu;
+            else if (backend == "gstreamer") s.backend = FileBackend::GStreamer;
+            else if (backend == "cuda") s.backend = FileBackend::FfmpegCuda;
+            else if (backend != "opencv") throw std::invalid_argument("unknown file backend");
+        }
         return s;
     }
     if (type == "webcam") {
@@ -111,7 +119,14 @@ void network_config(const Json& j, NetworkConfig& n) {
 
 std::unique_ptr<IVideoSource> make_source(VideoConfig video, const VideoSourceConfig& source) {
     if (const auto* file = std::get_if<FileSourceConfig>(&source)) {
-        return file->preloaded ? make_preloaded_source(video, *file) : make_file_source(video, *file);
+        if (file->preloaded) return make_preloaded_source(video, *file);
+        switch (file->backend) {
+        case FileBackend::OpenCV: return make_file_source(video, *file);
+        case FileBackend::FfmpegCpu: return make_ffmpeg_source(video, *file);
+        case FileBackend::GStreamer: return make_gstreamer_source(video, *file);
+        case FileBackend::FfmpegCuda: return make_cuda_source(video, *file);
+        }
+        throw std::invalid_argument("unknown file backend");
     }
     if (const auto* cam = std::get_if<WebcamSourceConfig>(&source)) return make_webcam_source(video, *cam);
     if (const auto* net = std::get_if<NetworkSourceConfig>(&source)) return make_network_source(video, *net);
@@ -125,12 +140,19 @@ Config load_config(const std::filesystem::path& path) {
     const auto j = Json::parse(input);
     fields(j, {"collector_id", "out", "idle", "max_sets", "segment_sec", "codec", "queue_depth",
                "pool_slots", "storage_capacity", "min_free_bytes", "prefetch_ms", "video", "sources",
-               "sensor", "sensor_hz", "network"});
+               "sensor", "sensor_hz", "network", "queue_mode", "status_batch_ms"});
     Config c;
     read(j, "collector_id", c.collector_id);
     read(j, "out", c.out);
     read(j, "idle", c.idle);
     read(j, "queue_depth", c.queue_depth);
+    if (j.contains("queue_mode")) {
+        const auto& mode = j.at("queue_mode");
+        if (mode == "mutex") c.queue_mode = QueueMode::Mutex;
+        else if (mode == "spsc") c.queue_mode = QueueMode::LockFreeSpsc;
+        else throw std::invalid_argument("unknown queue mode");
+    }
+    read(j, "status_batch_ms", c.status_batch_ms);
     read(j, "pool_slots", c.pool_slots);
     read(j, "storage_capacity", c.storage_capacity);
     read(j, "min_free_bytes", c.min_free_bytes);
@@ -148,6 +170,8 @@ Config load_config(const std::filesystem::path& path) {
         const auto& codec = j.at("codec");
         if (codec == "raw") c.codec = Codec::Raw;
         else if (codec == "null") c.codec = Codec::Null;
+        else if (codec == "h264_nvenc") c.codec = Codec::H264Nvenc;
+        else if (codec == "hevc_nvenc") c.codec = Codec::HevcNvenc;
         else if (codec != "x264") throw std::invalid_argument("unknown codec");
     }
     if (j.contains("video")) {
@@ -187,8 +211,19 @@ SessionResources make_resources(const Config& c) {
     SessionResources resources;
     for (const auto& source : c.sources) {
         resources.sources.push_back(make_source(c.video, source));
-        resources.encoders.push_back(c.codec == Codec::Raw ? make_raw_encoder(c.video)
-                                                           : make_x264_encoder(c.video));
+        switch (c.codec) {
+        case Codec::Raw:
+            resources.encoders.push_back(make_raw_encoder(c.video));
+            break;
+        case Codec::H264Nvenc:
+        case Codec::HevcNvenc:
+            resources.encoders.push_back(make_nvenc_encoder(c.video, c.codec));
+            break;
+        case Codec::X264:
+        case Codec::Null:
+            resources.encoders.push_back(make_x264_encoder(c.video));
+            break;
+        }
     }
     if (const auto* csv = std::get_if<CsvSensorConfig>(&c.sensor)) {
         resources.sensor = std::make_unique<CsvSensorSource>(csv->path);
