@@ -1,0 +1,55 @@
+{
+  "file": "sensor_malformed.csv",
+  "header_line": 1,
+  "good_rows": 25,
+  "bad_lines": [
+    {
+      "line": 12,
+      "reason": "non_numeric",
+      "text": "1000000000,abc,45.00,9.8100"
+    },
+    {
+      "line": 13,
+      "reason": "missing_column",
+      "text": "1010000000,22.500,45.00"
+    },
+    {
+      "line": 14,
+      "reason": "empty_fields",
+      "text": ",,,"
+    },
+    {
+      "line": 15,
+      "reason": "not_finite",
+      "text": "1030000000,nan,45.00,9.8100"
+    },
+    {
+      "line": 16,
+      "reason": "extra_column",
+      "text": "1040000000,22.500,45.00,9.8100,99"
+    },
+    {
+      "line": 17,
+      "reason": "negative_timestamp",
+      "text": "-5,22.500,45.00,9.8100"
+    },
+    {
+      "line": 18,
+      "reason": "humidity_out_of_range",
+      "text": "1050000000,22.500,145.00,9.8100"
+    },
+    {
+      "line": 19,
+      "reason": "timestamp_regression",
+      "text": "500000000,22.500,45.00,9.8100"
+    }
+  ],
+  "last_good_before_bad": {
+    "line": 11,
+    "sample_ns": 900000000
+  },
+  "first_good_after_bad": {
+    "line": 20,
+    "sample_ns": 1100000000
+  }
+}
