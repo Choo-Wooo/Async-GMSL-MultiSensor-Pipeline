@@ -1,0 +1,47 @@
+ST-01	ST-01.tools	PASS	1	0	tool versions	bash 5.1.16(1)-release;Python 3.10.12;ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg develop;cmake version 3.22.1
+ST-01	ST-01.crlf	PASS	1	0	LF line endings	no CRLF in tracked text types
+ST-01	ST-01.ext4	PASS	1	0	data/build on ext4	SV_DATA_ROOT fs=ext4
+ST-01	ST-01.space	PASS	1	0	free space	942 GiB free
+ST-02	ST-02.build-hash	PASS	1	0	Release build matches source	source hash b726f5e06ca6
+ST-01	ST-01.samples	PASS	1	0	sample hashes	checksums.sha256 verified
+ST-01	ST-01.docker	PASS	1	0	Docker daemon	5.8.1, project sv-smoke-198763
+ST-03	ST-03.unit	PASS	1	320	deterministic core + concurrency units	153 test(s): 100% tests passed, 0 tests failed out of 153
+ST-04	ST-04.split	PASS	1	6390	3ch 25fps 150 ticks -> 50/50/50	segments 000:50 001:50 002:50
+ST-04	ST-04.verify	PASS	1	0	verify_run all hard checks	verify_run PASS (rc=0)
+ST-13	ST-13.annex	PASS	1	0	ST-04.annex: SPS/PPS->IDR, AU byte ranges, strict decode	alias of ST-04.verify (h264_inspect + ffprobe/ffmpeg -xerror)
+ST-05	ST-05.barcode	PASS	1	0	4ch 30fps barcode/sync/sensor	verify_run PASS (rc=0)
+ST-06	ST-06.short-last	PASS	1	0	125 ticks -> 50/50/25	segments 000:50 001:50 002:25
+ST-06	ST-06.verify	PASS	1	0	verify_run short-last run	verify_run PASS (rc=0)
+ST-07	ST-07.containers	PASS	1	2860	MP4 2ch + AVI 1ch 1080p	verify_run PASS (rc=0)
+ST-07	ST-07.csv-recovery	PASS	1	0	CSV broken row diagnostics	sensor CSV line 12: non_numeric
+ST-07	ST-07.invalid-config	PASS	1	0	invalid settings exit nonzero	4/4 invalid configurations rejected
+ST-06	ST-06.ctest	PASS	1	18680	first-frame drop IDR / empty segment	5 gtest(s) passed via filters (logs/gtest_st06.log)
+ST-09	ST-09.grabber	PASS	1	390	LatestFrameGrabber fake device	6 gtest(s) passed via filters (logs/gtest_st09.log)
+ST-12	ST-12.sink-faults	PASS	1	120	FailingSegmentSink write/flush/close/rename	23 gtest(s) passed via filters (logs/gtest_st12.log)
+ST-16	ST-16.sigterm-fast	PASS	1	0	SIGTERM drain	exit 0 in 210 ms, last segment committed; verify_run PASS (rc=0)
+ST-10	ST-10.pytest	PASS	1	1780	FastAPI TestClient contract (ST-10/11/14)	37 passed in 0.87s
+ST-14	ST-14.order-unit	PASS	1	0	ST-10.order unit level	out-of-order 200, last_http_at only (pytest)
+ST-11	ST-11.api-unit	PASS	1	0	202/409/422/503 unit level	pytest server/tests
+ST-01	ST-01.e2e-env	PASS	1	7717	isolated compose project	project=sv-smoke-198763 api=127.0.0.1:52935 broker=127.0.0.1:40683 mqtt-client=host
+ST-10	ST-10.empty-404	PASS	1	2	first GET /status on empty volume	HTTP 404
+ST-10	ST-10.openapi	PASS	1	14	OpenAPI diff	normalized diff = 0
+ST-10	ST-10.boot-h0	PASS	1	203	boot online + H0 (idle)	availability online=yes; H0 after 0.20s boot_seq=1797087208453384 state='idle'
+ST-10	ST-10.schema	PASS	1	0	GET /status schema	H0 body validates against served schema
+ST-11	ST-11.start-202	PASS	1	206	start(A) accepted and applied	HTTP 202, command_id echoed=True, running=yes run_id=1797087208453384-1797087208611973663-1
+ST-11	ST-11.conflict-409	PASS	1	3	same command_id, different body	HTTP 409
+ST-11	ST-11.malformed-422	PASS	1	4	malformed control	HTTP [422, 422, 422]
+ST-14	ST-14.h1	PASS	1	24756	H1 at absolute 25 s period (H0 once per boot)	H0->H1 24.97s (window 20..30 s)
+ST-10	ST-10.saved-files	PASS	1	0	saved_files after H1 (D=2 s)	50 entries, total_files=72, .part entries=0
+ST-12	ST-12.a-h2-fail	PASS	1	29929	H2 real HTTP failure observed	MQTT counter 0->1
+ST-12	ST-12.a-isolation	PASS	1	29929	recording continues during API outage	written_sets 600->1350, committed segments 12->27
+ST-12	ST-12.a-h3-recover	PASS	1	20042	H3 real HTTP 200 + last_http_at moved	H3 at +74.94s, T_recover=18.84s, stale=False
+ST-12	ST-12.b-broker	PASS	1	5821	broker restart: 503 -> resubscribe -> stop(B) applied	503 during outage=yes, collector online again=yes, stop(B) 202=yes, idle=yes, T_recover=4.03s
+ST-11	ST-11.redelivery	PASS	1	6618	start(A)->stop(B)->start(A) redelivered stays idle	raw MQTT redelivery=sent, API re-POST HTTP 202; 2 status messages, all 'idle'
+ST-11	ST-11.target-boot-seq	PASS	1	6620	mismatched target_boot_seq not applied by collector	HTTP 202; 2 status messages, all 'idle'
+ST-11	ST-11.restart3	PASS	1	7929	3 restarts: distinct run_id, earlier runs immutable	run_ids=['1797087208453384-1797087208611973663-1', '1797087208453384-1797087302624251103-2', '1797087208453384-1797087305260582010-3', '1797087208453384-1797087307892921442-4']
+ST-16	ST-16.sigterm	PASS	1	2493	SIGTERM while running: exit 0, last segment committed	exit 0 in 0.06s (WARN >2 s), offline published=yes
+ST-12	ST-12.verify-runs	PASS	1	11287	verify_run.py hard checks on every run	5/5 PASS
+ST-15	ST-15.lwt-retain	PASS	0	2694	LWT retained	fresh subscriber received retained 'offline' LWT
+ST-15	ST-15.sigkill	PASS	1	9646	SIGKILL -> LWT offline -> reboot incomplete_segments, no replay	LWT offline ok, 1 .part kept & counted, offline start (HTTP 202) not replayed, reboot in 6.8s
+ST-10	ST-10.e2e	PASS	0	135620	Compose E2E timeline	orchestrator rc=0 in 135 s
+ST-01	ST-01.duration	PASS	0	0	tier time target	full took 174s (target < 180s)

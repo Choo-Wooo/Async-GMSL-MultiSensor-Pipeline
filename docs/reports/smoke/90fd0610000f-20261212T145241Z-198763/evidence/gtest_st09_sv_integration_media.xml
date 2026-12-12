@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="0" disabled="0" errors="0" time="0.3" timestamp="2026-12-12T23:53:15.106" name="AllTests">
+  <testsuite name="LatestFrameGrabberIntegration" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0.3" timestamp="2026-12-12T23:53:15.106">
+    <testcase name="TraitsReportHostObservationWithoutExposureVerification" status="run" result="completed" time="0" timestamp="2026-12-12T23:53:15.106" classname="LatestFrameGrabberIntegration">
+<properties>
+<property name="spec_req" value="REQ-3.1,REQ-3.2"/>
+<property name="spec_inv" value="INV-4"/>
+<property name="spec_title" value="  host_observation   "/>
+<property name="spec_given" value="    LatestFrameGrabber"/>
+<property name="spec_when" value="traits() "/>
+<property name="spec_then" value="sync_basis=host_observation, exposure_verified=false, live=true"/>
+</properties>
+    </testcase>
+    <testcase name="EmptySlotYieldsMissing" status="run" result="completed" time="0" timestamp="2026-12-12T23:53:15.106" classname="LatestFrameGrabberIntegration">
+<properties>
+<property name="spec_req" value="REQ-3.1,REQ-3.2"/>
+<property name="spec_inv" value=""/>
+<property name="spec_title" value="     Missing"/>
+<property name="spec_given" value="     "/>
+<property name="spec_when" value="  read() "/>
+<property name="spec_then" value="  Missing "/>
+</properties>
+    </testcase>
+    <testcase name="DeliversLatestFrameOnceAndNeverRepeatsIt" status="run" result="completed" time="0.032" timestamp="2026-12-12T23:53:15.107" classname="LatestFrameGrabberIntegration">
+<properties>
+<property name="spec_req" value="REQ-3.1,REQ-3.2"/>
+<property name="spec_inv" value=""/>
+<property name="spec_title" value="      "/>
+<property name="spec_given" value=" seq=7     "/>
+<property name="spec_when" value="read()    "/>
+<property name="spec_then" value="  seq=7  host arrival ,    Missing "/>
+</properties>
+    </testcase>
+    <testcase name="OverwritesUnconsumedFramesAndServesTheNewest" status="run" result="completed" time="0.032" timestamp="2026-12-12T23:53:15.139" classname="LatestFrameGrabberIntegration">
+<properties>
+<property name="spec_req" value="REQ-3.1,REQ-3.2"/>
+<property name="spec_inv" value=""/>
+<property name="spec_title" value="      "/>
+<property name="spec_given" value="   1, 2, 3    "/>
+<property name="spec_when" value="overwritten()   read() "/>
+<property name="spec_then" value="overwritten 2  seq=3  "/>
+</properties>
+    </testcase>
+    <testcase name="ExpiresFramesOlderThanTwoPeriods" status="run" result="completed" time="0.184" timestamp="2026-12-12T23:53:15.171" classname="LatestFrameGrabberIntegration">
+<properties>
+<property name="spec_req" value="REQ-3.1,REQ-3.2"/>
+<property name="spec_inv" value="INV-4"/>
+<property name="spec_title" value="     "/>
+<property name="spec_given" value="  3 (120 ms)    "/>
+<property name="spec_when" value="read()       read() "/>
+<property name="spec_then" value="  Missing   (seq=6)  "/>
+</properties>
+    </testcase>
+    <testcase name="StopReleasesBlockedReaderAndGrabberPromptly" status="run" result="completed" time="0.05" timestamp="2026-12-12T23:53:15.356" classname="LatestFrameGrabberIntegration">
+<properties>
+<property name="spec_req" value="REQ-3.1,REQ-3.2"/>
+<property name="spec_inv" value="INV-6"/>
+<property name="spec_title" value="    reader grabber  "/>
+<property name="spec_given" value="10 s    reader     grabber "/>
+<property name="spec_when" value="StopState::request_stop()  grabber "/>
+<property name="spec_then" value="reader 2 s     grabber  2 s    "/>
+<property name="metric_grabber_shutdown_ms" value="0.103152"/>
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

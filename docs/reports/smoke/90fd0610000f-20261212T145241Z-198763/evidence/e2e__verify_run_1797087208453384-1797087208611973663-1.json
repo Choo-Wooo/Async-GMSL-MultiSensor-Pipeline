@@ -1,0 +1,4712 @@
+[... truncated, tail 128 KiB ...]
+ICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_000/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78230,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 53,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SEI": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_000/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78283,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 53,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SEI": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_000/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_000",
+      "range_ns": [
+        0,
+        2000000000
+      ],
+      "segment_id": 0,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77518,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_001/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 79113,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_001/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78200,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_001/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_001",
+      "range_ns": [
+        2000000000,
+        4000000000
+      ],
+      "segment_id": 1,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 79034,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_002/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77878,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_002/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77477,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_002/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_002",
+      "range_ns": [
+        4000000000,
+        6000000000
+      ],
+      "segment_id": 2,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77844,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_003/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77392,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_003/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78476,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_003/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_003",
+      "range_ns": [
+        6000000000,
+        8000000000
+      ],
+      "segment_id": 3,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77884,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_004/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77498,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_004/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78644,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_004/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_004",
+      "range_ns": [
+        8000000000,
+        10000000000
+      ],
+      "segment_id": 4,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78370,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_005/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78185,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_005/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78536,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_005/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_005",
+      "range_ns": [
+        10000000000,
+        12000000000
+      ],
+      "segment_id": 5,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77708,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_006/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 79236,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_006/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77674,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_006/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_006",
+      "range_ns": [
+        12000000000,
+        14000000000
+      ],
+      "segment_id": 6,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 79644,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_007/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77378,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_007/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77610,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_007/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_007",
+      "range_ns": [
+        14000000000,
+        16000000000
+      ],
+      "segment_id": 7,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77385,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_008/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77426,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_008/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78181,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_008/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_008",
+      "range_ns": [
+        16000000000,
+        18000000000
+      ],
+      "segment_id": 8,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77664,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_009/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78818,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_009/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77334,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_009/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_009",
+      "range_ns": [
+        18000000000,
+        20000000000
+      ],
+      "segment_id": 9,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78573,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_010/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77487,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_010/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78114,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_010/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_010",
+      "range_ns": [
+        20000000000,
+        22000000000
+      ],
+      "segment_id": 10,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78120,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_011/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78288,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_011/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77483,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_011/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_011",
+      "range_ns": [
+        22000000000,
+        24000000000
+      ],
+      "segment_id": 11,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77982,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_012/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77633,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_012/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78218,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_012/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_012",
+      "range_ns": [
+        24000000000,
+        26000000000
+      ],
+      "segment_id": 12,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77818,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_013/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77855,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_013/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77973,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_013/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_013",
+      "range_ns": [
+        26000000000,
+        28000000000
+      ],
+      "segment_id": 13,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77634,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_014/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78276,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_014/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78439,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_014/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_014",
+      "range_ns": [
+        28000000000,
+        30000000000
+      ],
+      "segment_id": 14,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77693,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_015/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77867,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_015/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77816,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_015/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_015",
+      "range_ns": [
+        30000000000,
+        32000000000
+      ],
+      "segment_id": 15,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77806,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_016/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78409,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_016/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78234,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_016/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_016",
+      "range_ns": [
+        32000000000,
+        34000000000
+      ],
+      "segment_id": 16,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77788,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_017/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77541,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_017/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78248,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_017/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_017",
+      "range_ns": [
+        34000000000,
+        36000000000
+      ],
+      "segment_id": 17,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78281,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_018/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78692,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_018/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78036,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_018/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_018",
+      "range_ns": [
+        36000000000,
+        38000000000
+      ],
+      "segment_id": 18,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78648,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_019/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78076,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_019/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78253,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_019/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_019",
+      "range_ns": [
+        38000000000,
+        40000000000
+      ],
+      "segment_id": 19,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78227,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_020/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78375,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_020/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 79106,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_020/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_020",
+      "range_ns": [
+        40000000000,
+        42000000000
+      ],
+      "segment_id": 20,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78159,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_021/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78536,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_021/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78222,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_021/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_021",
+      "range_ns": [
+        42000000000,
+        44000000000
+      ],
+      "segment_id": 21,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78995,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_022/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78093,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_022/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78242,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_022/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_022",
+      "range_ns": [
+        44000000000,
+        46000000000
+      ],
+      "segment_id": 22,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78087,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_023/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78044,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_023/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77488,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_023/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_023",
+      "range_ns": [
+        46000000000,
+        48000000000
+      ],
+      "segment_id": 23,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78177,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_024/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77888,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_024/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78040,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_024/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_024",
+      "range_ns": [
+        48000000000,
+        50000000000
+      ],
+      "segment_id": 24,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78051,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_025/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78185,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_025/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77965,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_025/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_025",
+      "range_ns": [
+        50000000000,
+        52000000000
+      ],
+      "segment_id": 25,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77950,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_026/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78284,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_026/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77762,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_026/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_026",
+      "range_ns": [
+        52000000000,
+        54000000000
+      ],
+      "segment_id": 26,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78189,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_027/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77619,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_027/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78016,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_027/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_027",
+      "range_ns": [
+        54000000000,
+        56000000000
+      ],
+      "segment_id": 27,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78457,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_028/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78198,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_028/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78150,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_028/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_028",
+      "range_ns": [
+        56000000000,
+        58000000000
+      ],
+      "segment_id": 28,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77782,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_029/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78074,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_029/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78138,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_029/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_029",
+      "range_ns": [
+        58000000000,
+        60000000000
+      ],
+      "segment_id": 29,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78210,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_030/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77612,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_030/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78170,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_030/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_030",
+      "range_ns": [
+        60000000000,
+        62000000000
+      ],
+      "segment_id": 30,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77489,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_031/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77414,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_031/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78132,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_031/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_031",
+      "range_ns": [
+        62000000000,
+        64000000000
+      ],
+      "segment_id": 31,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78009,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_032/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78862,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_032/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78930,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_032/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_032",
+      "range_ns": [
+        64000000000,
+        66000000000
+      ],
+      "segment_id": 32,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78339,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_033/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78549,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_033/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77701,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_033/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_033",
+      "range_ns": [
+        66000000000,
+        68000000000
+      ],
+      "segment_id": 33,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78490,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_034/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78257,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_034/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78504,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_034/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_034",
+      "range_ns": [
+        68000000000,
+        70000000000
+      ],
+      "segment_id": 34,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78036,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_035/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78115,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_035/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 76466,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_035/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_035",
+      "range_ns": [
+        70000000000,
+        72000000000
+      ],
+      "segment_id": 35,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 78033,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_036/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 76913,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_036/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77996,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_036/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_036",
+      "range_ns": [
+        72000000000,
+        74000000000
+      ],
+      "segment_id": 36,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 76673,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_037/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77537,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_037/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77337,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_037/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_037",
+      "range_ns": [
+        74000000000,
+        76000000000
+      ],
+      "segment_id": 37,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77266,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_038/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77499,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_038/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77329,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_038/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_038",
+      "range_ns": [
+        76000000000,
+        78000000000
+      ],
+      "segment_id": 38,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77349,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_039/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77096,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_039/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 50,
+            "file_size": 77544,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 50,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 52,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 49,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_039/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "50",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 50,
+        "1": 50,
+        "2": 50
+      },
+      "name": "segment_039",
+      "range_ns": [
+        78000000000,
+        80000000000
+      ],
+      "segment_id": 39,
+      "sensor_samples": 20,
+      "sets": {
+        "accepted_sets": 50,
+        "dropped_sets": 0,
+        "expected_sets": 50,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 50,
+        "timeout": 0
+      },
+      "video_empty": false
+    },
+    {
+      "channels": {
+        "0": {
+          "annexb": {
+            "access_units": 8,
+            "file_size": 9432,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 8,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 10,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 7,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_040/channel_0.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "8",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "1": {
+          "annexb": {
+            "access_units": 8,
+            "file_size": 9597,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 8,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 10,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 7,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_040/channel_1.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "8",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        },
+        "2": {
+          "annexb": {
+            "access_units": 8,
+            "file_size": 9551,
+            "first_vcl_type": 5,
+            "index_checked": true,
+            "index_rows": 8,
+            "keyframes": 1,
+            "max_slices_per_au": 1,
+            "nal_count": 10,
+            "nal_types": {
+              "IDR": 1,
+              "PPS": 1,
+              "SLICE": 7,
+              "SPS": 1
+            },
+            "ok": true,
+            "path": "<data>/smoke/20261212T145241Z-198763/e2e/recordings/run_1797087208453384-1797087208611973663-1/segment_040/channel_2.h264"
+          },
+          "ffprobe": {
+            "codec_name": "h264",
+            "height": 1080,
+            "nb_read_frames": "8",
+            "pix_fmt": "yuv420p",
+            "rc": 0,
+            "width": 1920
+          },
+          "strict_decode_rc": 0
+        }
+      },
+      "frames_per_channel": {
+        "0": 8,
+        "1": 8,
+        "2": 8
+      },
+      "name": "segment_040",
+      "range_ns": [
+        80000000000,
+        82000000000
+      ],
+      "segment_id": 40,
+      "sensor_samples": 3,
+      "sets": {
+        "accepted_sets": 8,
+        "dropped_sets": 0,
+        "expected_sets": 8,
+        "missing": 0,
+        "offset": 0,
+        "overload": 0,
+        "sync_passed": 8,
+        "timeout": 0
+      },
+      "video_empty": false
+    }
+  ],
+  "status": "PASS",
+  "tool": "verify_run",
+  "totals": {
+    "accepted_sets": 2008,
+    "barcode": {
+      "crc_error": 0,
+      "frames": 6024,
+      "mismatch": 0,
+      "ok": 6024,
+      "unreadable": 0
+    },
+    "dropped": {
+      "missing": 0,
+      "offset": 0,
+      "overload": 0,
+      "timeout": 0
+    },
+    "dropped_sets": 0,
+    "expected_sets": 2008,
+    "frames_per_channel": {
+      "0": 2008,
+      "1": 2008,
+      "2": 2008
+    },
+    "missing": 0,
+    "offset": 0,
+    "overload": 0,
+    "segment_duration_ns": 2000000000,
+    "segments": 41,
+    "sensor_join": {
+      "cross_segment_lookbacks": 0,
+      "max_age_ns": 80000000,
+      "reasons": {
+        "ok": 2008
+      },
+      "targets": 2008
+    },
+    "sync_passed": 2008,
+    "sync_success_rate": 1.0,
+    "timeout": 0,
+    "written_expected_ratio": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0
+    },
+    "written_sets": 2008
+  },
+  "warnings": []
+}

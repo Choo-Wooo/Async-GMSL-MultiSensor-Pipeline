@@ -1,0 +1,588 @@
+{
+  "schema": "sv-smoke-results/1",
+  "invocation": "20261212T145241Z-198763",
+  "mode": "full",
+  "commit": "90fd0610000f",
+  "git_dirty": "false",
+  "project": "sv-smoke-198763",
+  "generated_at": "2026-12-12T14:55:36Z",
+  "with_network": false,
+  "with_webcam": false,
+  "timing_s": {
+    "prepare": 0.0,
+    "test": 175.3,
+    "total": 175.3,
+    "target": 180
+  },
+  "overall": "PASS",
+  "exit_code": 0,
+  "verdict": {
+    "integrity": "PASS",
+    "performance": "NOT RUN (tools/bench_suite.sh)",
+    "safety": "Gate PASS (20261212T144933Z-184220); Soak: see perf_report.md BM-E",
+    "optional_device": "NOT RUN (--with-webcam)"
+  },
+  "counts": {
+    "FAIL": 0,
+    "TIMEOUT": 0,
+    "BLOCKED": 0,
+    "WARN": 0,
+    "PASS": 47,
+    "SKIP": 0
+  },
+  "rtm": [
+    {
+      "id": "ST-01",
+      "tier": "F/E",
+      "title": "environment, ext4, Docker, paths",
+      "status": "PASS",
+      "checks": 8,
+      "note": "ST-01.crlf; ST-01.docker; ST-01.duration; ST-01.e2e-env; ST-01.ext4; ST-01.samples; ST-01.space; ST-01.tools"
+    },
+    {
+      "id": "ST-02",
+      "tier": "F/Q",
+      "title": "presets, static analysis, SV_CORE_ONLY, build hash",
+      "status": "PASS",
+      "checks": 1,
+      "note": "ST-02.build-hash"
+    },
+    {
+      "id": "ST-03",
+      "tier": "F/Q",
+      "title": "deterministic core + concurrency units",
+      "status": "PASS",
+      "checks": 1,
+      "note": "ST-03.unit"
+    },
+    {
+      "id": "ST-04",
+      "tier": "F/E",
+      "title": "3ch 25fps split + Annex-B/index",
+      "status": "PASS",
+      "checks": 2,
+      "note": "ST-04.split; ST-04.verify"
+    },
+    {
+      "id": "ST-05",
+      "tier": "F/E",
+      "title": "4ch 30fps barcode three-way, sync, sensors",
+      "status": "PASS",
+      "checks": 1,
+      "note": "ST-05.barcode"
+    },
+    {
+      "id": "ST-06",
+      "tier": "F",
+      "title": "short last segment, first-frame drop IDR, empty segment",
+      "status": "PASS",
+      "checks": 3,
+      "note": "ST-06.ctest; ST-06.short-last; ST-06.verify"
+    },
+    {
+      "id": "ST-07",
+      "tier": "F",
+      "title": "MP4/AVI + CSV recovery + invalid config",
+      "status": "PASS",
+      "checks": 3,
+      "note": "ST-07.containers; ST-07.csv-recovery; ST-07.invalid-config"
+    },
+    {
+      "id": "ST-08",
+      "tier": "E/Ext",
+      "title": "RTSP/HLS ingest, outage, recovery, seeded sensor",
+      "status": "NOT RUN",
+      "checks": 0,
+      "note": "requires --with-network"
+    },
+    {
+      "id": "ST-09",
+      "tier": "F/H",
+      "title": "webcam: fake grabber / physical device",
+      "status": "PASS",
+      "checks": 1,
+      "note": "ST-09.grabber"
+    },
+    {
+      "id": "ST-10",
+      "tier": "F/E",
+      "title": "Compose E2E, OpenAPI, 404, stale, saved_files",
+      "status": "PASS",
+      "checks": 7,
+      "note": "ST-10.boot-h0; ST-10.e2e; ST-10.empty-404; ST-10.openapi; ST-10.pytest; ST-10.saved-files; ST-10.schema"
+    },
+    {
+      "id": "ST-11",
+      "tier": "F/E",
+      "title": "command idempotency, 409/422, 3 restarts",
+      "status": "PASS",
+      "checks": 7,
+      "note": "ST-11.api-unit; ST-11.conflict-409; ST-11.malformed-422; ST-11.redelivery; ST-11.restart3; ST-11.start-202; ST-11.target-boot-seq"
+    },
+    {
+      "id": "ST-12",
+      "tier": "F/E",
+      "title": "fault isolation H0-H3, broker restart, sink faults",
+      "status": "PASS",
+      "checks": 6,
+      "note": "ST-12.a-h2-fail; ST-12.a-h3-recover; ST-12.a-isolation; ST-12.b-broker; ST-12.sink-faults; ST-12.verify-runs"
+    },
+    {
+      "id": "ST-13",
+      "tier": "F/E",
+      "title": "alias ST-04.annex",
+      "status": "PASS",
+      "checks": 1,
+      "note": "ST-13.annex"
+    },
+    {
+      "id": "ST-14",
+      "tier": "F/E",
+      "title": "alias ST-10.order",
+      "status": "PASS",
+      "checks": 2,
+      "note": "ST-14.h1; ST-14.order-unit"
+    },
+    {
+      "id": "ST-15",
+      "tier": "E",
+      "title": "alias ST-12.crash (SIGKILL/LWT/incomplete)",
+      "status": "PASS",
+      "checks": 2,
+      "note": "ST-15.lwt-retain; ST-15.sigkill"
+    },
+    {
+      "id": "ST-16",
+      "tier": "F/E",
+      "title": "alias ST-12.shutdown (SIGTERM)",
+      "status": "PASS",
+      "checks": 2,
+      "note": "ST-16.sigterm; ST-16.sigterm-fast"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ST-01",
+      "sub": "ST-01.tools",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "tool versions",
+      "message": "bash 5.1.16(1)-release;Python 3.10.12;ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg develop;cmake version 3.22.1"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.crlf",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "LF line endings",
+      "message": "no CRLF in tracked text types"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.ext4",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "data/build on ext4",
+      "message": "SV_DATA_ROOT fs=ext4"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.space",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "free space",
+      "message": "942 GiB free"
+    },
+    {
+      "id": "ST-02",
+      "sub": "ST-02.build-hash",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "Release build matches source",
+      "message": "source hash b726f5e06ca6"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.samples",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "sample hashes",
+      "message": "checksums.sha256 verified"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.docker",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "Docker daemon",
+      "message": "5.8.1, project sv-smoke-198763"
+    },
+    {
+      "id": "ST-03",
+      "sub": "ST-03.unit",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 320,
+      "name": "deterministic core + concurrency units",
+      "message": "153 test(s): 100% tests passed, 0 tests failed out of 153"
+    },
+    {
+      "id": "ST-04",
+      "sub": "ST-04.split",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 6390,
+      "name": "3ch 25fps 150 ticks -> 50/50/50",
+      "message": "segments 000:50 001:50 002:50"
+    },
+    {
+      "id": "ST-04",
+      "sub": "ST-04.verify",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "verify_run all hard checks",
+      "message": "verify_run PASS (rc=0)"
+    },
+    {
+      "id": "ST-13",
+      "sub": "ST-13.annex",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "ST-04.annex: SPS/PPS->IDR, AU byte ranges, strict decode",
+      "message": "alias of ST-04.verify (h264_inspect + ffprobe/ffmpeg -xerror)"
+    },
+    {
+      "id": "ST-05",
+      "sub": "ST-05.barcode",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "4ch 30fps barcode/sync/sensor",
+      "message": "verify_run PASS (rc=0)"
+    },
+    {
+      "id": "ST-06",
+      "sub": "ST-06.short-last",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "125 ticks -> 50/50/25",
+      "message": "segments 000:50 001:50 002:25"
+    },
+    {
+      "id": "ST-06",
+      "sub": "ST-06.verify",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "verify_run short-last run",
+      "message": "verify_run PASS (rc=0)"
+    },
+    {
+      "id": "ST-07",
+      "sub": "ST-07.containers",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 2860,
+      "name": "MP4 2ch + AVI 1ch 1080p",
+      "message": "verify_run PASS (rc=0)"
+    },
+    {
+      "id": "ST-07",
+      "sub": "ST-07.csv-recovery",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "CSV broken row diagnostics",
+      "message": "sensor CSV line 12: non_numeric"
+    },
+    {
+      "id": "ST-07",
+      "sub": "ST-07.invalid-config",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "invalid settings exit nonzero",
+      "message": "4/4 invalid configurations rejected"
+    },
+    {
+      "id": "ST-06",
+      "sub": "ST-06.ctest",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 18680,
+      "name": "first-frame drop IDR / empty segment",
+      "message": "5 gtest(s) passed via filters (logs/gtest_st06.log)"
+    },
+    {
+      "id": "ST-09",
+      "sub": "ST-09.grabber",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 390,
+      "name": "LatestFrameGrabber fake device",
+      "message": "6 gtest(s) passed via filters (logs/gtest_st09.log)"
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.sink-faults",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 120,
+      "name": "FailingSegmentSink write/flush/close/rename",
+      "message": "23 gtest(s) passed via filters (logs/gtest_st12.log)"
+    },
+    {
+      "id": "ST-16",
+      "sub": "ST-16.sigterm-fast",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "SIGTERM drain",
+      "message": "exit 0 in 210 ms, last segment committed; verify_run PASS (rc=0)"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.pytest",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 1780,
+      "name": "FastAPI TestClient contract (ST-10/11/14)",
+      "message": "37 passed in 0.87s"
+    },
+    {
+      "id": "ST-14",
+      "sub": "ST-14.order-unit",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "ST-10.order unit level",
+      "message": "out-of-order 200, last_http_at only (pytest)"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.api-unit",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "202/409/422/503 unit level",
+      "message": "pytest server/tests"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.e2e-env",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 7717,
+      "name": "isolated compose project",
+      "message": "project=sv-smoke-198763 api=127.0.0.1:52935 broker=127.0.0.1:40683 mqtt-client=host"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.empty-404",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 2,
+      "name": "first GET /status on empty volume",
+      "message": "HTTP 404"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.openapi",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 14,
+      "name": "OpenAPI diff",
+      "message": "normalized diff = 0"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.boot-h0",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 203,
+      "name": "boot online + H0 (idle)",
+      "message": "availability online=yes; H0 after 0.20s boot_seq=1797087208453384 state='idle'"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.schema",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "GET /status schema",
+      "message": "H0 body validates against served schema"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.start-202",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 206,
+      "name": "start(A) accepted and applied",
+      "message": "HTTP 202, command_id echoed=True, running=yes run_id=1797087208453384-1797087208611973663-1"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.conflict-409",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 3,
+      "name": "same command_id, different body",
+      "message": "HTTP 409"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.malformed-422",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 4,
+      "name": "malformed control",
+      "message": "HTTP [422, 422, 422]"
+    },
+    {
+      "id": "ST-14",
+      "sub": "ST-14.h1",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 24756,
+      "name": "H1 at absolute 25 s period (H0 once per boot)",
+      "message": "H0->H1 24.97s (window 20..30 s)"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.saved-files",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 0,
+      "name": "saved_files after H1 (D=2 s)",
+      "message": "50 entries, total_files=72, .part entries=0"
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.a-h2-fail",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 29929,
+      "name": "H2 real HTTP failure observed",
+      "message": "MQTT counter 0->1"
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.a-isolation",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 29929,
+      "name": "recording continues during API outage",
+      "message": "written_sets 600->1350, committed segments 12->27"
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.a-h3-recover",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 20042,
+      "name": "H3 real HTTP 200 + last_http_at moved",
+      "message": "H3 at +74.94s, T_recover=18.84s, stale=False"
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.b-broker",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 5821,
+      "name": "broker restart: 503 -> resubscribe -> stop(B) applied",
+      "message": "503 during outage=yes, collector online again=yes, stop(B) 202=yes, idle=yes, T_recover=4.03s"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.redelivery",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 6618,
+      "name": "start(A)->stop(B)->start(A) redelivered stays idle",
+      "message": "raw MQTT redelivery=sent, API re-POST HTTP 202; 2 status messages, all 'idle'"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.target-boot-seq",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 6620,
+      "name": "mismatched target_boot_seq not applied by collector",
+      "message": "HTTP 202; 2 status messages, all 'idle'"
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.restart3",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 7929,
+      "name": "3 restarts: distinct run_id, earlier runs immutable",
+      "message": "run_ids=['1797087208453384-1797087208611973663-1', '1797087208453384-1797087302624251103-2', '1797087208453384-1797087305260582010-3', '1797087208453384-1797087307892921442-4']"
+    },
+    {
+      "id": "ST-16",
+      "sub": "ST-16.sigterm",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 2493,
+      "name": "SIGTERM while running: exit 0, last segment committed",
+      "message": "exit 0 in 0.06s (WARN >2 s), offline published=yes"
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.verify-runs",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 11287,
+      "name": "verify_run.py hard checks on every run",
+      "message": "5/5 PASS"
+    },
+    {
+      "id": "ST-15",
+      "sub": "ST-15.lwt-retain",
+      "status": "PASS",
+      "required": false,
+      "duration_ms": 2694,
+      "name": "LWT retained",
+      "message": "fresh subscriber received retained 'offline' LWT"
+    },
+    {
+      "id": "ST-15",
+      "sub": "ST-15.sigkill",
+      "status": "PASS",
+      "required": true,
+      "duration_ms": 9646,
+      "name": "SIGKILL -> LWT offline -> reboot incomplete_segments, no replay",
+      "message": "LWT offline ok, 1 .part kept & counted, offline start (HTTP 202) not replayed, reboot in 6.8s"
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.e2e",
+      "status": "PASS",
+      "required": false,
+      "duration_ms": 135620,
+      "name": "Compose E2E timeline",
+      "message": "orchestrator rc=0 in 135 s"
+    },
+    {
+      "id": "ST-01",
+      "sub": "ST-01.duration",
+      "status": "PASS",
+      "required": false,
+      "duration_ms": 0,
+      "name": "tier time target",
+      "message": "full took 174s (target < 180s)"
+    }
+  ]
+}
