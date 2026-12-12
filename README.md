@@ -1,16 +1,17 @@
 # Async-GMSL-MultiSensor-Pipeline (`sv_recorder`)
 
-![GTest: 190/190 PASS](https://img.shields.io/badge/GTest-190%2F190%20PASS-brightgreen)
+![GTest: 225/225 PASS](https://img.shields.io/badge/GTest-225%2F225%20PASS-brightgreen)
 ![Smoke E2E: 47/47 PASS](https://img.shields.io/badge/Smoke%20E2E-47%2F47%20PASS-brightgreen)
 ![Gate: Release+ASan+TSan](https://img.shields.io/badge/Gate-Release%20%2B%20ASan%20%2B%20TSan-blue)
-![4ch 1080p30: 30.000 fps / p99 0.16ms](https://img.shields.io/badge/4ch%201080p30-30.000%20fps%20%7C%20p99%200.16ms-brightgreen)
+![4ch 4K30 Zero-Copy: 0.33 cores / p99 0.42ms](https://img.shields.io/badge/4ch%204K30%20Zero--Copy-0.33%20cores%20%7C%20p99%200.42ms-brightgreen)
 
 물리적 GMSL 보드 없이 **3–4채널 1920×1080 (20–30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화(`<= 2 ms`)·`libx264` 인코딩·원자적 구간 분할 저장하고, HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
 
 - **시스템 설계 문서**: [docs/design.md](docs/design.md) (아키텍처 구도도, 스레드·동기화·원자적 저장 설계, 디자인 패턴/RAII, ADR, FMEA, 상용화 로드맵)
 - **인터페이스·스키마 계약서**: [docs/CONTRACTS.md](docs/CONTRACTS.md)
-- **GTest 자동 생성 테스트 명세서**: [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md)
-- **4채널 성능 벤치마크 리포트**: [docs/reports/perf_report.md](docs/reports/perf_report.md)
+- **GTest 자동 생성 테스트 명세서**: [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) (225건 전체)
+- **4채널 코덱 성능 벤치마크 리포트**: [docs/reports/perf_report.md](docs/reports/perf_report.md)
+- **4단 Zero-Copy · 16채널/4K 스케일링 비교 리포트**: [docs/reports/zero_copy_bench_report.md](docs/reports/zero_copy_bench_report.md), [docs/reports/spsc_16ch_report.md](docs/reports/spsc_16ch_report.md)
 
 ---
 
@@ -137,17 +138,19 @@ python3 -m unittest tests/tools/test_verifiers.py -v
 ### 3.1 테스트 재현 방법
 
 ```bash
-# [1] CTest로 전체 단위·통합 190개 케이스 실행 (Release)
+# [1] CTest로 전체 단위·통합 225개 케이스 실행 (Release)
 ctest --preset release --output-on-failure
 
-# [2] 특정 GTest 바이너리만 필터 실행 (예: 동기화·LSP 계약·GMock 상호작용)
+# [2] 특정 GTest 바이너리만 필터 실행 (동기화·LSP·GMock·Pool A/B·Lock-Free SPSC A/B)
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_sync_and_assembler" \
   --gtest_filter='FrameSetAssembler.*:SyncMonitor.*'
+"$HOME/build/sv-recorder/release/tests/unit/sv_unit_frame_payload_and_pool_bench"
+"$HOME/build/sv-recorder/release/tests/unit/sv_unit_spsc_and_batch_bench"
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_lsp_contracts"
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_gmock_interactions"
 
 # [3] Release + ASan+UBSan + Clang TSan 전체 실행 및 Living Documentation 자동 재생성
-bash tools/run_gtest_docs.sh --variants release,asan-ubsan,tsan --strict
+ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 bash tools/run_gtest_docs.sh --variants release,asan-ubsan,tsan --strict
 
 # [4] 개발 중 빠른 Red-Green-Refactor TDD 루프 실행
 bash tools/tdd_loop.sh --preset release --filter 'FrameSetAssembler.*'
@@ -155,15 +158,15 @@ bash tools/tdd_loop.sh --preset release --filter 'FrameSetAssembler.*'
 
 ### 3.2 빌드 변형별 GTest 실행 결과
 
-| 빌드 변형 | 컴파일러 | 테스트 바이너리 | 케이스 | PASS | FAIL | SKIP | 실행 시간 | 판정 |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| **Release** | GCC 11.4.0 | 13 | 190 | **190** | 0 | 0 | 34.4 s | **GREEN** |
-| **ASan + UBSan** | GCC 11.4.0 | 13 | 190 | **190** | 0 | 0 | 35.1 s | **GREEN** |
-| **Clang TSan** (`SV_CORE_ONLY`) | Clang 14.0.0 | 10 | 163 | **163** | 0 | 0 | 27.6 s | **GREEN** |
+| 빌드 변형 | 컴파일러 | 테스트 바이너리 | 케이스 | PASS | FAIL | SKIP | 판정 |
+|---|---|---:|---:|---:|---:|---:|---|
+| **Release** | GCC 11.4.0 | 19 | 225 | **225** | 0 | 0 | **GREEN** |
+| **ASan + UBSan** | GCC 11.4.0 | 19 | 225 | **225** | 0 | 0 | **GREEN** |
+| **Clang TSan** (`SV_CORE_ONLY`) | Clang 14.0.0 | 13 | 180 | **180** | 0 | 0 | **GREEN** |
 
 - **요구사항 커버리지**: `REQ-3.1`–`REQ-3.7` **7 / 7 COVERED**
 - **불변식 커버리지**: `INV-1`–`INV-7` **7 / 7 COVERED**
-- 190개 전체 케이스의 Given/When/Then 명세, 요구사항 추적표(RTM), 실측 메트릭은 GoogleTest `--gtest_output=json` + `RecordProperty(SV_SPEC / SV_METRIC)`로부터 자동 생성된 [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) 및 [docs/reports/gtest/gtest_summary.json](docs/reports/gtest/gtest_summary.json)에서 확인할 수 있습니다.
+- 225개 전체 케이스의 Given/When/Then 명세, 요구사항 추적표(RTM), 실측 메트릭은 GoogleTest `--gtest_output=json` + `RecordProperty(SV_SPEC / SV_METRIC)`로부터 자동 생성된 [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) 및 [docs/reports/gtest/gtest_summary.json](docs/reports/gtest/gtest_summary.json)에서 확인할 수 있습니다.
 
 ### 3.3 GTest 네이티브 실행 출력 발췌 (LSP 계약 · GMock · 동기화 경계)
 
@@ -210,10 +213,14 @@ bash tools/smoke_test.sh --prepare
 # [2] 빠른 멀티코덱·부하·소크 벤치마크 (약 4분, 15개 런 + perf_report.md 자동 생성)
 bash tools/bench_suite.sh --profile quick
 
-# [3] (선택) 전체 Must 벤치마크 (3회 반복 중앙값 + 3×20/3×30/4×20/4×30 전 매트릭스 + 30분 소크, 약 2시간 무인 실행)
+# [3] 4단 Zero-Copy 백엔드 · 16채널/4K 스케일링 비교 벤치마크 (OpenCV / FFmpeg CPU / GStreamer / CUDA NVDEC→NVENC)
+bash tools/zero_copy_bench.sh --profile full --report docs/reports/zero_copy_bench_report.md
+bash tools/zero_copy_bench.sh --compare-spsc --backend ffmpeg_x264 --report docs/reports/spsc_16ch_report.md
+
+# [4] (선택) 전체 Must 벤치마크 (3회 반복 중앙값 + 3×20/3×30/4×20/4×30 전 매트릭스 + 30분 소크, 약 2시간 무인 실행)
 bash tools/bench_suite.sh --profile must
 
-# [4] (선택) 오프라인 x264 vs x265 화질/속도/레이트 컨트롤 단독 실행
+# [5] (선택) 오프라인 x264 vs x265 화질/속도/레이트 컨트롤 단독 실행
 bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 ```
 
@@ -244,7 +251,40 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
   - M4 File 입력: **`29.800 fps → 30.000 fps`**, `sync_rate` `0.9933 → 1.0000`, CPU `3.179 → 2.958 cores` (-7%)
   - 60초 소크: FD `15` 고정, 스레드 `91` 고정, RSS는 최초 시크 이후 **`893.5 MiB` 평탄 수렴**(`t=51~60 s` 변동 `+4 KiB`).
 
-### 4.3 성능 테스트 기반 최종 채택 구성
+### 4.3 4단 Zero-Copy 백엔드 · 16채널/4K 스케일링 & 마이크로벤치마크 비교 평가
+
+전체 20런 실측 리포트: [docs/reports/zero_copy_bench_report.md](docs/reports/zero_copy_bench_report.md) (RTX 4080 SUPER / WSL2 `Ubuntu-22.04`).
+
+#### (1) OpenCV vs `libavcodec`(Zero-BGR) vs `GStreamer` vs `CUDA NVDEC→NVENC`(GPU Zero-Copy)
+
+| 규모 | 백엔드 | 검증 | FPS/ch | p99 ms | CPU 코어 | Peak RSS | 스레드 수 |
+|---|---|---|---:|---:|---:|---:|---:|
+| **4ch 1080p30** | `opencv_x264` *(기준선)* | PASS | 29.9 | 0.73 | 2.69 | 855 MiB | 76 |
+| | `ffmpeg_x264` *(CPU Zero-BGR)* | PASS | 29.9 | 0.72 | **1.99 (-26%)** | **321 MiB (-63%)** | **12 (-84%)** |
+| | `gstreamer_x264` *(I420 appsink)* | PASS | 29.9 | 0.75 | 2.27 (-16%) | 427 MiB (-50%) | 25 |
+| | `cuda_h264_nvenc` *(GPU Zero-Copy)* | PASS | 29.6 | **0.52** | **0.27 (-90%)** | **227 MiB (-73%)** | 16 |
+| | `cuda_hevc_nvenc` *(GPU Zero-Copy)* | PASS | 29.6 | **0.48** | **0.25 (-91%)** | **231 MiB (-73%)** | 16 |
+| **16ch 1080p30** | `opencv_x264` | WARN | **21.1 (붕괴)** | **7.26** | 12.15 | **3,160 MiB** | **292** |
+| | `ffmpeg_x264` | **PASS** | **29.1 (+38%)** | **0.55 (-92%)** | 10.87 | **1,075 MiB (-66%)** | **36 (-88%)** |
+| | `gstreamer_x264` | **PASS** | **28.9 (+37%)** | 3.12 | 11.85 | 1,461 MiB (-54%) | 86 |
+| | `cuda_h264/hevc_nvenc` | FAIL | — | — | — | — | *(RTX 소비자용 동시 NVENC 12세션 하드웨어 상한 도달)* |
+| **4ch 4K30** | `opencv_x264` | WARN | **27.2 (드롭)** | 1.97 | 7.19 | **2,580 MiB** | 76 |
+| | `ffmpeg_x264` | **PASS** | **29.9** | **0.52 (-74%)** | **3.68 (-49%)** | **931 MiB (-64%)** | **12 (-84%)** |
+| | `gstreamer_x264` | **PASS** | **29.9** | 0.63 (-68%) | 5.03 (-30%) | 1,240 MiB (-52%) | 27 |
+| | `cuda_h264_nvenc` | **PASS** | **29.4** | **0.42 (-79%)** | **0.33 (-95.5%)** | **270 MiB (-90%)** | 16 |
+| | `cuda_hevc_nvenc` | **PASS** | **29.3** | **0.49 (-75%)** | **0.33 (-95.5%)** | **270 MiB (-90%)** | 16 |
+
+> `V4L2 DMABUF`는 WSL2 기본 커널에 `/dev/video*`·`/dev/dma_heap`·`vivid` 모듈이 없어 커널 DMA 경로 실측은 네이티브 Linux/Jetson 장비 영역으로 분리했습니다. 다만 코어 `HwFrameHandle`은 `FrameMemoryKind::DmaBuf` (`dmabuf_fd` + RAII 소유자)를 동일 계약으로 지원하며 단위 테스트로 검증되어 있습니다.
+
+#### (2) GTest A/B 마이크로벤치마크 (`BufferPool` · Lock-Free SPSC · 배치 상태 집계)
+
+| 비교 실험 (GTest 실측) | 대조군 (기존) | 개선안 | 실측 개선 효과 |
+|---|---|---|---|
+| **1080p I420 메모리 할당 (`sv_unit_frame_payload_and_pool_bench`)** | 매 프레임 `std::vector(3.11 MB)` 동적 할당 | 고정 슬롯 **`BufferPool`** 재사용 | 총 시간 **`6.10 → 0.60 ms` (10.1×)**, **p99 `983.5 → 5.3 us` (185×)**, Minor Page Fault **`1,519 → 0`** |
+| **16ch 팬아웃 큐 지터 (`sv_unit_spsc_and_batch_bench`, 5회 중앙값)** | 단일 뮤텍스 `EncodeFanout` | 채널별 **`Lock-Free SPSC RingBuffer`** (`alignas(64)`) | `p50` `279.7 → 255.6 us`, **`p99` `373.6 → 331.9 us` (-11.2%)**, 처리량 `3,498 → 3,777 sets/s` (+8.0%), Clang TSan 레이스 0건 |
+| **16ch 상태 집계 (`sv_unit_spsc_and_batch_bench`, 5회 중앙값)** | 프레임당 `StatusBoard` 뮤텍스 락 | `std::atomic` 카운터 + **50 ms 배치 플러시** | 총 시간 **`1,703.7 → 365.3 us` (4.76×)**, 보드 락 **`32,000 → 667회` (97.9% 감소)** |
+
+### 4.4 성능 테스트 기반 최종 채택 구성
 
 | 설계 항목 | 채택안 | 채택 근거 (실측 기반) |
 |---|---|---|

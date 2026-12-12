@@ -366,6 +366,8 @@ stateDiagram-v2
 | **ADR-3** | **실시간 기본 코덱 `libx264` 채택 (+ 상용화 시 `VBV` 권장)** | Raw `YUV420p` 직접 저장 / `libx265` 실시간 인코딩 | 실측([perf_report.md](reports/perf_report.md)): Raw `YUV420p`는 12초에 **4.24 GB**(`246.2 MB/s`)로 장시간 녹화 불가. 오프라인 4채널 동시 인코딩에서 `x265`는 고엔트로피 1080p 기준 **189 fps**(약 4코어 포화)로 실시간 여유가 좁은 반면 `x264`는 **2712 fps**로 14배 빠르며, 파이프라인 전체(디코딩+동기화+인코딩+저장)가 **2.96코어로 4ch 30fps**를 달성한다. 스토리지 용량 예측성이 중요할 때는 `ABR 6M + VBV(6M/12M)`가 `CRF 23`(24.1 Mbps) 대비 대역폭을 통제하고 `ABR` 대비 IDR 피크를 3배(`248 KB → 78 KB`) 줄인다. |
 | **ADR-4** | **`FileVideoSource` 루프 되감기 `seek` 우선 + `open()` 폴백** | EOF마다 `cv::VideoCapture::open()` 재호출 | 실측 결과 `seek`는 `wrap+grab` 지연이 3배 짧고(`~7 ms` vs `~20 ms`) FFmpeg 디코더 스레드풀 재생성을 없애 4ch 30fps 사전 등록 목표를 2/2 100% 달성했다. |
 | **ADR-5** | **API 서버 상태 저장소로 `SQLite` 채택** | 인메모리 딕셔너리 전용 / 별도 PostgreSQL | 단일 파일로 Compose 볼륨 영속화와 원자적 트랜잭션을 제공하며, 서버 재시작 후에도 `(boot_seq, status_seq)` 단조 비교와 `command_id` 409 충돌 검출을 외부 DB 컨테이너 없이 보장한다. |
+| **ADR-6** | **4단 백엔드 계층화 (`OpenCV` / `libavcodec` / `GStreamer` / `CUDA NVDEC→NVENC`) + `HwFrameHandle`** | OpenCV 단일 입력 고정 | 16ch 1080p에서 OpenCV는 `21.1 fps`·`3.16 GB`·`292 스레드`로 붕괴한 반면 `libavcodec` CPU Zero-BGR은 `29.1 fps`·`1.08 GB`·`36 스레드`(`p99 0.55 ms`)를 유지했고, 4ch 4K에서 `CUDA NVDEC→NVENC` GPU Zero-Copy는 CPU를 **95.5%(`7.19 → 0.33 cores`)**, RSS를 **90%(`2,580 → 270 MiB`)** 절감했다([zero_copy_bench_report.md](reports/zero_copy_bench_report.md)). `sv_core`는 타입 소거 `HwFrameHandle`만 알아 외부 SDK 의존 0 원칙을 유지한다. |
+| **ADR-7** | **선택형 `Lock-Free SPSC RingBuffer` + `atomic` 배치 상태 집계** | 단일 뮤텍스 `EncodeFanout` + 프레임당 `StatusBoard` 락 | 16ch 고빈도 GTest 5회 중앙값 실측에서 SPSC는 `p99` 지터를 **11.2%(`373.6 → 331.9 us`)** 줄였고, 50 ms 배치 집계는 `StatusBoard` 락을 **97.9%(`32,000 → 667회`, 4.76× 가속)** 절감했으며 Clang 14 TSan 20회 스트레스에서 레이스 0건을 검증했다. |
 
 ---
 
@@ -403,5 +405,5 @@ stateDiagram-v2
 | **하드웨어 동기화** | `IVideoSource` + `SourceTraits` (`clock_domain`, `reference_event` 예약) | GMSL2 Deserializer(MAX9296) FSYNC 트리거 + PTP(IEEE 1588, `ptp4l`/`phc2sys`) 연동 어댑터 추가 → `sync_basis=hardware`, `exposure_verified=true` 자동 승격 |
 | **하드웨어 가속 인코딩** | `IEncoder` (`X264Encoder` CPU) | Jetson `NvVideoEncoder`(V4L2 M2M) 또는 `NVENC` 구현체 추가. CPU 점유율을 1코어 미만으로 낮추고 4–8채널 `H.265` 4K/60fps 실시간 인코딩 지원 |
 | **컨테이너 및 원격 스토리지** | Raw Annex-B `.h264` + 사이드카 CSV + 로컬 ext4 | 구간 완료(`CommitHandler`) 훅에 fMP4/MCAP 패키징 및 비동기 업로더(S3/MinIO, 체크섬 검증·대역폭 제한·로컬 Ring-Buffer 디스크 순환 삭제) 연결 |
-| **보안 및 다중 수집기 관제** | `network.tls` 설정 슬롯 예약, `collector_id` 멀티테넌트 저장소 | mTLS(클라이언트 인증서) + MQTT ACL + API JWT/RBAC 인증, PostgreSQL/TimescaleDB 백엔드 교체 |
-| **운영 관측성 및 복원력** | HTTP/MQTT 상태 JSON, `incomplete_segments` 집계 | Prometheus `/metrics` 노출 + Grafana 대시보드(오프셋 p99, 드롭률, 디스크 잔여 시간 경보), `systemd` Watchdog + A/B 파티션 OTA 업데이트 |
+| **보안 및 다중 수집기 관제** | `network.tls` 설정 슬롯 예약, `collector_id` 멀티테넌트 저장소 | 공용 `video/control`을 `v2/{tenant}/{device}/control\|status\|availability\|result`로 격리 + mTLS·인증서 신원 대조·MQTT ACL·상태/제어 스위치 분리, 100대+ 규모에서 SQLite 단일 쓰기 락 분리(수신 큐/PostgreSQL) |
+| **운영 관측성 및 복원력** | HTTP/MQTT 상태 JSON, `incomplete_segments` 집계 | Prometheus `/metrics`(채널별 드롭 사유·단계별 p99·GPU/NVMe 온도), `SyncMonitor` 고정 크기 히스토그램 전환(장기 운전 O(N) 힙 방지), `fs::space()` 주기/바이트 배치 조회, 라이브 중복 `BufferPool` 제거, `fdatasync`/상위 디렉터리 `fsync` 정전 내구성 강화, 16세션 NVENC T0 사전 예열 검증, 증거 보존 부분 기록 모드, 하드웨어 `/dev/watchdog` + A/B 파티션 OTA |
