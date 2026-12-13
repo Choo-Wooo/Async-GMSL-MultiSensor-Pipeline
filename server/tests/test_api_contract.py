@@ -1,7 +1,7 @@
 """FastAPI OpenAPI contract tests (ST-10 / ST-10.order = ST-14 / ST-11).
 
 Contract source: docs/CONTRACTS.md ("REST, MQTT and server injection",
-"Status body"), refining docs/INTEGRATED_DESIGN.md sections 2.6 and 6.3.  Everything
+"Status body") and docs/design.md §6.2–6.3.  Everything
 runs in-process through ``TestClient`` with a fake clock, an in-memory or a
 temporary SQLite store and a fake MQTT publisher (see ``conftest.py``).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline video-set <-> sensor joiner (INTEGRATED_DESIGN.md §1 "센서 결합", §2.4, §6.2-5).
+"""Offline video-set <-> sensor joiner (docs/CONTRACTS.md "Disk schema").
 
 Contract (all times are integer nanoseconds relative to the session ``T0``):
 

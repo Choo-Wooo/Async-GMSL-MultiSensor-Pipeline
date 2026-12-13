@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure-Python Annex-B H.264 bitstream inspector (INTEGRATED_DESIGN.md §6.2-1).
+"""Pure-Python Annex-B H.264 bitstream inspector (docs/design.md §5.2).
 
 Independent from the product code: it re-reads the ``.h264`` file and checks
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Macroblock-aligned luma barcode encoder/decoder (INTEGRATED_DESIGN.md §6.2-3, §7.1-2).
+"""Macroblock-aligned luma barcode encoder/decoder (docs/CONTRACTS.md "Disk schema").
 
 Every source frame carries a black/white barcode in a band at the top of the
 luma (Y) plane.  The band is a grid of square cells whose size is a multiple of

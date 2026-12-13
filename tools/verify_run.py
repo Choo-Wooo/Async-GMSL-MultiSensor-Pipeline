@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single independent run verifier for smoke tests, benchmarks and graders.
 
-Implements INTEGRATED_DESIGN.md §6.2 against the frozen disk schema in
+Implements the independent checks in docs/design.md §10 against the disk schema in
 docs/CONTRACTS.md.  It shares no decision code with the recorder: every verdict
 is recomputed from the files on disk.
 

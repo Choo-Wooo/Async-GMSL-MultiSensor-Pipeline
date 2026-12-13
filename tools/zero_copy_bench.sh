@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
 # Usage: bash tools/zero_copy_bench.sh --profile full --dry-run
-#        bash tools/zero_copy_bench.sh --compare-spsc --backend ffmpeg_x264 --dry-run
+#        bash tools/zero_copy_bench.sh --compare-spsc --backend ffmpeg_x264 --repeat 3 --dry-run
 set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 exec python3 - "$root" "$@" <<'PY'
 import argparse
+from collections import Counter, defaultdict
 import csv
+import hashlib
+from itertools import product
 import json
 import math
 import os
 from pathlib import Path
 import shlex
+import shutil
+from statistics import median
 import subprocess as sp
 import sys
 import time
@@ -35,13 +40,28 @@ parser.add_argument("--backend", choices=backends, action="append", help="repeat
 parser.add_argument("--scale", choices=scales, action="append",
                     help="repeat to select scales, overriding the profile and comparison defaults")
 parser.add_argument("--compare-spsc", action="store_true",
-                    help="override profile with 16ch 1080p30 runs comparing mutex (0 ms) and SPSC (50 ms)")
+                    help="cross mutex and SPSC with 0 and 50 ms status batching (default scale 16ch 1080p30)")
+parser.add_argument("--repeat", type=int, default=1, metavar="N",
+                    help="run each configuration N times (default 1)")
 parser.add_argument("--out", type=Path, default=data / "zero_copy" / time.strftime("%Y%m%d-%H%M%S"))
 parser.add_argument("--report", type=Path, default=root / "docs/reports/zero_copy_bench_report.md")
 parser.add_argument("--dry-run", action="store_true", help="print commands without creating files")
 args = parser.parse_args(sys.argv[2:])
+if args.repeat < 1:
+    parser.error("--repeat must be a positive integer")
 out = args.out.resolve()
 sample4k = data / "samples/4K/channel_0.mp4"
+
+
+def provenance():
+    try:
+        commit = sp.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=root, text=True).strip()
+        dirty = bool(sp.check_output(["git", "status", "--porcelain"], cwd=root))
+    except (OSError, sp.CalledProcessError):
+        commit, dirty = "unavailable", "unknown"
+    binary = shutil.which(recorder)
+    digest = hashlib.sha256(Path(binary).read_bytes()).hexdigest() if binary else "unavailable"
+    return f"Git `{commit}` · dirty=`{str(dirty).lower()}` · recorder sha256 `{digest}`"
 
 
 def prepare_4k():
@@ -157,20 +177,56 @@ def verify(folder, log, result, codec, channels, width, height):
     counts = m["counts"]
     require(counts["expected_sets"] == 300 and counts["dropped_sets"] == 300 - len(accepted)
             and counts["written_sets"] == counts["accepted_sets"] == len(accepted), "set accounting mismatch")
-    overload = sum(r["drop_reason"] == "overload" for r in rows)
+    drops = Counter(r["drop_reason"] for r in rows if r["verdict"] == "dropped")
     offsets = sorted(int(r["offset_ns"]) for r in rows if r["offset_ns"] and r["missing_mask"] == "0")
-    result.update(written_fps=len(accepted) / 10, sync_success_rate=(len(accepted) + overload) / 300,
-                  dropped_overload=overload,
+    result.update(written_fps=len(accepted) / 10, sync_success_rate=(len(accepted) + drops["overload"]) / 300,
+                  dropped_overload=drops["overload"], dropped_missing=drops["missing"],
+                  dropped_offset=drops["offset"], dropped_timeout=drops["timeout"],
                   p99_offset_ms=offsets[math.ceil(.99 * len(offsets)) - 1] / 1e6 if offsets else "")
     require(accepted, "no frames written")
     if codec == "hevc_nvenc":
         check_hevc(path.parent, m, accepted, channels, width, height)
     return status
 
-columns = ("scale backend verify written_fps sync_success_rate p99_offset_ms dropped_overload "
-           "cpu_cores max_rss_mib max_threads max_fds").split()
+
+factors = {"backend": "Backend"}
 if args.compare_spsc:
-    columns[2:2] = ["queue_mode", "status_batch_ms"]
+    factors.update(queue_mode="Queue", status_batch_ms="Status batch (ms)")
+metrics = {"written_fps": "FPS/ch", "sync_success_rate": "Sync rate", "p99_offset_ms": "p99 ms",
+           "dropped_overload": "Overload", "dropped_missing": "dropped_missing",
+           "dropped_offset": "dropped_offset", "dropped_timeout": "dropped_timeout",
+           "cpu_cores": "CPU cores", "max_rss_mib": "Peak MiB", "max_threads": "Threads", "max_fds": "FDs"}
+columns = ["scale", *factors, "rep", "verify", *metrics]
+
+
+def fmt(value):
+    if value is None or value == "":
+        return "—"
+    return f"{value:.4f}" if isinstance(value, float) else str(value)
+
+
+def table_row(values):
+    return "| " + " | ".join(fmt(v) for v in values) + " |"
+
+
+def table_header(*labels):
+    names = [*factors.values(), *labels, *metrics.values()]
+    return [table_row(names), table_row(["---"] * (len(factors) + len(labels)) + ["---:"] * len(metrics))]
+
+
+def summary(group):
+    by_config = defaultdict(list)
+    for row in group:
+        by_config[tuple(row[k] for k in factors)].append(row)
+    yield from table_header("Valid / runs")
+    for config, rows in by_config.items():
+        valid = [r for r in rows if r["verify"] in ("PASS", "WARN")]
+        cells = [*config, f"{len(valid)}/{len(rows)}"]
+        for key in metrics:
+            values = [r[key] for r in valid if r.get(key) not in (None, "")]
+            raw = ", ".join(fmt(r.get(key)) for r in rows)
+            cells.append(f"{fmt(median(values) if values else None)} [{raw}]")
+        yield table_row(cells)
 
 
 def report(results):
@@ -181,8 +237,11 @@ def report(results):
     profile = "compare-spsc" if args.compare_spsc else args.profile
     if args.scale:
         profile = ("compare-spsc " if args.compare_spsc else "") + ", ".join(dict.fromkeys(args.scale))
-    variant = "/<queue_mode>" if args.compare_spsc else ""
+    variant = "/<queue_mode>/batch_<ms>" if args.compare_spsc else ""
+    if args.repeat > 1:
+        variant += "/rep_<n>"
     lines = ["# Zero-Copy 벤치마크 / Backend comparison", "",
+             source_info, "",
              f"Profile `{profile}` · 30 fps · 300 sets · 10 s · Recorder `{recorder}`", "",
              f"원본 / Raw CSV — `{out}/runs.csv` · `{out}/<scale>/<backend>{variant}/samples.csv` (2 Hz)",
              "각 실행 폴더의 run.log에 명령과 검증 결과를 기록합니다.", "",
@@ -193,15 +252,15 @@ def report(results):
         group = [r for r in results if r["scale"] == scale]
         if not group:
             continue
-        extra = " Queue | Status batch (ms) |" if args.compare_spsc else ""
-        align = "---|---:|" if args.compare_spsc else ""
-        lines += [f"## {scale}", "",
-                  f"| Backend |{extra} 검증 | FPS/ch | Sync rate | p99 ms | Overload | CPU cores | Peak MiB | Threads | FDs |",
-                  f"|---|{align}---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        lines += [f"## {scale}", ""]
+        if args.repeat > 1:
+            lines += [f"### Summary (Median across {args.repeat} repeats)", "",
+                      "Medians use PASS and WARN runs. Brackets show all raw values in repeat order.", ""]
+            lines.extend(summary(group))
+            lines += ["", "### Per-run results", ""]
+        lines.extend(table_header("Rep", "검증"))
         for row in group:
-            values = [row.get(key, "") for key in columns[1:]]
-            lines.append("| " + " | ".join(f"{v:.4f}" if isinstance(v, float) else str(v) or "—"
-                                            for v in values) + " |")
+            lines.append(table_row(row.get(key) for key in columns[1:]))
         lines.append("")
     lines += ["## 측정 범위 / Scope", "",
               "WSL2 커널에서 V4L2 DMABUF 장치와 드라이버의 버퍼 공유 지원은 별도 확인이 필요합니다.",
@@ -211,16 +270,13 @@ def report(results):
 
 
 def runs():
-    for backend in dict.fromkeys(args.backend or backends):
-        if args.compare_spsc:
-            yield backend, "mutex", 0
-            yield backend, "spsc", 50
-        else:
-            yield backend, None, None
+    variants = product(("mutex", "spsc"), (0, 50)) if args.compare_spsc else [(None, None)]
+    return product(range(1, args.repeat + 1), dict.fromkeys(args.backend or backends), variants)
 
 
 results = []
 if not args.dry_run:
+    source_info = provenance()  # Capture before report/output creation can dirty the checkout.
     out.mkdir(parents=True, exist_ok=False)
 for scale, (channels, width, height) in scales.items():
     if args.scale:
@@ -233,11 +289,13 @@ for scale, (channels, width, height) in scales.items():
         continue
     if width == 3840:
         prepare_4k()
-    for backend, queue_mode, batch_ms in runs():
+    for rep, backend, (queue_mode, batch_ms) in runs():
         mode, codec = backends[backend]
         folder = out / scale / backend
         if queue_mode:
-            folder /= queue_mode
+            folder = folder / queue_mode / f"batch_{batch_ms}"
+        if args.repeat > 1:
+            folder /= f"rep_{rep}"
         cmd = [recorder, "--no-network", "--out", str(folder), "--source-mode", mode, "--codec", codec,
                "--channels", str(channels), "--width", str(width), "--height", str(height),
                "--fps", "30", "--max-sets", "300", "--loop", "--opencv-threads", "1"]
@@ -252,7 +310,7 @@ for scale, (channels, width, height) in scales.items():
         if args.dry_run:
             continue
         folder.mkdir(parents=True)
-        result = dict(scale=scale, backend=backend, verify="FAIL")
+        result = dict(scale=scale, backend=backend, rep=rep, verify="FAIL")
         if queue_mode:
             result.update(queue_mode=queue_mode, status_batch_ms=batch_ms)
         with (folder / "run.log").open("w") as log:

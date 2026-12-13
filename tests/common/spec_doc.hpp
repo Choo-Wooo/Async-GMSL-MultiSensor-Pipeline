@@ -21,7 +21,7 @@
 // JSON report and repair each spec_* string with value.encode("latin-1").decode("utf-8")
 // (Python), which restores the original UTF-8 text exactly. ASCII values need no repair.
 //
-// The invariant IDs are the seven design invariants of docs/INTEGRATED_DESIGN.md section 1.
+// The invariant IDs refer to the seven design invariants in docs/design.md §1.2.
 // Malformed or duplicate IDs, empty scenario text and malformed metric names fail the test
 // that declared them, so the generated document cannot silently drift from the schema.
 //

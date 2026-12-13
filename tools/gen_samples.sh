@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Generate the barcode-stamped L/H sample videos, ground-truth tables and sensor
-# CSV fixtures (INTEGRATED_DESIGN.md §6.2-3, §7.1-2, docs/CONTRACTS.md barcode).
+# CSV fixtures (docs/CONTRACTS.md "Disk schema").
 #
 # Usage: bash tools/gen_samples.sh [--out DIR] [--quick] [extra gen_barcode_samples.py args]
 #

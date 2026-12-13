@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-regression tests for the independent verifiers (INTEGRATED_DESIGN.md §6.2/§6.3).
+"""Self-regression tests for the independent verifiers (docs/design.md §10).
 
 Real FFmpeg/libx264 builds a contract-shaped run directory (docs/CONTRACTS.md
 "Disk schema"), then counterexamples are derived from it and must be rejected.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Barcode-stamped sample video + sensor CSV generator (INTEGRATED_DESIGN.md §6.2-3, §7.1-2).
+"""Barcode-stamped sample video + sensor CSV generator (docs/CONTRACTS.md "Disk schema").
 
 Produces, under ``--out`` (default ``${SV_DATA_ROOT:-$HOME/sv-data}/samples``)::
 

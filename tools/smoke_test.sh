@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SV Recorder smoke tests (docs/INTEGRATED_DESIGN.md section 6, docs/CONTRACTS.md).
+# SV Recorder smoke tests (docs/design.md §10, docs/CONTRACTS.md).
 #
 #   bash tools/smoke_test.sh               evaluator one-click: prepare if needed, then --full
 #   bash tools/smoke_test.sh --prepare     Release build, sample generation + hashes, images
@@ -262,7 +262,7 @@ do_prepare() {
     for tool in cmake ninja ffmpeg ffprobe python3; do
         if ! command -v "${tool}" >/dev/null 2>&1; then
             record "ST-01" "ST-01.prepare-tools" BLOCKED 1 "prepare tools" \
-                "${tool} not installed (see docs/INTEGRATED_DESIGN.md 3.2; this script never runs apt/sudo)"
+                "${tool} not installed (see README.md §1.1; this script never runs apt/sudo)"
             return 2
         fi
     done
@@ -1126,12 +1126,14 @@ for src in cands:
     data_bytes = src.read_bytes()
     if b"\x00" in data_bytes[:4096]:
         continue
-    text = data_bytes.decode("utf-8", "replace")
+    text = data_bytes.decode("utf-8", "replace").replace("\r\n", "\n")
     if len(text) > 128 * 1024:
         text = "[... truncated, tail 128 KiB ...]\n" + text[-128 * 1024:]
     text = mask(text)
     size = len(text.encode("utf-8"))
     rel = src.relative_to(raw).as_posix().replace("/", "__")
+    if src.suffix == ".log":
+        rel += ".txt"  # Git ignores raw *.log files. Publish the masked copy as text.
     if used + size > budget:
         skipped.append(rel)
         continue
@@ -1179,6 +1181,7 @@ for c in cases:
 L.append("\n## Evidence\n")
 L.append(f"`evidence/` holds {len(list(ev.iterdir())) - 1} masked file(s), {used / 1024:.0f} KiB (limit 2 MiB), "
          "verified by `evidence/checksums.sha256`. Raw data stays under `$SV_DATA_ROOT/smoke/" + meta["invocation"] + "/`.")
+L.append("Published log copies use `.log.txt` and replace directory separators with `__`.")
 if skipped:
     L.append(f"Omitted for size: {', '.join(skipped)}")
 (rep / "smoke_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")

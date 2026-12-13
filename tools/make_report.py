@@ -11,10 +11,9 @@ Subcommands
         read bench_manifest.json, runs.csv, samples.csv, events.csv, quality.csv (and the
         soak run's sets.csv) and write the Markdown report
 
-Statistics policy (docs/INTEGRATED_DESIGN.md 7.1): median, min~max, the raw values and
-the sample variance (n-1) are always shown together; runs whose verify_run.py status is
-not PASS/WARN are reported as INVALID and excluded from statistics but never deleted; one
-integrity violation is never averaged away (pre-registered M4 targets are counted per run).
+Benchmark statistics (docs/design.md §10) include median, min~max, the raw values and
+the sample variance (n-1). INVALID runs remain visible but are excluded from statistics.
+Pre-registered M4 targets are counted per run.
 
 Only the Python 3 standard library is used.
 """
@@ -29,7 +28,7 @@ import math
 import os
 import statistics
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
@@ -220,7 +219,7 @@ def summarize_run(args: argparse.Namespace) -> int:
     row = {
         "run_id": meta.get("run_id", run_dir.name), "bm": meta.get("bm", ""), "condition": meta.get("condition", ""),
         "content": meta.get("content", ""), "source": meta.get("source", ""), "codec": meta.get("codec", ""),
-        "rc": "abr" if meta.get("codec") == "x264" else meta.get("codec", ""), "channels": channels,
+        "rc": "crf" if meta.get("codec") == "x264" else meta.get("codec", ""), "channels": channels,
         "fps": meta.get("fps", ""), "repeat": meta.get("repeat", ""), "order": meta.get("order", ""),
         "cpuset": meta.get("cpuset", "all"), "threads": threads, "target_kbps": "",
         "warmup_s": fmt(warmup_s, 1), "measure_s": fmt(measure_s, 3), "frames": frames_window,
@@ -259,6 +258,8 @@ class Bench:
         mpath = root / "bench_manifest.json"
         if mpath.is_file():
             self.manifest = json.loads(mpath.read_text(encoding="utf-8"))
+        repeats = self.manifest.get("params", {}).get("repeats", self.manifest.get("repeats"))
+        self.repeat_text = f"{repeats} repeat{'s' if str(repeats) != '1' else ''}" if repeats else None
         self.runs = read_csv(root / "runs.csv")
         self.samples = read_csv(root / "samples.csv")
         self.events = read_csv(root / "events.csv")
@@ -366,6 +367,15 @@ def section_bm_cd(b: Bench, L: List[str]) -> None:
                  "covered by the deterministic SlowEncoder test instead).\n")
 
 
+def offline_param(row: Dict[str, str], key: str) -> Optional[str]:
+    """Read key=value metadata from the shared CSV notes column."""
+    for field in (row.get("notes") or "").split(";"):
+        name, sep, value = field.partition("=")
+        if sep and name == key:
+            return value
+    return None
+
+
 def section_bm_a(b: Bench, L: List[str]) -> None:
     L.append("## 4. BM-A format / codec / rate-control comparison\n")
     rt = [r for r in b.runs if r.get("bm") == "BM-A-rt"]
@@ -385,10 +395,14 @@ def section_bm_a(b: Bench, L: List[str]) -> None:
     off = [r for r in b.runs if r.get("bm") == "BM-A-offline"]
     L.append("### 4.2 Offline codec speed (ffmpeg CLI, pure codec, no capture/sync)\n")
     if off:
-        L.append("| Run | Mode | Content | Codec | Frames | Wall s | CPU s | Cores | Aggregate fps | kbps/ch | Valid |")
-        L.append("|---|---|---|---|---:|---:|---:|---:|---:|---:|---|")
+        # Older suite runs used --quick or the default offline_codec_bench.sh size.
+        sizes = {"quick": "640x360", "must": "1920x1080", "stretch": "1920x1080"}
+        L.append("| Run | Mode | Content | Codec | Size | Clip s | Frames | Wall s | CPU s | Cores | Aggregate fps | kbps/ch | Valid |")
+        L.append("|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|")
         for r in off:
-            L.append(f"| {r['run_id']} | {r['condition']} | {r['content']} | {r['codec']} | {r['frames']} | "
+            size = offline_param(r, "size") or sizes.get(b.manifest.get("profile"), "n/a")
+            L.append(f"| {r['run_id']} | {r['condition']} | {r['content']} | {r['codec']} | "
+                     f"{cell(size)} | {r['measure_s']} | {r['frames']} | "
                      f"{r['wall_s']} | {r['cpu_s']} | {r['cores_used']} | {r['fps_total']} | {r['bitrate_kbps']} | "
                      f"{'yes' if Bench.valid(r) else 'INVALID'} |")
         L.append("")
@@ -411,12 +425,18 @@ def section_bm_a(b: Bench, L: List[str]) -> None:
     L.append("### 4.4 Storage predictability: x264 CRF 23 vs ABR 6M vs ABR 6M + VBV (6M/12M)\n")
     rc = [r for r in q if r.get("match") == "rate_control"]
     if rc:
-        L.append("| Content | RC | kbps | CV (1 s windows) | Peak 1 s kbps | Peak 10 s kbps | IDR peak bytes | SSIM-Y |")
-        L.append("|---|---|---:|---:|---:|---:|---:|---:|")
+        # Match ratestats() in offline_codec_bench.sh, including short or truncated encodes.
+        rates = {r["content"]: fnum(r.get("fps")) for r in off}
+        L.append("| Content | RC | kbps | CV (1 s windows) | Peak 1 s kbps | Window s | Peak kbps | IDR peak bytes | SSIM-Y |")
+        L.append("|---|---|---:|---:|---:|---:|---:|---:|---:|")
         for r in rc:
+            fps = fnum(offline_param(r, "fps")) or rates.get(r["content"])
+            frames = fnum(r.get("frames"))
+            window = f"{min(10, frames / fps):g}" if frames and fps else "n/a"
             L.append(f"| {r['content']} | {r['rc']} | {r['bitrate_kbps']} | {r['cv_1s']} | {r['peak_1s_kbps']} | "
-                     f"{r['peak_10s_kbps']} | {r['idr_peak_bytes']} | {r['ssim_y']} |")
-        L.append("")
+                     f"{window} | {r['peak_10s_kbps']} | {r['idr_peak_bytes']} | {r['ssim_y']} |")
+        L.append("\nPeak kbps uses a sliding 10 s window. For clips shorter than 10 s, the window covers "
+                 "the entire clip and the peak equals its average bitrate.\n")
     else:
         L.append("_No rate-control rows._\n")
     bad_rows = [r for r in q if "row_count_mismatch" in (r.get("notes") or "")]
@@ -444,12 +464,13 @@ def soak_boundaries(b: Bench, run_id: str) -> Tuple[Optional[float], List[Dict[s
     if not seg_ns or not sets:
         return None, []
     d = seg_ns / 1e9
+    # Count only transitions into committed segments, even if the last one has a single tick.
     horizon = max(t for t, _ in sets)
     cpu = [(fnum(s["t_s"]), fnum(s["cpu_cores"])) for s in b.samples_by_run.get(run_id, [])]
     cpu = [(t, c) for t, c in cpu if t is not None and c is not None]
     out = []
     k = 1
-    while k * d < horizon:
+    while k < len(segs) and k * d <= horizon:
         edge, mid = k * d, (k - 0.5) * d
 
         def win(lo: float, hi: float) -> Dict[str, Any]:
@@ -466,12 +487,14 @@ def soak_boundaries(b: Bench, run_id: str) -> Tuple[Optional[float], List[Dict[s
     return d, out
 
 
-def section_soak(b: Bench, L: List[str]) -> None:
+def section_soak(b: Bench, L: List[str]) -> Optional[int]:
     L.append("## 5. BM-E long-run stability (soak) and boundary observations\n")
     soak_runs = [r for r in b.runs if r.get("bm") == "BM-E"]
     if not soak_runs:
         L.append("_No soak run._\n")
-        return
+        return None
+    rotations = 0
+    complete = True
     for r in soak_runs:
         rid = r["run_id"]
         samples = b.samples_by_run.get(rid, [])
@@ -497,6 +520,9 @@ def section_soak(b: Bench, L: List[str]) -> None:
                 L.append(f"- {name}: median {base:g}, min {min(vals):g}, max {max(vals):g}, last {vals[-1]:g} "
                          f"({'returns to baseline' if vals[-1] <= base else 'above baseline at end'})")
         d, bounds = soak_boundaries(b, rid)
+        rotations += len(bounds)
+        if d is None:
+            complete = False
         if bounds:
             L.append(f"\nSegment length D = {d:g} s, {len(bounds)} internal rotation(s). Window: boundary +-2 s vs "
                      "segment middle 4 s. Few samples: reported as observations, no statistical claim.\n")
@@ -509,6 +535,7 @@ def section_soak(b: Bench, L: List[str]) -> None:
                          f"{fmt(e['p99'], 4)} / {fmt(m['p99'], 4)} | {e['drops']} / {m['drops']} | "
                          f"{fmt(e['cpu'])} / {fmt(m['cpu'])} |")
         L.append("")
+    return rotations if complete else None
 
 
 def section_recovery(b: Bench, L: List[str]) -> None:
@@ -545,7 +572,12 @@ def section_invalid(b: Bench, L: List[str]) -> None:
     bad = [r for r in b.runs if not Bench.valid(r)]
     L.append("## 7. INVALID runs (kept, excluded from statistics)\n")
     if not bad:
-        L.append("None: every run passed verify_run.py hard checks and exited 0.\n")
+        online = Counter(r.get("verify") for r in b.runs if r.get("bm") != "BM-A-offline")
+        offline = len(b.runs) - sum(online.values())
+        skipped = sum(online.values()) - online["PASS"] - online["WARN"]
+        extra = f", {skipped} not verified" if skipped else ""
+        L.append(f"None (0 INVALID; online verify_run: {online['PASS']} PASS, {online['WARN']} WARN{extra}; "
+                 f"offline ffmpeg runs: {offline} exit-0).\n")
         return
     L.append("| Run | BM | Condition | verify | Notes |")
     L.append("|---|---|---|---|---|")
@@ -555,7 +587,7 @@ def section_invalid(b: Bench, L: List[str]) -> None:
     L.append("")
 
 
-def section_threats(b: Bench, L: List[str]) -> None:
+def section_threats(b: Bench, L: List[str], rotations: Optional[int]) -> None:
     host = b.manifest.get("host", {})
     L.append("## 8. Threats to validity\n")
     L.append(f"- **WSL2 VM**: guest scheduler and VHDX storage sit on a Hyper-V VM "
@@ -564,8 +596,12 @@ def section_threats(b: Bench, L: List[str]) -> None:
              "vCPU limits approximate weaker hosts but do not reproduce their caches or memory bandwidth.")
     L.append("- **Synthetic content**: L/H clips (gradient/test pattern, fixed-seed noise) bound but do not "
              "represent camera footage; bitrate and SSIM results transfer only qualitatively.")
-    L.append("- **Small samples**: 3 repeats per arm; variance is reported but no significance test is claimed. "
-             "Soak boundary effects (9 rotations) are observations only.")
+    soak = (f"Soak boundary effects ({rotations} rotation{'s' if rotations != 1 else ''}) are observations only."
+            if rotations is not None else "Soak boundary data is unavailable.")
+    plan = (f"The load matrix specifies {b.repeat_text} per arm." if b.repeat_text
+            else "No repeat count was recorded in a manifest.")
+    L.append(f"- **Small samples** limit statistical inference. {plan} "
+             f"Sample variance requires at least two valid runs. No significance test was performed. {soak}")
     L.append("- **Page cache**: raw I420 throughput includes cache absorption until `sync -f` completes.")
     L.append("- **Offline codec numbers** exclude capture, synchronisation and storage; they must not be added "
              "to in-pipeline x264 results.\n")
@@ -579,7 +615,8 @@ def section_provenance(b: Bench, L: List[str]) -> None:
     L.append(f"- Git `{m.get('git', {}).get('commit', '?')}` dirty={m.get('git', {}).get('dirty', '?')}; recorder "
              f"sha256 `{(m.get('recorder', {}) or {}).get('sha256') or '?'}`")
     L.append(f"- Method: warm-up {params.get('warmup_s', '?')} s excluded, {params.get('measure_s', '?')} s measured, "
-             f"{params.get('repeats', '?')} repeats, rest {params.get('rest_s', '?')} s; cpusets 4={params.get('cpuset4', '?')} "
+             f"{b.repeat_text or 'repeat count unavailable'}, rest {params.get('rest_s', '?')} s; "
+             f"cpusets 4={params.get('cpuset4', '?')} "
              f"2={params.get('cpuset2', '?')}")
     L.append("\n| File | Rows | SHA-256 |")
     L.append("|---|---:|---|")
@@ -604,10 +641,10 @@ def build_report(root: Path) -> str:
     section_bm_b(b, L)
     section_bm_cd(b, L)
     section_bm_a(b, L)
-    section_soak(b, L)
+    rotations = section_soak(b, L)
     section_recovery(b, L)
     section_invalid(b, L)
-    section_threats(b, L)
+    section_threats(b, L, rotations)
     section_provenance(b, L)
     return "\n".join(L).rstrip() + "\n"
 

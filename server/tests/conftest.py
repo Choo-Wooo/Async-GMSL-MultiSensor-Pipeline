@@ -12,8 +12,8 @@ touched:
     clock           zero-argument callable returning an aware UTC
                     ``datetime`` (docs/CONTRACTS.md, "server injection").
 
-Payload builders follow docs/CONTRACTS.md "Status body" (which refines
-docs/INTEGRATED_DESIGN.md section 2.6).  Schema-required keys that the
+Payload builders follow docs/CONTRACTS.md "Status body" and the HTTP
+interface in docs/design.md §6.2.  Schema-required keys that the
 contract does not name are filled from the served OpenAPI document, so the
 assertions stay on the contract itself.
 """

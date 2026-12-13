@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 4-channel storage/encoding benchmark suite (docs/INTEGRATED_DESIGN.md section 7).
+# 4-channel storage/encoding benchmark suite (docs/design.md §10).
 #
 #   bash tools/bench_suite.sh --profile quick|must|stretch --out DIR
 #        [--report docs/reports/perf_report.md] [--e2e-events FILE] [--no-offline] [--dry-run]
@@ -16,7 +16,7 @@
 #              BM-A  realtime raw I420 vs x264, L/H, 2 s + 10 s, fdatasync included (x3);
 #                    offline codec characterisation (tools/offline_codec_bench.sh)
 #              BM-E  30 min soak M4 file H, D = 180 s (54,000 ticks, 9 internal rotations)
-#              BM-F  verify_run.py on every run + tools/make_report.py
+#              BM-F  verify_run.py on recorder output + tools/make_report.py
 #   stretch  must + SMT-contiguous cpusets (0-3, 0-1), x264 threads 0/4
 #
 # Every real-time run: warm-up excluded (5 s) + 60 s measured, independent process per

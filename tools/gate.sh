@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Merge / quality gate (docs/INTEGRATED_DESIGN.md 4.1-8, 6.1 "Gate", ST-02/ST-03 Q).
+# Merge / quality gate (docs/design.md §10, ST-02/ST-03 Q).
 #
 #   bash tools/gate.sh [--repeat N] [--jobs N] [--skip-tidy] [--keep-going]
 #
@@ -115,7 +115,7 @@ preflight() {
     done
     command -v clang++ >/dev/null 2>&1 || missing+=("clang++ (tsan preset)")
     if ((${#missing[@]})); then
-        record preflight BLOCKED "$(($(mono_s) - s0))" "missing tools: ${missing[*]} (install per INTEGRATED_DESIGN 3.2)"
+        record preflight BLOCKED "$(($(mono_s) - s0))" "missing tools: ${missing[*]} (install per README.md §1.1)"
         return 1
     fi
     mkdir -p "${SV_BUILD_ROOT}"

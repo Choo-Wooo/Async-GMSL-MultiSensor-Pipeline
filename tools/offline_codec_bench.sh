@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # BM-A stage 1: offline codec characterisation with the ffmpeg CLI (no product code).
-# docs/INTEGRATED_DESIGN.md 7.2 "1단계".
+# See docs/design.md §10 for the benchmark suite.
 #
 #   bash tools/offline_codec_bench.sh --out DIR [--quick] [--size 1920x1080] [--seconds 10]
 #        [--fps 30] [--channels 4] [--contents L,H] [--threads 1] [--repeat 1] [--keep-src]
@@ -240,6 +240,8 @@ quality_row() {
 runs_row() {
     local id="$1" cond="$2" content="$3" codec="$4" rc="$5" ch="$6" rep="$7" frames="$8" wall="$9" cpu="${10}"
     local bytes="${11}" rss="${12}" valid="${13}" notes="${14}"
+    # Keep appends compatible with existing runs.csv files, including standalone --size runs.
+    notes="size=${WIDTH}x${HEIGHT};${notes}"
     awk -v id="${id}" -v cond="${cond}" -v content="${content}" -v codec="${codec}" -v rc="${rc}" -v ch="${ch}" \
         -v rep="${rep}" -v fps="${FPS}" -v thr="${THREADS}" -v tk="${TARGET_KBPS}" -v frames="${frames}" \
         -v wall="${wall}" -v cpu="${cpu}" -v bytes="${bytes}" -v rss="${rss}" -v valid="${valid}" -v notes="${notes}" \
@@ -391,7 +393,7 @@ rate_control() {
         encode_cmd x264 "${rc}" 23 "${ref}" "${enc}"
         "${ENC_CMD[@]}" 2>>"${LOGS}/rate_control.log"
         quality_row "${content}" x264 "${rc}" "${param}" "${enc}" "${ref}" rate_control \
-            "storage predictability (maxrate/bufsize 6M/12M for vbv)" >/dev/null
+            "fps=${FPS};storage predictability (maxrate/bufsize 6M/12M for vbv)" >/dev/null
     done
 }
 
