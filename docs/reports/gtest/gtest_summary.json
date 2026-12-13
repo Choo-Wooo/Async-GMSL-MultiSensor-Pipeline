@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T19:17:40Z",
+  "generated_at": "2026-12-13T06:06:06Z",
   "git": {
-    "commit": "a13aa1f0da9d",
+    "commit": "8d31dd45c059",
     "branch": "main",
     "dirty": true
   },
@@ -17,25 +17,26 @@
     "release": {
       "label": "Release",
       "files": [
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_cuda_nvenc.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_ffmpeg.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_gstreamer.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_media.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_integration_net.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_frame_payload_and_pool_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_session_status_batch.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_spsc_and_batch_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.V6qFLS/release/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_cuda_nvenc.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_ffmpeg.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_gstreamer.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_media.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_net.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_frame_payload_and_pool_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_recording_policy.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_session_status_batch.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_spsc_and_batch_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_bench",
@@ -51,6 +52,7 @@
         "sv_unit_frame_payload_and_pool_bench",
         "sv_unit_gmock_interactions",
         "sv_unit_lsp_contracts",
+        "sv_unit_recording_policy",
         "sv_unit_segment_writer_and_sensors",
         "sv_unit_session_and_controller",
         "sv_unit_session_status_batch",
@@ -58,38 +60,39 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 43964.0,
+      "wall_time_ms": 45091.0,
       "totals": {
-        "total": 225,
-        "passed": 225,
+        "total": 243,
+        "passed": 242,
         "failed": 0,
-        "skipped": 0,
+        "skipped": 1,
         "disabled": 0,
-        "time_ms": 43908.0
+        "time_ms": 45028.0
       }
     },
     "asan": {
       "label": "ASan+UBSan",
       "files": [
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_cuda_nvenc.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_ffmpeg.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_gstreamer.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_media.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_integration_net.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_frame_payload_and_pool_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_session_status_batch.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_spsc_and_batch_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.V6qFLS/asan-ubsan/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_cuda_nvenc.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_ffmpeg.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_gstreamer.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_media.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_net.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_frame_payload_and_pool_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_recording_policy.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_session_status_batch.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_spsc_and_batch_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_bench",
@@ -105,6 +108,7 @@
         "sv_unit_frame_payload_and_pool_bench",
         "sv_unit_gmock_interactions",
         "sv_unit_lsp_contracts",
+        "sv_unit_recording_policy",
         "sv_unit_segment_writer_and_sensors",
         "sv_unit_session_and_controller",
         "sv_unit_session_status_batch",
@@ -112,32 +116,33 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 39074.0,
+      "wall_time_ms": 40327.0,
       "totals": {
-        "total": 225,
-        "passed": 220,
+        "total": 243,
+        "passed": 237,
         "failed": 0,
-        "skipped": 5,
+        "skipped": 6,
         "disabled": 0,
-        "time_ms": 38990.0
+        "time_ms": 40233.0
       }
     },
     "tsan": {
       "label": "Clang TSan",
       "files": [
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_frame_payload_and_pool_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_session_status_batch.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_spsc_and_batch_bench.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.V6qFLS/tsan/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_frame_payload_and_pool_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_recording_policy.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_session_status_batch.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_spsc_and_batch_bench.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_core",
@@ -147,6 +152,7 @@
         "sv_unit_frame_payload_and_pool_bench",
         "sv_unit_gmock_interactions",
         "sv_unit_lsp_contracts",
+        "sv_unit_recording_policy",
         "sv_unit_segment_writer_and_sensors",
         "sv_unit_session_and_controller",
         "sv_unit_session_status_batch",
@@ -154,14 +160,14 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 30131.0,
+      "wall_time_ms": 31033.0,
       "totals": {
-        "total": 180,
-        "passed": 180,
+        "total": 195,
+        "passed": 195,
         "failed": 0,
         "skipped": 0,
         "disabled": 0,
-        "time_ms": 30067.0
+        "time_ms": 30964.0
       }
     }
   },
@@ -221,6 +227,8 @@
         "sv_unit_lsp_contracts:SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable",
         "sv_unit_lsp_contracts:SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone",
         "sv_unit_lsp_contracts:SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable",
+        "sv_unit_recording_policy:RecordingPolicy.CudaRequiresDirectDecodeAndNvenc",
+        "sv_unit_recording_policy:RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools",
         "sv_unit_segment_writer_and_sensors:CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue",
         "sv_unit_segment_writer_and_sensors:CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards",
         "sv_unit_segment_writer_and_sensors:CsvSensorSource.AcceptsFourMeasurementColumns",
@@ -230,18 +238,18 @@
       ],
       "variants": {
         "release": {
-          "total": 56,
-          "passed": 56,
+          "total": 58,
+          "passed": 58,
           "failed": 0
         },
         "asan": {
-          "total": 56,
-          "passed": 54,
+          "total": 58,
+          "passed": 56,
           "failed": 0
         },
         "tsan": {
-          "total": 30,
-          "passed": 30,
+          "total": 32,
+          "passed": 32,
           "failed": 0
         }
       }
@@ -266,10 +274,14 @@
         "sv_integration_media:LatestFrameGrabberIntegration.OverwritesUnconsumedFramesAndServesTheNewest",
         "sv_integration_media:LatestFrameGrabberIntegration.ExpiresFramesOlderThanTwoPeriods",
         "sv_integration_media:LatestFrameGrabberIntegration.StopReleasesBlockedReaderAndGrabberPromptly",
+        "sv_integration_media:MediaSessionE2E.PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
         "sv_integration_media:MediaSessionE2E.FileSourcesCsvSensorAndX264CommitDecodableSegments",
         "sv_unit_gmock_interactions:GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish",
         "sv_unit_gmock_interactions:Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows",
         "sv_unit_gmock_interactions:Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows",
+        "sv_unit_recording_policy:RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools",
+        "sv_unit_recording_policy:FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet",
+        "sv_unit_recording_policy:FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors",
         "sv_unit_session_and_controller:Session.RunsToTickLimitAndDrains",
         "sv_unit_session_and_controller:Session.RequestStopDrainsAndFinalizes",
         "sv_unit_sync_and_assembler:FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond",
@@ -294,6 +306,8 @@
         "sv_unit_sync_and_assembler:SyncMonitor.ExpiryUnlocksWithoutFreshSamples",
         "sv_unit_sync_and_assembler:SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak",
         "sv_unit_sync_and_assembler:SyncMonitor.MaxAndP99IncludeOffsetViolations",
+        "sv_unit_sync_and_assembler:SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion",
+        "sv_unit_sync_and_assembler:SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets",
         "sv_unit_sync_and_assembler:SyncMonitor.ReportsSourceTraits",
         "sv_unit_sync_and_assembler:SyncMonitor.EmptyMonitorIsUnlockedAndConsistent",
         "sv_unit_sync_and_assembler:Accounting.IdentityHoldsAcrossEveryVerdict",
@@ -307,18 +321,18 @@
       ],
       "variants": {
         "release": {
-          "total": 53,
-          "passed": 53,
+          "total": 59,
+          "passed": 59,
           "failed": 0
         },
         "asan": {
-          "total": 53,
-          "passed": 53,
+          "total": 59,
+          "passed": 59,
           "failed": 0
         },
         "tsan": {
-          "total": 44,
-          "passed": 44,
+          "total": 49,
+          "passed": 49,
           "failed": 0
         }
       }
@@ -345,6 +359,7 @@
         "sv_integration_gstreamer:GStreamerBackend.ThreeChannelSession",
         "sv_integration_media:X264Encoder.SegmentSwitchForcesIdrAndCopiesNals320x240",
         "sv_integration_media:X264Encoder.SegmentSwitchForcesIdrAndCopiesNals1920x1080",
+        "sv_integration_media:MediaSessionE2E.PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
         "sv_integration_media:MediaSessionE2E.FileSourcesCsvSensorAndX264CommitDecodableSegments",
         "sv_unit_encode_fanout:EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo",
         "sv_unit_encode_fanout:EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers",
@@ -363,7 +378,14 @@
         "sv_unit_gmock_interactions:GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish",
         "sv_unit_gmock_interactions:Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows",
         "sv_unit_gmock_interactions:Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows",
+        "sv_unit_recording_policy:EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.WatermarksCommitSegmentAtomically",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveRejectsEncodedMissingChannel",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.FinishCommitsShortLastSegment",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles",
@@ -395,18 +417,18 @@
       ],
       "variants": {
         "release": {
-          "total": 64,
-          "passed": 64,
+          "total": 72,
+          "passed": 72,
           "failed": 0
         },
         "asan": {
-          "total": 64,
-          "passed": 60,
+          "total": 72,
+          "passed": 68,
           "failed": 0
         },
         "tsan": {
-          "total": 50,
-          "passed": 50,
+          "total": 57,
+          "passed": 57,
           "failed": 0
         }
       }
@@ -461,7 +483,9 @@
       "tests": [
         "sv_integration_net:StatusJson.StatesAndSyncBasesAreLowercaseContractStrings",
         "sv_integration_net:ParseCommand.AcceptsStartAndStopWithOptionalTargetBootSeq",
+        "sv_integration_net:ParseCommand.CollectorTargetIsOptionalAndStrict",
         "sv_integration_net:ParseCommand.RejectsMalformedPayloadsWithoutThrowing",
+        "sv_integration_net:NetworkIntegration.RemoteControlCanBeDisabledWithoutLosingStatus",
         "sv_unit_gmock_interactions:GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce",
         "sv_unit_session_and_controller:Controller.StartsIdle",
         "sv_unit_session_and_controller:Controller.IdleStartRunningStopIdle",
@@ -471,6 +495,8 @@
         "sv_unit_session_and_controller:Controller.FailedStopGoesIdle",
         "sv_unit_session_and_controller:Controller.StopWhileStartingCancels",
         "sv_unit_session_and_controller:ControllerCommands.DuplicateStartAfterStopIsIgnored",
+        "sv_unit_session_and_controller:ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop",
+        "sv_unit_session_and_controller:ControllerCommands.DisabledRemoteControlAllowsLocalRecording",
         "sv_unit_session_and_controller:ControllerCommands.TargetBootSequenceAbsentMatchingMismatching",
         "sv_unit_session_and_controller:ControllerCommands.SubmitFromManyThreadsIsSafe",
         "sv_unit_session_and_controller:ControllerRestart.HundredStartStopCyclesAreClean",
@@ -490,18 +516,18 @@
       ],
       "variants": {
         "release": {
-          "total": 28,
-          "passed": 28,
+          "total": 32,
+          "passed": 31,
           "failed": 0
         },
         "asan": {
-          "total": 28,
-          "passed": 28,
+          "total": 32,
+          "passed": 31,
           "failed": 0
         },
         "tsan": {
-          "total": 25,
-          "passed": 25,
+          "total": 27,
+          "passed": 27,
           "failed": 0
         }
       }
@@ -665,6 +691,7 @@
         "sv_integration_ffmpeg:FfmpegBackend.InvalidInputs",
         "sv_integration_ffmpeg:FfmpegBackend.ThreeChannel1080pSession",
         "sv_integration_gstreamer:GStreamerBackend.ThreeChannelSession",
+        "sv_integration_media:MediaSessionE2E.PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
         "sv_integration_media:MediaSessionE2E.FileSourcesCsvSensorAndX264CommitDecodableSegments",
         "sv_unit_encode_fanout:EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo",
         "sv_unit_encode_fanout:EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers",
@@ -676,7 +703,12 @@
         "sv_unit_encode_fanout:QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8",
         "sv_unit_lsp_contracts:VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick",
         "sv_unit_lsp_contracts:VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick",
+        "sv_unit_recording_policy:EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.WatermarksCommitSegmentAtomically",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveRejectsEncodedMissingChannel",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.TickListMismatchBlocksRename",
         "sv_unit_session_and_controller:Session.RunsToTickLimitAndDrains",
         "sv_unit_session_and_controller:Session.DelayedEncoderOutputIsFlushedOnDrain",
@@ -689,18 +721,18 @@
       ],
       "variants": {
         "release": {
-          "total": 35,
-          "passed": 35,
+          "total": 41,
+          "passed": 41,
           "failed": 0
         },
         "asan": {
-          "total": 35,
-          "passed": 33,
+          "total": 41,
+          "passed": 39,
           "failed": 0
         },
         "tsan": {
-          "total": 26,
-          "passed": 26,
+          "total": 31,
+          "passed": 31,
           "failed": 0
         }
       }
@@ -721,18 +753,19 @@
         "sv_integration_gstreamer:GStreamerBackend.ThreeChannelSession",
         "sv_integration_media:X264Encoder.SegmentSwitchForcesIdrAndCopiesNals320x240",
         "sv_integration_media:X264Encoder.SegmentSwitchForcesIdrAndCopiesNals1920x1080",
+        "sv_integration_media:MediaSessionE2E.PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
         "sv_integration_media:MediaSessionE2E.FileSourcesCsvSensorAndX264CommitDecodableSegments",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles"
       ],
       "variants": {
         "release": {
-          "total": 13,
-          "passed": 13,
+          "total": 14,
+          "passed": 14,
           "failed": 0
         },
         "asan": {
-          "total": 13,
-          "passed": 9,
+          "total": 14,
+          "passed": 10,
           "failed": 0
         },
         "tsan": {
@@ -760,6 +793,8 @@
         "sv_unit_encode_fanout:QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1",
         "sv_unit_encode_fanout:QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3",
         "sv_unit_encode_fanout:QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8",
+        "sv_unit_recording_policy:FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors",
+        "sv_unit_recording_policy:EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels",
         "sv_unit_session_and_controller:Session.RunsToTickLimitAndDrains",
         "sv_unit_session_status_batch:SessionStatusBatch.ValidatesModeAndInterval",
         "sv_unit_spsc_and_batch_bench:SpscRing.CapacityAndWraparound",
@@ -771,23 +806,25 @@
         "sv_unit_sync_and_assembler:FrameSetAssembler.NeverReportsOverloadItself",
         "sv_unit_sync_and_assembler:SyncMonitor.OverloadCountsAsSyncPass",
         "sv_unit_sync_and_assembler:SyncMonitor.MaxAndP99IncludeOffsetViolations",
+        "sv_unit_sync_and_assembler:SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion",
+        "sv_unit_sync_and_assembler:SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets",
         "sv_unit_sync_and_assembler:SyncMonitor.EmptyMonitorIsUnlockedAndConsistent",
         "sv_unit_sync_and_assembler:Accounting.IdentityHoldsAcrossEveryVerdict"
       ],
       "variants": {
         "release": {
-          "total": 26,
-          "passed": 26,
+          "total": 30,
+          "passed": 30,
           "failed": 0
         },
         "asan": {
-          "total": 26,
-          "passed": 26,
+          "total": 30,
+          "passed": 30,
           "failed": 0
         },
         "tsan": {
-          "total": 22,
-          "passed": 22,
+          "total": 26,
+          "passed": 26,
           "failed": 0
         }
       }
@@ -802,28 +839,33 @@
         "sv_integration_media:LatestFrameGrabberIntegration.ExpiresFramesOlderThanTwoPeriods",
         "sv_integration_net:StatusJson.FullSnapshotMatchesContractSchemaAndValues",
         "sv_integration_net:StatusJson.StatesAndSyncBasesAreLowercaseContractStrings",
+        "sv_unit_recording_policy:RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools",
+        "sv_unit_recording_policy:FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet",
+        "sv_unit_recording_policy:FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors",
         "sv_unit_sync_and_assembler:FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond",
         "sv_unit_sync_and_assembler:FrameSetAssembler.CustomMaxOffset",
         "sv_unit_sync_and_assembler:CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent",
         "sv_unit_sync_and_assembler:CommonTraits.PartialHardwareChannelsAreNotPromoted",
         "sv_unit_sync_and_assembler:CommonTraits.DomainOrEventMismatchBlocksPromotion",
         "sv_unit_sync_and_assembler:CommonTraits.SourceClockPromotionFollowsTheSameRule",
-        "sv_unit_sync_and_assembler:SyncMonitor.MaxAndP99IncludeOffsetViolations"
+        "sv_unit_sync_and_assembler:SyncMonitor.MaxAndP99IncludeOffsetViolations",
+        "sv_unit_sync_and_assembler:SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion",
+        "sv_unit_sync_and_assembler:SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets"
       ],
       "variants": {
         "release": {
-          "total": 12,
-          "passed": 12,
+          "total": 17,
+          "passed": 17,
           "failed": 0
         },
         "asan": {
-          "total": 12,
-          "passed": 12,
+          "total": 17,
+          "passed": 17,
           "failed": 0
         },
         "tsan": {
-          "total": 8,
-          "passed": 8,
+          "total": 13,
+          "passed": 13,
           "failed": 0
         }
       }
@@ -837,12 +879,19 @@
         "sv_integration_core:CorePipelineE2E.ThreeChannelsThreeSegmentsBoundaryDropForcesIdr",
         "sv_integration_core:CorePipelineE2E.FourChannelsThreeSegmentsBoundaryDropForcesIdr",
         "sv_integration_core:CorePipelineE2E.SlowSinkBackpressureDropsWholeSetsAndKeepsChannelsAligned",
+        "sv_integration_media:MediaSessionE2E.PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
         "sv_integration_media:MediaSessionE2E.FileSourcesCsvSensorAndX264CommitDecodableSegments",
         "sv_integration_net:NetworkIntegration.StatusBodyFromRealSessionReportsOnlyCommittedFiles",
         "sv_unit_gmock_interactions:GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish",
         "sv_unit_gmock_interactions:Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows",
         "sv_unit_gmock_interactions:Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.WatermarksCommitSegmentAtomically",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveRejectsEncodedMissingChannel",
+        "sv_unit_segment_writer_and_sensors:SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.FinishCommitsShortLastSegment",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks",
         "sv_unit_segment_writer_and_sensors:SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles",
@@ -876,18 +925,18 @@
       ],
       "variants": {
         "release": {
-          "total": 40,
-          "passed": 40,
+          "total": 47,
+          "passed": 47,
           "failed": 0
         },
         "asan": {
-          "total": 40,
-          "passed": 40,
+          "total": 47,
+          "passed": 47,
           "failed": 0
         },
         "tsan": {
-          "total": 37,
-          "passed": 37,
+          "total": 43,
+          "passed": 43,
           "failed": 0
         }
       }
@@ -974,6 +1023,8 @@
         "sv_unit_buffer_pool:BufferPool.LeaseReleasedOnAnotherThreadAfterPoolDestroyed",
         "sv_unit_encode_fanout:EncodeFanout.AbortDiscardsQueuedJobs",
         "sv_unit_gmock_interactions:GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce",
+        "sv_unit_recording_policy:RecordingPolicy.CudaRequiresDirectDecodeAndNvenc",
+        "sv_unit_recording_policy:RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools",
         "sv_unit_session_and_controller:Controller.IdleStartRunningStopIdle",
         "sv_unit_session_and_controller:Controller.RunningFailureThenRestartThenStop",
         "sv_unit_session_and_controller:Controller.StopWhileStartingCancels",
@@ -997,18 +1048,18 @@
       ],
       "variants": {
         "release": {
-          "total": 26,
-          "passed": 26,
+          "total": 28,
+          "passed": 28,
           "failed": 0
         },
         "asan": {
-          "total": 26,
-          "passed": 26,
+          "total": 28,
+          "passed": 28,
           "failed": 0
         },
         "tsan": {
-          "total": 26,
-          "passed": 26,
+          "total": 28,
+          "passed": 28,
           "failed": 0
         }
       }
@@ -1039,12 +1090,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 10.0,
           "failures": []
         }
       }
@@ -1073,12 +1124,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 38.0,
+          "time_ms": 39.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 52.0,
+          "time_ms": 71.0,
           "failures": []
         }
       }
@@ -1102,7 +1153,7 @@
       ],
       "inv": [],
       "metrics": {
-        "events_ms": "0.811158"
+        "events_ms": "0.722214"
       },
       "runs": {
         "release": {
@@ -1112,7 +1163,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 63.0,
           "failures": []
         }
       }
@@ -1175,17 +1226,17 @@
       ],
       "metrics": {
         "expected_sets": "50",
-        "accepted_sets": "49"
+        "accepted_sets": "50"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2217.0,
+          "time_ms": 2216.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2218.0,
+          "time_ms": 2226.0,
           "failures": []
         }
       }
@@ -1217,7 +1268,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 24.0,
           "failures": []
         }
       }
@@ -1286,17 +1337,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 8.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 29.0,
+          "time_ms": 23.0,
           "failures": []
         }
       }
@@ -1333,7 +1384,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -1443,22 +1494,22 @@
         "expected_sets": "150",
         "accepted_sets": "148",
         "dropped_missing": "2",
-        "max_offset_ms": "0.973765"
+        "max_offset_ms": "0.182543"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6223.0,
+          "time_ms": 6244.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6237.0,
+          "time_ms": 6257.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6245.0,
+          "time_ms": 6264.0,
           "failures": []
         }
       }
@@ -1492,24 +1543,24 @@
         "channels": "4",
         "segments": "3",
         "expected_sets": "150",
-        "accepted_sets": "147",
+        "accepted_sets": "148",
         "dropped_missing": "2",
-        "max_offset_ms": "4.6827"
+        "max_offset_ms": "0.179722"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6219.0,
+          "time_ms": 6245.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6238.0,
+          "time_ms": 6260.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6248.0,
+          "time_ms": 6274.0,
           "failures": []
         }
       }
@@ -1540,25 +1591,25 @@
         "INV-4"
       ],
       "metrics": {
-        "dropped_offset": "51",
-        "accepted_sets": "99",
-        "max_offset_ms": "8.95588",
-        "p99_offset_ms": "8.79897"
+        "dropped_offset": "50",
+        "accepted_sets": "100",
+        "max_offset_ms": "9.55746",
+        "p99_offset_ms": "9.5159"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6216.0,
+          "time_ms": 6244.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6233.0,
+          "time_ms": 6250.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6236.0,
+          "time_ms": 6257.0,
           "failures": []
         }
       }
@@ -1588,24 +1639,24 @@
         "INV-6"
       ],
       "metrics": {
-        "sink_stalls": "42",
+        "sink_stalls": "39",
         "accepted_sets": "69",
-        "dropped_overload": "30"
+        "dropped_overload": "31"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4216.0,
+          "time_ms": 4243.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4222.0,
+          "time_ms": 4254.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4231.0,
+          "time_ms": 4257.0,
           "failures": []
         }
       }
@@ -1640,17 +1691,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3439.0,
+          "time_ms": 3492.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3451.0,
+          "time_ms": 3481.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 3449.0,
+          "time_ms": 3484.0,
           "failures": []
         }
       }
@@ -1681,7 +1732,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2538.0,
+          "time_ms": 2757.0,
           "failures": []
         },
         "asan": {
@@ -1718,7 +1769,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 232.0,
+          "time_ms": 237.0,
           "failures": []
         },
         "asan": {
@@ -1755,7 +1806,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 204.0,
+          "time_ms": 212.0,
           "failures": []
         },
         "asan": {
@@ -1791,7 +1842,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 237.0,
+          "time_ms": 287.0,
           "failures": []
         },
         "asan": {
@@ -1825,17 +1876,17 @@
       ],
       "metrics": {
         "segments": "2",
-        "accepted_sets": "59",
+        "accepted_sets": "60",
         "dropped_missing": "0",
         "dropped_timeout": "0",
         "dropped_overload": "0",
-        "dropped_offset": "1",
-        "max_offset_ms": "6.02443"
+        "dropped_offset": "0",
+        "max_offset_ms": "0.207009"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3549.0,
+          "time_ms": 3626.0,
           "failures": []
         },
         "asan": {
@@ -1908,7 +1959,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 15.0,
+          "time_ms": 13.0,
           "failures": []
         }
       }
@@ -1934,17 +1985,17 @@
         "INV-1"
       ],
       "metrics": {
-        "max_wrap_ms": "0.711611"
+        "max_wrap_ms": "0.912431"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 108.0,
+          "time_ms": 115.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 66.0,
+          "time_ms": 79.0,
           "failures": []
         }
       }
@@ -1973,12 +2024,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 54.0,
+          "time_ms": 57.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 57.0,
+          "time_ms": 79.0,
           "failures": []
         }
       }
@@ -2012,12 +2063,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1046.0,
+          "time_ms": 1086.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1678.0,
+          "time_ms": 1736.0,
           "failures": []
         }
       }
@@ -2083,12 +2134,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1455.0,
+          "time_ms": 1478.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1480.0,
+          "time_ms": 1519.0,
           "failures": []
         }
       }
@@ -2120,7 +2171,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 15.0,
           "failures": []
         }
       }
@@ -2147,12 +2198,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 11.0,
+          "time_ms": 12.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 15.0,
+          "time_ms": 16.0,
           "failures": []
         }
       }
@@ -2211,12 +2262,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 28.0,
+          "time_ms": 18.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 21.0,
+          "time_ms": 31.0,
           "failures": []
         }
       }
@@ -2274,7 +2325,7 @@
         "INV-6"
       ],
       "metrics": {
-        "max_wrap_ms": "0.606445"
+        "max_wrap_ms": "0.658223"
       },
       "runs": {
         "release": {
@@ -2284,7 +2335,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 32.0,
+          "time_ms": 35.0,
           "failures": []
         }
       }
@@ -2317,12 +2368,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 16.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 24.0,
+          "time_ms": 26.0,
           "failures": []
         }
       }
@@ -2355,12 +2406,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 140.0,
+          "time_ms": 128.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 183.0,
+          "time_ms": 212.0,
           "failures": []
         }
       }
@@ -2395,7 +2446,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -2461,7 +2512,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         }
       }
@@ -2494,7 +2545,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         }
       }
@@ -2524,12 +2575,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 186.0,
+          "time_ms": 192.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 188.0,
+          "time_ms": 194.0,
           "failures": []
         }
       }
@@ -2556,12 +2607,12 @@
         "INV-6"
       ],
       "metrics": {
-        "grabber_shutdown_ms": "0.098161"
+        "grabber_shutdown_ms": "0.107739"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 51.0,
+          "time_ms": 52.0,
           "failures": []
         },
         "asan": {
@@ -2593,7 +2644,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 17.0,
+          "time_ms": 18.0,
           "failures": []
         },
         "asan": {
@@ -2625,12 +2676,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 18.0,
+          "time_ms": 16.0,
           "failures": []
         }
       }
@@ -2657,7 +2708,7 @@
       ],
       "metrics": {
         "epochs_verified": "6",
-        "max_wrap_ms": "0.392969"
+        "max_wrap_ms": "0.425555"
       },
       "runs": {
         "release": {
@@ -2667,7 +2718,44 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 44.0,
+          "time_ms": 45.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "MediaSessionE2E.PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
+      "binary": "sv_integration_media",
+      "suite": "MediaSessionE2E",
+      "name": "PreserveCommitsDecodableSurvivorsAndStrictDropsAll",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.2,REQ-3.3",
+        "inv": "INV-1,INV-2,INV-5",
+        "title": "One channel drops out and recovers",
+        "given": "Four synthetic channels with channel 1 missing for the first segment and the next tick",
+        "when": "Record two segments with strict and preserve policies",
+        "then": "Preserve writes all surviving tracks and each file decodes independently"
+      },
+      "req": [
+        "REQ-3.2",
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-1",
+        "INV-2",
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 164.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 271.0,
           "failures": []
         }
       }
@@ -2701,19 +2789,19 @@
       "metrics": {
         "segments": "2",
         "expected_sets": "30",
-        "accepted_sets": "29",
+        "accepted_sets": "30",
         "sensor_rows": "12",
-        "max_offset_ms": "4.99158"
+        "max_offset_ms": "0.207885"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1443.0,
+          "time_ms": 1468.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1470.0,
+          "time_ms": 1508.0,
           "failures": []
         }
       }
@@ -2782,7 +2870,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -2818,7 +2906,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -2890,6 +2978,38 @@
       }
     },
     {
+      "id": "ParseCommand.CollectorTargetIsOptionalAndStrict",
+      "binary": "sv_integration_net",
+      "suite": "ParseCommand",
+      "name": "CollectorTargetIsOptionalAndStrict",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.5",
+        "inv": "",
+        "title": "Collector target",
+        "given": "JSON command",
+        "when": "Parse",
+        "then": "Reject malformed targets"
+      },
+      "req": [
+        "REQ-3.5"
+      ],
+      "inv": [],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        }
+      }
+    },
+    {
       "id": "ParseCommand.RejectsMalformedPayloadsWithoutThrowing",
       "binary": "sv_integration_net",
       "suite": "ParseCommand",
@@ -2923,6 +3043,38 @@
       }
     },
     {
+      "id": "NetworkIntegration.RemoteControlCanBeDisabledWithoutLosingStatus",
+      "binary": "sv_integration_net",
+      "suite": "NetworkIntegration",
+      "name": "RemoteControlCanBeDisabledWithoutLosingStatus",
+      "status": "SKIP",
+      "spec": {
+        "req": "REQ-3.5",
+        "inv": "",
+        "title": "MQTT control",
+        "given": "Isolated broker",
+        "when": "Send both topics",
+        "then": "Status remains available"
+      },
+      "req": [
+        "REQ-3.5"
+      ],
+      "inv": [],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "SKIP",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "SKIP",
+          "time_ms": 0.0,
+          "failures": []
+        }
+      }
+    },
+    {
       "id": "NetworkIntegration.HttpPostToRefusedPortFailsWithoutThrowing",
       "binary": "sv_integration_net",
       "suite": "NetworkIntegration",
@@ -2943,12 +3095,12 @@
         "INV-6"
       ],
       "metrics": {
-        "refused_post_ms": "0.466016"
+        "refused_post_ms": "0.190182"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         },
         "asan": {
@@ -3024,12 +3176,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1418.0,
+          "time_ms": 1439.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1420.0,
+          "time_ms": 1446.0,
           "failures": []
         }
       }
@@ -3323,17 +3475,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 259.0,
+          "time_ms": 270.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 319.0,
+          "time_ms": 314.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 313.0,
+          "time_ms": 324.0,
           "failures": []
         }
       }
@@ -3362,7 +3514,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 80.0,
           "failures": []
         },
         "asan": {
@@ -3372,7 +3524,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 83.0,
           "failures": []
         }
       }
@@ -3401,17 +3553,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 84.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 84.0,
           "failures": []
         }
       }
@@ -3440,17 +3592,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 84.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 85.0,
           "failures": []
         }
       }
@@ -3479,17 +3631,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 84.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 84.0,
           "failures": []
         }
       }
@@ -3645,7 +3797,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         }
       }
@@ -3901,17 +4053,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 52.0,
+          "time_ms": 53.0,
           "failures": []
         }
       }
@@ -4138,7 +4290,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 80.0,
           "failures": []
         },
         "asan": {
@@ -4148,7 +4300,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 83.0,
           "failures": []
         }
       }
@@ -4178,17 +4330,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 84.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 82.0,
+          "time_ms": 84.0,
           "failures": []
         }
       }
@@ -4386,7 +4538,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -4461,12 +4613,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -4501,7 +4653,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -4715,28 +4867,28 @@
       ],
       "inv": [],
       "metrics": {
-        "pool_total_ms": "0.62868",
-        "dyn_total_ms": "6.022438",
-        "pool_p99_us": "12.535",
-        "dyn_p99_us": "886.805",
+        "pool_total_ms": "0.605704",
+        "dyn_total_ms": "6.495568",
+        "pool_p99_us": "6.133",
+        "dyn_p99_us": "945.009",
         "pool_minflt": "0",
         "dyn_minflt": "1519",
-        "speedup_x": "9.57949672329"
+        "speedup_x": "10.7239972"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 323.0,
+          "time_ms": 332.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 574.0,
+          "time_ms": 679.0,
           "failures": []
         }
       }
@@ -4770,12 +4922,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 69.0,
+          "time_ms": 68.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 74.0,
+          "time_ms": 76.0,
           "failures": []
         },
         "tsan": {
@@ -4943,7 +5095,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         }
       }
@@ -5493,12 +5645,211 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
           "time_ms": 1.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "RecordingPolicy.CudaRequiresDirectDecodeAndNvenc",
+      "binary": "sv_unit_recording_policy",
+      "suite": "RecordingPolicy",
+      "name": "CudaRequiresDirectDecodeAndNvenc",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.1",
+        "inv": "INV-7",
+        "title": "Reject incompatible CUDA frames",
+        "given": "A CUDA file source",
+        "when": "Validate codec and preload combinations",
+        "then": "Only direct decoding into an NVENC encoder is supported"
+      },
+      "req": [
+        "REQ-3.1"
+      ],
+      "inv": [
+        "INV-7"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools",
+      "binary": "sv_unit_recording_policy",
+      "suite": "RecordingPolicy",
+      "name": "SessionUsesHardwareClockAndOnlyAllocatesNeededPools",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.1,REQ-3.2",
+        "inv": "INV-4,INV-7",
+        "title": "Source traits drive the recording session",
+        "given": "Two synchronized host publications with hardware timestamps 3 ms apart",
+        "when": "Start one tick with a source-owned pool and a normal source",
+        "then": "Hardware offset rejects the tick and only the normal channel gets a full pool"
+      },
+      "req": [
+        "REQ-3.1",
+        "REQ-3.2"
+      ],
+      "inv": [
+        "INV-4",
+        "INV-7"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 3.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 3.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet",
+      "binary": "sv_unit_recording_policy",
+      "suite": "FrameSetAssembler",
+      "name": "HardwareUsesCommonTimestampsOrFallsBackForWholeSet",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.2",
+        "inv": "INV-4",
+        "title": "Hardware offset and fallback",
+        "given": "Two frames with independent publication and hardware times",
+        "when": "Vary basis, hardware spread and presence",
+        "then": "Only a complete hardware clock overrides host spread"
+      },
+      "req": [
+        "REQ-3.2"
+      ],
+      "inv": [
+        "INV-4"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors",
+      "binary": "sv_unit_recording_policy",
+      "suite": "FrameSetAssembler",
+      "name": "PreserveExcludesLateAndMissingChannelsAndChecksSurvivors",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.2",
+        "inv": "INV-3,INV-4",
+        "title": "Partial sets use only timely frames",
+        "given": "A late frame, a timeout and two hardware timestamps",
+        "when": "Compare strict and preserve decisions",
+        "then": "Only valid channels reach encoding within the offset bound"
+      },
+      "req": [
+        "REQ-3.2"
+      ],
+      "inv": [
+        "INV-3",
+        "INV-4"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels",
+      "binary": "sv_unit_recording_policy",
+      "suite": "EncodeFanout",
+      "name": "PartialAdmissionIsAtomicAcrossSelectedChannels",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-1,INV-3",
+        "title": "Sparse channel admission",
+        "given": "Three encoder queues with one full",
+        "when": "Admit a subset in both queue modes",
+        "then": "Full selected channels reject the whole batch and skipped channels are untouched"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-1",
+        "INV-3"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 0.0,
           "failures": []
         }
       }
@@ -5528,17 +5879,255 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 26.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 30.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 34.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles",
+      "binary": "sv_unit_segment_writer_and_sensors",
+      "suite": "SegmentWriterTest",
+      "name": "CommitCallbackSeesFinalManifestAndClosedFiles",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-5",
+        "title": "확정 콜백에서 최종 파일 확인",
+        "given": "두 채널 영상과 센서 표본",
+        "when": "finish 호출",
+        "then": "콜백에서 완성된 파일과 크기 확인"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 23.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 29.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 25.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication",
+      "binary": "sv_unit_segment_writer_and_sensors",
+      "suite": "SegmentWriterTest",
+      "name": "UnreadablePartDirectoryBlocksSyncAndPublication",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-5",
+        "title": "임시 디렉터리 동기화 실패",
+        "given": "임시 디렉터리 읽기 권한 제거",
+        "when": "finish 호출",
+        "then": "공개와 콜백 차단"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 22.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 22.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 23.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks",
+      "binary": "sv_unit_segment_writer_and_sensors",
+      "suite": "SegmentWriterTest",
+      "name": "StrictStillRequiresEveryTrackForAcceptedTicks",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-1,INV-5",
+        "title": "기본 정책의 부분 세트 거부",
+        "given": "누락 표시한 채널 영상 없음",
+        "when": "finish 호출",
+        "then": "확정 차단"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-1",
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 4.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 9.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 6.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks",
+      "binary": "sv_unit_segment_writer_and_sensors",
+      "suite": "SegmentWriterTest",
+      "name": "PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-1,INV-5",
+        "title": "부분 세트의 채널별 기록",
+        "given": "채널별 누락과 전체 세트 혼합",
+        "when": "구간 확정",
+        "then": "세트별 한 번 집계하고 가용 채널만 기록"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-1",
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 23.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 26.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 25.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SegmentWriterTest.PreserveRejectsEncodedMissingChannel",
+      "binary": "sv_unit_segment_writer_and_sensors",
+      "suite": "SegmentWriterTest",
+      "name": "PreserveRejectsEncodedMissingChannel",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-1,INV-5",
+        "title": "누락 채널의 영상 거부",
+        "given": "누락 표시한 채널도 인코딩",
+        "when": "finish 호출",
+        "then": "확정 차단"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-1",
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 4.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 5.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 4.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts",
+      "binary": "sv_unit_segment_writer_and_sensors",
+      "suite": "SegmentWriterTest",
+      "name": "PreserveRejectsSwappedTicksWithEqualTrackCounts",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.3",
+        "inv": "INV-1,INV-5",
+        "title": "채널별 틱 불일치 거부",
+        "given": "두 채널의 틱만 교환",
+        "when": "finish 호출",
+        "then": "개수가 같아도 확정 차단"
+      },
+      "req": [
+        "REQ-3.3"
+      ],
+      "inv": [
+        "INV-1",
+        "INV-5"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 4.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 6.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 4.0,
           "failures": []
         }
       }
@@ -5567,17 +6156,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 45.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 46.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 47.0,
           "failures": []
         }
       }
@@ -5606,17 +6195,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 30.0,
           "failures": []
         }
       }
@@ -5646,17 +6235,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 59.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 58.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 68.0,
           "failures": []
         }
       }
@@ -5685,17 +6274,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 26.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 27.0,
           "failures": []
         }
       }
@@ -5725,17 +6314,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -5989,17 +6578,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 24.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 26.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 26.0,
           "failures": []
         }
       }
@@ -6029,17 +6618,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 26.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 28.0,
           "failures": []
         }
       }
@@ -6069,17 +6658,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 24.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 26.0,
           "failures": []
         }
       }
@@ -6109,17 +6698,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 40.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 42.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 43.0,
           "failures": []
         }
       }
@@ -6233,7 +6822,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -6270,12 +6859,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 34.0,
+          "time_ms": 35.0,
           "failures": []
         }
       }
@@ -6314,7 +6903,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 37.0,
+          "time_ms": 38.0,
           "failures": []
         }
       }
@@ -6355,7 +6944,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         }
       }
@@ -6462,7 +7051,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         },
         "asan": {
@@ -6499,17 +7088,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 15.0,
+          "time_ms": 14.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 17.0,
+          "time_ms": 18.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 17.0,
+          "time_ms": 18.0,
           "failures": []
         }
       }
@@ -6536,7 +7125,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 24.0,
+          "time_ms": 23.0,
           "failures": []
         },
         "asan": {
@@ -6546,7 +7135,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 27.0,
           "failures": []
         }
       }
@@ -6581,7 +7170,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "tsan": {
@@ -6664,7 +7253,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 3.0,
           "failures": []
         }
       }
@@ -6709,6 +7298,80 @@
       }
     },
     {
+      "id": "ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop",
+      "binary": "sv_unit_session_and_controller",
+      "suite": "ControllerCommands",
+      "name": "OnlyTargetCollectorStartsAndRequiresTargetForStop",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.5",
+        "inv": "",
+        "title": "Collector routing",
+        "given": "Two collectors",
+        "when": "Submit start and stop",
+        "then": "Only target acts"
+      },
+      "req": [
+        "REQ-3.5"
+      ],
+      "inv": [],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 1.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 3.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 3.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "ControllerCommands.DisabledRemoteControlAllowsLocalRecording",
+      "binary": "sv_unit_session_and_controller",
+      "suite": "ControllerCommands",
+      "name": "DisabledRemoteControlAllowsLocalRecording",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.5",
+        "inv": "",
+        "title": "Local control",
+        "given": "Remote disabled",
+        "when": "Submit stop",
+        "then": "Local session continues"
+      },
+      "req": [
+        "REQ-3.5"
+      ],
+      "inv": [],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 1.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 3.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 2.0,
+          "failures": []
+        }
+      }
+    },
+    {
       "id": "ControllerCommands.TargetBootSequenceAbsentMatchingMismatching",
       "binary": "sv_unit_session_and_controller",
       "suite": "ControllerCommands",
@@ -6735,7 +7398,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
@@ -6768,7 +7431,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "asan": {
@@ -6778,7 +7441,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 54.0,
+          "time_ms": 55.0,
           "failures": []
         }
       }
@@ -6808,7 +7471,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 64.0,
+          "time_ms": 60.0,
           "failures": []
         },
         "asan": {
@@ -6818,7 +7481,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 264.0,
+          "time_ms": 267.0,
           "failures": []
         }
       }
@@ -6931,7 +7594,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         }
       }
@@ -7038,17 +7701,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 8.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 11.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 11.0,
+          "time_ms": 10.0,
           "failures": []
         }
       }
@@ -7078,7 +7741,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
@@ -7128,7 +7791,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         }
       }
@@ -7168,7 +7831,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -7250,7 +7913,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         }
       }
@@ -7409,7 +8072,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
@@ -7455,7 +8118,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         }
       }
@@ -7486,7 +8149,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "asan": {
@@ -7496,7 +8159,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 15.0,
+          "time_ms": 16.0,
           "failures": []
         }
       }
@@ -7527,7 +8190,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
@@ -7609,7 +8272,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
@@ -7619,7 +8282,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 7.0,
           "failures": []
         }
       }
@@ -7660,7 +8323,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -7820,7 +8483,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 2.0,
           "failures": []
         }
       }
@@ -7896,12 +8559,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 8.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 34.0,
+          "time_ms": 31.0,
           "failures": []
         }
       }
@@ -8012,7 +8675,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 41.0,
+          "time_ms": 40.0,
           "failures": []
         },
         "asan": {
@@ -8058,7 +8721,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -8089,31 +8752,31 @@
         "INV-1"
       ],
       "metrics": {
-        "mutex_p50_us": "275.838",
-        "mutex_p99_us": "358.085",
-        "mutex_p999_us": "517.449",
-        "mutex_max_us": "556.047",
-        "mutex_throughput_sets_per_s": "3464.24100188",
-        "spsc_p50_us": "257.992",
-        "spsc_p99_us": "347.385",
-        "spsc_p999_us": "432.526",
-        "spsc_max_us": "583.08",
-        "spsc_throughput_sets_per_s": "3703.56957962"
+        "mutex_p50_us": "274.239",
+        "mutex_p99_us": "421.724",
+        "mutex_p999_us": "483.383",
+        "mutex_max_us": "526.964",
+        "mutex_throughput_sets_per_s": "3471.36643999",
+        "spsc_p50_us": "270.531",
+        "spsc_p99_us": "373.711",
+        "spsc_p999_us": "522.18",
+        "spsc_max_us": "586.54",
+        "spsc_throughput_sets_per_s": "3782.97734605"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1120.0,
+          "time_ms": 1107.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1175.0,
+          "time_ms": 1284.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 1171.0,
+          "time_ms": 1317.0,
           "failures": []
         }
       }
@@ -8137,11 +8800,11 @@
       ],
       "inv": [],
       "metrics": {
-        "per_frame_lock_us": "1505.189",
-        "batched_atomic_us": "383.959",
+        "per_frame_lock_us": "1863.347",
+        "batched_atomic_us": "335.54",
         "board_lock_count_before": "32000",
         "board_lock_count_after": "667",
-        "speedup_x": "3.92018158189"
+        "speedup_x": "5.55327829767"
       },
       "runs": {
         "release": {
@@ -8151,7 +8814,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 38.0,
+          "time_ms": 35.0,
           "failures": []
         },
         "tsan": {
@@ -9005,6 +9668,86 @@
       }
     },
     {
+      "id": "SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion",
+      "binary": "sv_unit_sync_and_assembler",
+      "suite": "SyncMonitor",
+      "name": "BoundsOffsetStorageAndKeepsViolationsAfterPromotion",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.2",
+        "inv": "INV-3,INV-4",
+        "title": "장시간 관측 시 오프셋 통계",
+        "given": "4096개까지 정확한 오프셋을 저장",
+        "when": "위반을 포함해 100000개를 관측",
+        "then": "저장 공간은 고정되고 p99 오차는 0.002ms 이내이며 최댓값은 정확함"
+      },
+      "req": [
+        "REQ-3.2"
+      ],
+      "inv": [
+        "INV-3",
+        "INV-4"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 47.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 95.0,
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets",
+      "binary": "sv_unit_sync_and_assembler",
+      "suite": "SyncMonitor",
+      "name": "HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets",
+      "status": "PASS",
+      "spec": {
+        "req": "REQ-3.2",
+        "inv": "INV-3,INV-4",
+        "title": "히스토그램의 p99 순위 경계",
+        "given": "4950개는 10.19ms, 50개는 1초 초과",
+        "when": "1초를 초과한 관측값을 하나 추가",
+        "then": "p99가 10.1ms에서 1000ms로 변경됨"
+      },
+      "req": [
+        "REQ-3.2"
+      ],
+      "inv": [
+        "INV-3",
+        "INV-4"
+      ],
+      "metrics": {},
+      "runs": {
+        "release": {
+          "status": "PASS",
+          "time_ms": 0.0,
+          "failures": []
+        },
+        "asan": {
+          "status": "PASS",
+          "time_ms": 3.0,
+          "failures": []
+        },
+        "tsan": {
+          "status": "PASS",
+          "time_ms": 7.0,
+          "failures": []
+        }
+      }
+    },
+    {
       "id": "SyncMonitor.ReportsSourceTraits",
       "binary": "sv_unit_sync_and_assembler",
       "suite": "SyncMonitor",
@@ -9184,7 +9927,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {

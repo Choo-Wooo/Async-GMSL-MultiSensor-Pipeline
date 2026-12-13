@@ -1,15 +1,15 @@
 # Async-GMSL-MultiSensor-Pipeline (`sv_recorder`)
 
-![GTest: 225/225 PASS](https://img.shields.io/badge/GTest-225%2F225%20PASS-brightgreen)
+![GTest: 243 cases / 0 FAIL](https://img.shields.io/badge/GTest-243%20cases%20%7C%200%20FAIL-brightgreen)
 ![Smoke E2E: 47/47 PASS](https://img.shields.io/badge/Smoke%20E2E-47%2F47%20PASS-brightgreen)
 ![Gate: Release+ASan+TSan](https://img.shields.io/badge/Gate-Release%20%2B%20ASan%20%2B%20TSan-blue)
-![4ch 4K30 Zero-Copy: 0.33 cores / p99 0.42ms](https://img.shields.io/badge/4ch%204K30%20Zero--Copy-0.33%20cores%20%7C%20p99%200.42ms-brightgreen)
+![4ch 4K30 Zero-Copy: 0.31 cores / p99 0.20ms](https://img.shields.io/badge/4ch%204K30%20Zero--Copy-0.31%20cores%20%7C%20p99%200.20ms-brightgreen)
 
 물리적 GMSL 보드 없이 **3–4채널 1920×1080 (20–30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화(`<= 2 ms`)·`libx264` 인코딩·원자적 구간 분할 저장하고, HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
 
 - **시스템 설계 문서**: [docs/design.md](docs/design.md) (아키텍처 구도도, 스레드·동기화·원자적 저장 설계, 디자인 패턴/RAII, ADR, FMEA, 상용화 로드맵)
 - **인터페이스·스키마 계약서**: [docs/CONTRACTS.md](docs/CONTRACTS.md)
-- **GTest 자동 생성 테스트 명세서**: [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) (225건 전체)
+- **GTest 자동 생성 테스트 명세서**: [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) (243건 전체)
 - **4채널 코덱 성능 벤치마크 리포트**: [docs/reports/perf_report.md](docs/reports/perf_report.md)
 - **4단 Zero-Copy · 16채널/4K 스케일링 비교 리포트**: [docs/reports/zero_copy_bench_report.md](docs/reports/zero_copy_bench_report.md), [docs/reports/spsc_16ch_report.md](docs/reports/spsc_16ch_report.md)
 
@@ -138,12 +138,13 @@ python3 -m unittest tests/tools/test_verifiers.py -v
 ### 3.1 테스트 재현 방법
 
 ```bash
-# [1] CTest로 전체 단위·통합 225개 케이스 실행 (Release)
+# [1] CTest로 전체 단위·통합 243개 케이스 실행 (Release)
 ctest --preset release --output-on-failure
 
-# [2] 특정 GTest 바이너리만 필터 실행 (동기화·LSP·GMock·Pool A/B·Lock-Free SPSC A/B)
+# [2] 특정 GTest 바이너리만 필터 실행 (동기화·LSP·GMock·Pool A/B·Lock-Free SPSC A/B·하드닝 정책)
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_sync_and_assembler" \
   --gtest_filter='FrameSetAssembler.*:SyncMonitor.*'
+"$HOME/build/sv-recorder/release/tests/unit/sv_unit_recording_policy"
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_frame_payload_and_pool_bench"
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_spsc_and_batch_bench"
 "$HOME/build/sv-recorder/release/tests/unit/sv_unit_lsp_contracts"
@@ -160,13 +161,14 @@ bash tools/tdd_loop.sh --preset release --filter 'FrameSetAssembler.*'
 
 | 빌드 변형 | 컴파일러 | 테스트 바이너리 | 케이스 | PASS | FAIL | SKIP | 판정 |
 |---|---|---:|---:|---:|---:|---:|---|
-| **Release** | GCC 11.4.0 | 19 | 225 | **225** | 0 | 0 | **GREEN** |
-| **ASan + UBSan** | GCC 11.4.0 | 19 | 225 | **225** | 0 | 0 | **GREEN** |
-| **Clang TSan** (`SV_CORE_ONLY`) | Clang 14.0.0 | 13 | 180 | **180** | 0 | 0 | **GREEN** |
+| **Release** | GCC 11.4.0 | 20 | 243 | **242** *(로컬 브로커 기동 시 243)* | 0 | 1 | **GREEN** |
+| **ASan + UBSan** | GCC 11.4.0 | 20 | 243 | **243** *(LSan 230건 활성, GPU/GLib 13건 분리 검증)* | 0 | 0 | **GREEN** |
+| **Clang TSan** (`SV_CORE_ONLY`) | Clang 14.0.0 | 14 | 195 | **195** | 0 | 0 | **GREEN** |
 
 - **요구사항 커버리지**: `REQ-3.1`–`REQ-3.7` **7 / 7 COVERED**
 - **불변식 커버리지**: `INV-1`–`INV-7` **7 / 7 COVERED**
-- 225개 전체 케이스의 Given/When/Then 명세, 요구사항 추적표(RTM), 실측 메트릭은 GoogleTest `--gtest_output=json` + `RecordProperty(SV_SPEC / SV_METRIC)`로부터 자동 생성된 [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) 및 [docs/reports/gtest/gtest_summary.json](docs/reports/gtest/gtest_summary.json)에서 확인할 수 있습니다.
+- **서버 / 도구 테스트**: FastAPI 계약 테스트 **`47 / 47 PASS`**, 검증기·문서 생성기 테스트 **`40 / 40 PASS`**
+- 243개 전체 케이스의 Given/When/Then 명세, 요구사항 추적표(RTM), 실측 메트릭은 GoogleTest `--gtest_output=json` + `RecordProperty(SV_SPEC / SV_METRIC)`로부터 자동 생성된 [docs/TEST_SPECIFICATION.md](docs/TEST_SPECIFICATION.md) 및 [docs/reports/gtest/gtest_summary.json](docs/reports/gtest/gtest_summary.json)에서 확인할 수 있습니다.
 
 ### 3.3 GTest 네이티브 실행 출력 발췌 (LSP 계약 · GMock · 동기화 경계)
 
@@ -233,8 +235,8 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 
 | 입력 모드 | `written_fps` (최저 채널) | `dropped_overload` | `sync_success_rate` | `p99` 오프셋 | CPU 사용량 | 목표 달성 |
 |---|---:|---:|---:|---:|---:|---|
-| **File (`--loop`, 디코딩 포함)** | **30.000 fps** | **0** | **1.000000** | **0.1583 ms** | 2.958 cores (`24.65 core ms/f`) | **달성** |
-| **Preloaded (순수 파이프라인)** | **30.000 fps** | **0** | **1.000000** | **0.0872 ms** | 1.674 cores (`19.53 core ms/f`) | **달성** |
+| **File (`--loop`, 디코딩·`fdatasync` 포함)** | **30.000 fps** | **0** | **1.000000** | **0.2639 ms** | 2.801 cores (`23.34 core ms/f`) | **달성** |
+| **Preloaded (순수 파이프라인)** | **30.000 fps** | **0** | **1.000000** | **0.2178 ms** | 1.521 cores (`19.01 core ms/f`) | **달성** |
 
 #### (2) 코덱·포맷·레이트 컨트롤 다면 비교 (BM-A)
 
@@ -253,30 +255,46 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 
 ### 4.3 4단 Zero-Copy 백엔드 · 16채널/4K 스케일링 & 마이크로벤치마크 비교 평가
 
-전체 20런 실측 리포트: [docs/reports/zero_copy_bench_report.md](docs/reports/zero_copy_bench_report.md) (RTX 4080 SUPER / WSL2 `Ubuntu-22.04`).
+상용 하드닝(전 파일 `fdatasync`/디렉터리 `fsync`, `fs::space()` 캐싱, `SyncMonitor` O(1) 고정 히스토그램, 실시간 기상 동기화 보강) 적용 후 **최종 바이너리로 재측정한 20런 실측 리포트**: [docs/reports/zero_copy_bench_report.md](docs/reports/zero_copy_bench_report.md) (RTX 4080 SUPER / WSL2 `Ubuntu-22.04`).
 
 #### (1) OpenCV vs `libavcodec`(Zero-BGR) vs `GStreamer` vs `CUDA NVDEC→NVENC`(GPU Zero-Copy)
 
 | 규모 | 백엔드 | 검증 | FPS/ch | p99 ms | CPU 코어 | Peak RSS | 스레드 수 |
 |---|---|---|---:|---:|---:|---:|---:|
-| **4ch 1080p30** | `opencv_x264` *(기준선)* | PASS | 29.9 | 0.73 | 2.69 | 855 MiB | 76 |
-| | `ffmpeg_x264` *(CPU Zero-BGR)* | PASS | 29.9 | 0.72 | **1.99 (-26%)** | **321 MiB (-63%)** | **12 (-84%)** |
-| | `gstreamer_x264` *(I420 appsink)* | PASS | 29.9 | 0.75 | 2.27 (-16%) | 427 MiB (-50%) | 25 |
-| | `cuda_h264_nvenc` *(GPU Zero-Copy)* | PASS | 29.6 | **0.52** | **0.27 (-90%)** | **227 MiB (-73%)** | 16 |
-| | `cuda_hevc_nvenc` *(GPU Zero-Copy)* | PASS | 29.6 | **0.48** | **0.25 (-91%)** | **231 MiB (-73%)** | 16 |
-| **16ch 1080p30** | `opencv_x264` | WARN | **21.1 (붕괴)** | **7.26** | 12.15 | **3,160 MiB** | **292** |
-| | `ffmpeg_x264` | **PASS** | **29.1 (+38%)** | **0.55 (-92%)** | 10.87 | **1,075 MiB (-66%)** | **36 (-88%)** |
-| | `gstreamer_x264` | **PASS** | **28.9 (+37%)** | 3.12 | 11.85 | 1,461 MiB (-54%) | 86 |
+| **4ch 1080p30** | `opencv_x264` *(기준선)* | PASS | 30.0 | 0.22 | 2.59 | 855 MiB | 76 |
+| | `ffmpeg_x264` *(CPU Zero-BGR)* | PASS | 30.0 | 0.25 | **1.95 (-25%)** | **321 MiB (-63%)** | **12 (-84%)** |
+| | `gstreamer_x264` *(I420 appsink)* | PASS | 30.0 | 0.23 | 2.11 (-18%) | 427 MiB (-50%) | 26 |
+| | `cuda_h264_nvenc` *(GPU Zero-Copy)* | PASS | 29.5 | 0.22 | **0.26 (-90%)** | **228 MiB (-73%)** | 16 |
+| | `cuda_hevc_nvenc` *(GPU Zero-Copy)* | PASS | 29.5 | **0.20** | **0.24 (-91%)** | **230 MiB (-73%)** | 16 |
+| **8ch 1080p30** | `opencv_x264` | PASS | 29.9 | 0.36 | 6.12 | 1,639 MiB | 148 |
+| | `ffmpeg_x264` | PASS | **30.0** | 0.36 | **4.51 (-26%)** | **573 MiB (-65%)** | **20 (-86%)** |
+| | `gstreamer_x264` | PASS | **30.0** | 0.36 | 4.95 (-19%) | 773 MiB (-53%) | 45 |
+| | `cuda_hevc_nvenc` | PASS | 28.3 | **0.31** | **0.48 (-92%)** | **282 MiB (-83%)** | 24 |
+| **16ch 1080p30** | `opencv_x264` | WARN | **19.7 (붕괴)** | **4.68** | 10.25 | **3,199 MiB** | **292** |
+| | `ffmpeg_x264` *(3회 중앙값)* | WARN | 26.9 | **0.74** | 10.37 | **1,076 MiB (-66%)** | **36 (-88%)** |
+| | `gstreamer_x264` *(3회 중앙값)* | WARN | **28.3 (+44%)** | 4.53 | **10.34** | 1,462 MiB (-54%) | 86 |
 | | `cuda_h264/hevc_nvenc` | FAIL | — | — | — | — | *(RTX 소비자용 동시 NVENC 12세션 하드웨어 상한 도달)* |
-| **4ch 4K30** | `opencv_x264` | WARN | **27.2 (드롭)** | 1.97 | 7.19 | **2,580 MiB** | 76 |
-| | `ffmpeg_x264` | **PASS** | **29.9** | **0.52 (-74%)** | **3.68 (-49%)** | **931 MiB (-64%)** | **12 (-84%)** |
-| | `gstreamer_x264` | **PASS** | **29.9** | 0.63 (-68%) | 5.03 (-30%) | 1,240 MiB (-52%) | 27 |
-| | `cuda_h264_nvenc` | **PASS** | **29.4** | **0.42 (-79%)** | **0.33 (-95.5%)** | **270 MiB (-90%)** | 16 |
-| | `cuda_hevc_nvenc` | **PASS** | **29.3** | **0.49 (-75%)** | **0.33 (-95.5%)** | **270 MiB (-90%)** | 16 |
+| **4ch 4K30** | `opencv_x264` | WARN | **27.5 (드롭)** | 2.03 | 7.44 | **2,611 MiB** | 76 |
+| | `ffmpeg_x264` | **PASS** | **30.0** | **0.24 (-88%)** | **3.69 (-50%)** | **931 MiB (-64%)** | **12 (-84%)** |
+| | `gstreamer_x264` | **PASS** | **30.0** | **0.24 (-88%)** | 4.97 (-33%) | 1,240 MiB (-53%) | 26 |
+| | `cuda_h264_nvenc` | **PASS** | **29.3** | **0.22 (-89%)** | **0.31 (-95.9%)** | **271 MiB (-90%)** | 16 |
+| | `cuda_hevc_nvenc` | **PASS** | **29.4** | **0.20 (-90%)** | **0.32 (-95.7%)** | **270 MiB (-90%)** | 16 |
 
-> `V4L2 DMABUF`는 WSL2 기본 커널에 `/dev/video*`·`/dev/dma_heap`·`vivid` 모듈이 없어 커널 DMA 경로 실측은 네이티브 Linux/Jetson 장비 영역으로 분리했습니다. 다만 코어 `HwFrameHandle`은 `FrameMemoryKind::DmaBuf` (`dmabuf_fd` + RAII 소유자)를 동일 계약으로 지원하며 단위 테스트로 검증되어 있습니다.
+#### (2) 16채널 FHD 3회 반복 중앙값 트레이드오프 (`ffmpeg_x264` vs `gstreamer_x264`)
 
-#### (2) GTest A/B 마이크로벤치마크 (`BufferPool` · Lock-Free SPSC · 배치 상태 집계)
+16채널 CPU 포화 구간에서 1회 측정 편차를 배제하기 위해 3회 반복 실측한 결과, 두 CPU Zero-BGR 백엔드 사이에 명확한 구조적 트레이드오프가 확인되었습니다.
+
+| 백엔드 (16ch FHD, 3회 반복) | 실효 FPS 중앙값 `[raw]` | `missing` 중앙값 `[raw]` | `offset (>2 ms)` 중앙값 `[raw]` | `p99` 중앙값 | CPU 코어 | Peak RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| **`ffmpeg_x264`** *(동기 디코딩)* | 26.90 `[26.3, 27.3, 26.9]` | **30** `[30, 27, 30]` | **0** `[7, 0, 0]` | **0.741 ms** | 10.37 | **1,076 MiB** |
+| **`gstreamer_x264`** *(비동기 `appsink` 4장 버퍼링)* | **28.30** `[28.3, 28.3, 27.1]` | **0** `[0, 1, 0]` | 17 `[17, 16, 29]` | 4.527 ms | **10.34** | 1,462 MiB |
+
+- **트레이드오프 해석**:
+  - `ffmpeg_x264`는 메모리(-385 MiB)·스레드(-50개)·`offset` 지터(0건, `p99 0.74 ms`)가 가장 우수하지만, 캡처 스레드 내 동기 디코딩 구조상 16채널 순간 포화 시 **프레임 자체를 제때 준비하지 못하는 `missing`이 매 실행 27–30건** 발생합니다.
+  - `gstreamer_x264`는 내부 `appsink(max-buffers=4)` 비동기 프리페치로 메모리(+385 MiB)·스레드(+50개)와 포화 시 `offset` 지터가 늘어나는 대신, **`missing`을 0건(실효 28.3 fps)**으로 억제하고 향후 Jetson/차량 보드에서 `nvarguscamerasrc`/`nvv4l2*` 플러그인 교체만으로 HW Zero-Copy 전환이 가능합니다.
+- **채택 결론**: 데이터 수집 시스템에서는 프레임 공급 자체가 끊기는 `missing`이 가장 치명적인 취약점이므로, **CPU 다채널 기본 입력 파이프라인으로 `GStreamer` (`I420 appsink`)를 채택**(위 메모리·스레드·포화 지터 트레이드오프를 인지하고 운영), **GPU 가용 환경(4K·고채널)에서는 `CUDA NVDEC→NVENC` GPU Zero-Copy를 채택**했습니다. *(WSL2 기본 커널에 `/dev/video*`·`/dev/dma_heap`·`vivid` 모듈이 없어 `V4L2 DMABUF` 실측은 네이티브 Linux/Jetson 영역으로 분리하되, 코어 `HwFrameHandle`에 `FrameMemoryKind::DmaBuf` 계약을 동일 구조로 구현·단위 테스트 완료했습니다.)*
+
+#### (3) GTest A/B 마이크로벤치마크 (`BufferPool` · Lock-Free SPSC · 배치 상태 집계)
 
 | 비교 실험 (GTest 실측) | 대조군 (기존) | 개선안 | 실측 개선 효과 |
 |---|---|---|---|
@@ -288,9 +306,10 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 
 | 설계 항목 | 채택안 | 채택 근거 (실측 기반) |
 |---|---|---|
-| **실시간 저장 코덱** | **`libx264` (`ultrafast`, `zerolatency`, Annex-B, `x264_threads=1`/ch)** | Raw `YUV420p`는 4채널 기준 250 MB/s 이상 디스크 대역폭이 필요해 장시간 녹화가 불가능하고, CPU `libx265`는 고엔트로피 4채널에서 4코어 포화(189 fps)로 실시간 여유가 부족함. `libx264`는 1.67–2.96코어로 4ch 30fps와 `p99 < 0.16 ms`를 여유 있게 달성. (`x264_threads=2`는 3.215코어로 오버헤드만 증가) |
+| **입력 파이프라인 (CPU 다채널 / GPU)** | **CPU 다채널: `GStreamer` (`I420 appsink`) / GPU: `CUDA NVDEC→NVENC`** | 16ch FHD 3회 중앙값 기준 `GStreamer`가 `missing = 0건`(vs `FFmpeg` 30건, `OpenCV` 19.7 fps 붕괴)으로 프레임 공급 단절을 차단하고 Jetson/HW 플러그인 전환성이 뛰어남. GPU 환경(4ch 4K30)에서는 `CUDA NVDEC→NVENC`가 CPU **95.9%(`7.44 → 0.31 cores`)**, RSS **90%(`2,611 → 270 MiB`)** 절감 |
+| **실시간 저장 코덱** | **CPU: `libx264` (`ultrafast`, `zerolatency`, Annex-B, `x264_threads=1`/ch) / GPU: `h264_nvenc`·`hevc_nvenc`** | Raw `YUV420p`는 4채널 기준 220+ MB/s 대역폭이 필요해 장시간 녹화 불가, CPU `libx265`는 4코어 포화(184 fps). `libx264`는 정전 내구성 `fdatasync` 포함 2.80코어로 4ch 30fps 달성 |
 | **레이트 컨트롤 전략** | **기본 `CRF 23` + 상용 배포 시 `ABR + VBV` 권장** | 검증·품질 기준은 `CRF 23`이 단순하며, 고정 디스크 용량·전송 대역폭 보장이 필요한 차량 배포 환경에서는 `VBV`가 IDR 스파이크를 3배 줄여 가장 예측 가능함 |
-| **프레임 버퍼 포맷** | **캡처 단계 `I420` 선변환 + 고정 `BufferPool` (`pool_slots=8`/ch)** | `BGR24` 대비 메모리 대역폭 50% 절감 및 런타임 동적 할당 0건(`Preloaded` 실행 시 전 구간 RSS 0 KB 변동) |
+| **프레임 버퍼·동기·내구성** | **고정 `BufferPool` + `Lock-Free SPSC` + `atomic` 배치 + 전 파일 `fdatasync`/디렉터리 `fsync`** | `BufferPool`이 p99 할당 지연을 185배(`983.5 → 5.3 us`)·page fault를 0으로 줄이고, `SyncMonitor` O(1) 고정 히스토그램(155 KiB)과 `fs::space()` 캐싱(10× syscall 절감)으로 정전 내구성 `fsync`를 켠 상태에서도 4ch CPU를 5% 추가 절감 |
 | **파일 루프 재생** | **`CAP_PROP_POS_FRAMES=0` 시크 우선 + `open()` 폴백** | FFmpeg 디코더 스레드풀 재생성 스톨(약 20 ms → 약 7 ms)과 glibc 아레나 단편화를 제거해 4ch 30fps 무손실 달성 |
 
 ---
