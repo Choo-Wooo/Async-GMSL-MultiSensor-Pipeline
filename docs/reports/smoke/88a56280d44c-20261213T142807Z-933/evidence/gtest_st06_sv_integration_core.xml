@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="3" failures="0" disabled="0" errors="0" time="18.725" timestamp="2026-12-13T23:28:24.825" name="AllTests">
+  <testsuite name="CorePipelineE2E" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="18.725" timestamp="2026-12-13T23:28:24.825">
+    <testcase name="ThreeChannelsThreeSegmentsBoundaryDropForcesIdr" status="run" result="completed" time="6.239" timestamp="2026-12-13T23:28:24.825" classname="CorePipelineE2E">
+<properties>
+<property name="spec_req" value="REQ-3.2,REQ-3.3,REQ-3.7"/>
+<property name="spec_inv" value="INV-1,INV-2,INV-3,INV-5"/>
+<property name="spec_title" value="3 3 :         IDR"/>
+<property name="spec_given" value="  3 25 fps, D=2 s, max_sets=150,  0 tick 5051( 1   tick) "/>
+<property name="spec_when" value=" Session      run  "/>
+<property name="spec_then" value="150 tick    5051 missing    ,  1      IDR    ,  saved_files   "/>
+<property name="metric_channels" value="3"/>
+<property name="metric_segments" value="3"/>
+<property name="metric_expected_sets" value="150"/>
+<property name="metric_accepted_sets" value="148"/>
+<property name="metric_dropped_missing" value="2"/>
+<property name="metric_max_offset_ms" value="0.107878"/>
+</properties>
+    </testcase>
+    <testcase name="FourChannelsThreeSegmentsBoundaryDropForcesIdr" status="run" result="completed" time="6.242" timestamp="2026-12-13T23:28:31.065" classname="CorePipelineE2E">
+<properties>
+<property name="spec_req" value="REQ-3.2,REQ-3.3,REQ-3.7"/>
+<property name="spec_inv" value="INV-1,INV-2,INV-3,INV-5"/>
+<property name="spec_title" value="4 3 :         IDR"/>
+<property name="spec_given" value="  4(  ) 25 fps, D=2 s, max_sets=150,  0 tick 5051 "/>
+<property name="spec_when" value=" Session      run  "/>
+<property name="spec_then" value="4   set_id    IDR  .part  0,  sets.csv "/>
+<property name="metric_channels" value="4"/>
+<property name="metric_segments" value="3"/>
+<property name="metric_expected_sets" value="150"/>
+<property name="metric_accepted_sets" value="148"/>
+<property name="metric_dropped_missing" value="2"/>
+<property name="metric_max_offset_ms" value="0.119059"/>
+</properties>
+    </testcase>
+    <testcase name="MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr" status="run" result="completed" time="6.243" timestamp="2026-12-13T23:28:37.307" classname="CorePipelineE2E">
+<properties>
+<property name="spec_req" value="REQ-3.2,REQ-3.3,REQ-3.7"/>
+<property name="spec_inv" value="INV-1,INV-2,INV-3,INV-4"/>
+<property name="spec_title" value="2 ms         IDR "/>
+<property name="spec_given" value="3   2  1(tick 50..99)   tick 8 ms  publish"/>
+<property name="spec_when" value="   sets.csvmanifest  StatusBoard "/>
+<property name="spec_then" value=" 1 50  offset(&gt;2,000,000 ns)  video_empty=true   ,  2 IDR  max_offset_ms&gt;2   "/>
+<property name="metric_dropped_offset" value="50"/>
+<property name="metric_accepted_sets" value="100"/>
+<property name="metric_max_offset_ms" value="8.03654"/>
+<property name="metric_p99_offset_ms" value="8.03209"/>
+</properties>
+    </testcase>
+  </testsuite>
+</testsuites>

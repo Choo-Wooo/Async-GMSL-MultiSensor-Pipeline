@@ -1,0 +1,23 @@
+== tests/integration/sv_integration_media=LatestFrameGrabberIntegration.* (6 tests)
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = LatestFrameGrabberIntegration.*
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from LatestFrameGrabberIntegration
+[ RUN      ] LatestFrameGrabberIntegration.TraitsReportHostObservationWithoutExposureVerification
+[       OK ] LatestFrameGrabberIntegration.TraitsReportHostObservationWithoutExposureVerification (0 ms)
+[ RUN      ] LatestFrameGrabberIntegration.EmptySlotYieldsMissing
+[       OK ] LatestFrameGrabberIntegration.EmptySlotYieldsMissing (0 ms)
+[ RUN      ] LatestFrameGrabberIntegration.DeliversLatestFrameOnceAndNeverRepeatsIt
+[       OK ] LatestFrameGrabberIntegration.DeliversLatestFrameOnceAndNeverRepeatsIt (32 ms)
+[ RUN      ] LatestFrameGrabberIntegration.OverwritesUnconsumedFramesAndServesTheNewest
+[       OK ] LatestFrameGrabberIntegration.OverwritesUnconsumedFramesAndServesTheNewest (32 ms)
+[ RUN      ] LatestFrameGrabberIntegration.ExpiresFramesOlderThanTwoPeriods
+[       OK ] LatestFrameGrabberIntegration.ExpiresFramesOlderThanTwoPeriods (184 ms)
+[ RUN      ] LatestFrameGrabberIntegration.StopReleasesBlockedReaderAndGrabberPromptly
+[       OK ] LatestFrameGrabberIntegration.StopReleasesBlockedReaderAndGrabberPromptly (50 ms)
+[----------] 6 tests from LatestFrameGrabberIntegration (300 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (300 ms total)
+[  PASSED  ] 6 tests.

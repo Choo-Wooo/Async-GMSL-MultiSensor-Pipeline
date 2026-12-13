@@ -9,8 +9,8 @@
 
 | 항목 | 값 |
 |---|---|
-| 생성 시각 (UTC) | `2026-12-13T06:06:06Z` |
-| Git | `8d31dd45c059` (main) · 커밋되지 않은 변경 있음 |
+| 생성 시각 (UTC) | `2026-12-13T14:55:52Z` |
+| Git | `f5468e13d099` (main) |
 | 생성 환경 | Linux 6.18.58.1-microsoft-standard-WSL2 · x86_64 · Python 3.10.12 |
 | build_root | /home/wooch/build/sv-recorder |
 | release compiler | c++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0 |
@@ -24,9 +24,9 @@
 
 | 변형 | 바이너리 | 케이스 | ✅ PASS | ❌ FAIL | ⏭️ SKIP | ⏸️ DISABLED | 합계 시간 (s) | 판정 |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Release | 20 | 243 | 242 | 0 | 1 | 0 | 45.09 | ✅ GREEN |
-| ASan+UBSan | 20 | 243 | 237 | 0 | 6 | 0 | 40.33 | ✅ GREEN |
-| Clang TSan | 14 | 195 | 195 | 0 | 0 | 0 | 31.03 | ✅ GREEN |
+| Release | 20 | 243 | 242 | 0 | 1 | 0 | 45.46 | ✅ GREEN |
+| ASan+UBSan | 20 | 243 | 237 | 0 | 6 | 0 | 40.54 | ✅ GREEN |
+| Clang TSan | 14 | 195 | 195 | 0 | 0 | 0 | 31.22 | ✅ GREEN |
 
 <details><summary>바이너리별 결과</summary>
 
@@ -144,13 +144,13 @@ flowchart TB
 
 ### `sv_integration_bench`
 
-#### 스위트 `NullSink` — 3/3 PASS · 2,216 ms
+#### 스위트 `NullSink` — 3/3 PASS · 2,220 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`ConsumesLargeMixedEventStreamWithoutThrowing`](#t-sv-integration-bench-nullsink-consumeslargemixedeventstreamwithoutthrowing) | NullSink는 대량 혼합 이벤트를 막힘 없이 소비 | 0 | REQ-3.3 | — | ✅ PASS | — |
 | ✅ PASS | [`AbortIsSafeAtAnyPoint`](#t-sv-integration-bench-nullsink-abortissafeatanypoint) | NullSink abort는 어느 시점에서도 안전 | 0 | REQ-3.3 | INV-6 | ✅ PASS | — |
-| ✅ PASS | [`DrivesSessionToCompletionWithoutCommits`](#t-sv-integration-bench-nullsink-drivessessiontocompletionwithoutcommits) | NullSink 저장으로 세션이 커밋 없이 끝까지 실행 | 2,216 | REQ-3.2, REQ-3.3 | INV-3, INV-5 | ✅ PASS | — |
+| ✅ PASS | [`DrivesSessionToCompletionWithoutCommits`](#t-sv-integration-bench-nullsink-drivessessiontocompletionwithoutcommits) | NullSink 저장으로 세션이 커밋 없이 끝까지 실행 | 2,220 | REQ-3.2, REQ-3.3 | INV-3, INV-5 | ✅ PASS | — |
 
 <a id="t-sv-integration-bench-nullsink-consumeslargemixedeventstreamwithoutthrowing"></a>
 
@@ -158,13 +158,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (63 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (38 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | — |
 | **Given** | 4채널 5,000세트 분량의 SetRecord·AccessUnit·SensorSample·SegmentDone 이벤트 |
 | **When** | 모든 이벤트를 write()하고 finish() 호출 |
 | **Then** | 예외 없이 30 s 안에 끝남 |
-| 측정 지표 | `events_ms` = **0.722214** |
+| 측정 지표 | `events_ms` = **0.815197** |
 | 바이너리 | `sv_integration_bench` |
 
 <a id="t-sv-integration-bench-nullsink-abortissafeatanypoint"></a>
@@ -187,7 +187,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (2,216 ms) · ASan+UBSan ✅ PASS (2,226 ms) |
+| 상태 | Release ✅ PASS (2,220 ms) · ASan+UBSan ✅ PASS (2,225 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-3, INV-5 |
 | **Given** | 합성 3채널, codec=null, max_sets=50, sink_factory가 make_null_sink를 반환 |
@@ -196,11 +196,11 @@ flowchart TB
 | 측정 지표 | `expected_sets` = **50** · `accepted_sets` = **50** |
 | 바이너리 | `sv_integration_bench` |
 
-#### 스위트 `PreloadedSource` — 1/1 PASS · 13 ms
+#### 스위트 `PreloadedSource` — 1/1 PASS · 14 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`LoopsPreloadedFramesWithOriginalBarcodesAndNewEpochs`](#t-sv-integration-bench-preloadedsource-loopspreloadedframeswithoriginalbarcodesandnewepochs) | 사전 적재 소스는 원본 바코드·픽셀로 반복하고 epoch를 증가 | 13 | REQ-3.1 | — | ✅ PASS | — |
+| ✅ PASS | [`LoopsPreloadedFramesWithOriginalBarcodesAndNewEpochs`](#t-sv-integration-bench-preloadedsource-loopspreloadedframeswithoriginalbarcodesandnewepochs) | 사전 적재 소스는 원본 바코드·픽셀로 반복하고 epoch를 증가 | 14 | REQ-3.1 | — | ✅ PASS | — |
 
 <a id="t-sv-integration-bench-preloadedsource-loopspreloadedframeswithoriginalbarcodesandnewepochs"></a>
 
@@ -208,7 +208,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (13 ms) · ASan+UBSan ✅ PASS (24 ms) |
+| 상태 | Release ✅ PASS (14 ms) · ASan+UBSan ✅ PASS (24 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | 8프레임 AVI를 loop=true, preloaded=true로 적재한 소스와 4슬롯 풀 |
@@ -216,12 +216,12 @@ flowchart TB
 | **Then** | 매 tick 프레임이 나오고 epoch=tick/8, seq=tick%8이며 반복 프레임의 픽셀 해시와 원본 바코드가 같음 |
 | 바이너리 | `sv_integration_bench` |
 
-#### 스위트 `RawEncoder` — 2/2 PASS · 43 ms
+#### 스위트 `RawEncoder` — 2/2 PASS · 39 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`OutputIsExactI420Frames320x240`](#t-sv-integration-bench-rawencoder-outputisexacti420frames320x240) | Raw 인코더는 입력 I420 프레임을 그대로 출력 (320x240) | 4.0 | REQ-3.3 | — | ✅ PASS | — |
-| ✅ PASS | [`OutputIsExactI420Frames1920x1080`](#t-sv-integration-bench-rawencoder-outputisexacti420frames1920x1080) | Raw 인코더는 입력 I420 프레임을 그대로 출력 (1920x1080) | 39 | REQ-3.3 | — | ✅ PASS | — |
+| ✅ PASS | [`OutputIsExactI420Frames1920x1080`](#t-sv-integration-bench-rawencoder-outputisexacti420frames1920x1080) | Raw 인코더는 입력 I420 프레임을 그대로 출력 (1920x1080) | 35 | REQ-3.3 | — | ✅ PASS | — |
 
 <a id="t-sv-integration-bench-rawencoder-outputisexacti420frames320x240"></a>
 
@@ -229,7 +229,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (10 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (8.0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | — |
 | **Given** | 바코드가 그려진 320x240 I420 프레임 12개와 make_raw_encoder |
@@ -244,7 +244,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (39 ms) · ASan+UBSan ✅ PASS (71 ms) |
+| 상태 | Release ✅ PASS (35 ms) · ASan+UBSan ✅ PASS (72 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | — |
 | **Given** | 바코드가 그려진 2 MP I420 프레임 3개와 make_raw_encoder |
@@ -255,12 +255,12 @@ flowchart TB
 
 ### `sv_integration_core`
 
-#### 스위트 `BarcodeContract` — 2/2 PASS · 3.0 ms
+#### 스위트 `BarcodeContract` — 2/2 PASS · 4.0 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`ReferenceCodecMatchesPythonTool`](#t-sv-integration-core-barcodecontract-referencecodecmatchespythontool) | 픽셀 바코드 CRC-8 참조 벡터가 Python 검증기와 일치 | 0 | REQ-3.2, REQ-3.7 | INV-1 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`DrawBarcodeMatchesContractLayoutAndDecodes`](#t-sv-integration-core-barcodecontract-drawbarcodematchescontractlayoutanddecodes) | draw_barcode가 계약 레이아웃을 따르고 손상을 검출 | 3.0 | REQ-3.2 | INV-1 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`DrawBarcodeMatchesContractLayoutAndDecodes`](#t-sv-integration-core-barcodecontract-drawbarcodematchescontractlayoutanddecodes) | draw_barcode가 계약 레이아웃을 따르고 손상을 검출 | 4.0 | REQ-3.2 | INV-1 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-integration-core-barcodecontract-referencecodecmatchespythontool"></a>
 
@@ -282,7 +282,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (3.0 ms) · ASan+UBSan ✅ PASS (8.0 ms) · Clang TSan ✅ PASS (23 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (9.0 ms) · Clang TSan ✅ PASS (23 ms) |
 | 요구사항 | REQ-3.2 |
 | 불변식 | INV-1 |
 | **Given** | 320x240~1920x1080 I420 프레임 5종과 채널·seq·epoch 페이로드 |
@@ -290,15 +290,15 @@ flowchart TB
 | **Then** | 셀 크기 16/32·Y=16/235·MSB 우선 배치가 정확히 일치하고 디코딩 결과가 같으며 손상은 CrcError/BadPreamble로 구분 |
 | 바이너리 | `sv_integration_core` |
 
-#### 스위트 `CorePipelineE2E` — 5/5 PASS · 26,468 ms
+#### 스위트 `CorePipelineE2E` — 5/5 PASS · 26,458 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`ThreeChannelsThreeSegmentsBoundaryDropForcesIdr`](#t-sv-integration-core-corepipelinee2e-threechannelsthreesegmentsboundarydropforcesidr) | 3채널 3구간 세션: 경계 결손 세트 폐기 후 다음 실제 세트가 IDR | 6,244 | REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FourChannelsThreeSegmentsBoundaryDropForcesIdr`](#t-sv-integration-core-corepipelinee2e-fourchannelsthreesegmentsboundarydropforcesidr) | 4채널 3구간 세션: 경계 결손 세트 폐기 후 다음 실제 세트가 IDR | 6,245 | REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr`](#t-sv-integration-core-corepipelinee2e-middlesegmentoffsetviolationscommitemptyvideoandreidr) | 2 ms 초과 오프셋 구간은 영상 없이 커밋되고 다음 구간은 IDR로 재시작 | 6,244 | REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-4 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`SlowSinkBackpressureDropsWholeSetsAndKeepsChannelsAligned`](#t-sv-integration-core-corepipelinee2e-slowsinkbackpressuredropswholesetsandkeepschannelsaligned) | 저장 단계 정체는 조립기의 세트 단위 overload 폐기로만 나타남 | 4,243 | REQ-3.2, REQ-3.3 | INV-1, INV-3, INV-5, INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`BackToBackSessionsOnSharedBoardStartClean`](#t-sv-integration-core-corepipelinee2e-backtobacksessionsonsharedboardstartclean) | 같은 StatusBoard에서 연속 세션이 이전 세션 상태 없이 시작 | 3,492 | REQ-3.2, REQ-3.7 | INV-3, INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`ThreeChannelsThreeSegmentsBoundaryDropForcesIdr`](#t-sv-integration-core-corepipelinee2e-threechannelsthreesegmentsboundarydropforcesidr) | 3채널 3구간 세션: 경계 결손 세트 폐기 후 다음 실제 세트가 IDR | 6,240 | REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FourChannelsThreeSegmentsBoundaryDropForcesIdr`](#t-sv-integration-core-corepipelinee2e-fourchannelsthreesegmentsboundarydropforcesidr) | 4채널 3구간 세션: 경계 결손 세트 폐기 후 다음 실제 세트가 IDR | 6,250 | REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr`](#t-sv-integration-core-corepipelinee2e-middlesegmentoffsetviolationscommitemptyvideoandreidr) | 2 ms 초과 오프셋 구간은 영상 없이 커밋되고 다음 구간은 IDR로 재시작 | 6,246 | REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-4 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`SlowSinkBackpressureDropsWholeSetsAndKeepsChannelsAligned`](#t-sv-integration-core-corepipelinee2e-slowsinkbackpressuredropswholesetsandkeepschannelsaligned) | 저장 단계 정체는 조립기의 세트 단위 overload 폐기로만 나타남 | 4,239 | REQ-3.2, REQ-3.3 | INV-1, INV-3, INV-5, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`BackToBackSessionsOnSharedBoardStartClean`](#t-sv-integration-core-corepipelinee2e-backtobacksessionsonsharedboardstartclean) | 같은 StatusBoard에서 연속 세션이 이전 세션 상태 없이 시작 | 3,483 | REQ-3.2, REQ-3.7 | INV-3, INV-7 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-integration-core-corepipelinee2e-threechannelsthreesegmentsboundarydropforcesidr"></a>
 
@@ -306,13 +306,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (6,244 ms) · ASan+UBSan ✅ PASS (6,257 ms) · Clang TSan ✅ PASS (6,264 ms) |
+| 상태 | Release ✅ PASS (6,240 ms) · ASan+UBSan ✅ PASS (6,268 ms) · Clang TSan ✅ PASS (6,269 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3, REQ-3.7 |
 | 불변식 | INV-1, INV-2, INV-3, INV-5 |
 | **Given** | 합성 소스 3채널 25 fps, D=2 s, max_sets=150, 채널 0이 tick 50·51(구간 1 첫 두 tick)을 누락 |
 | **When** | 실제 Session을 시스템 시계로 끝까지 실행하고 커밋된 run 디렉터리를 재검사 |
 | **Then** | 150개 tick이 한 번씩 기록되고 50·51은 missing으로 폐기되어 인코더에 가지 않으며, 구간 1 첫 실제 세트가 모든 채널에서 IDR이고 채널별 프레임 열이 동일, 회계식과 saved_files가 커밋 결과와 일치 |
-| 측정 지표 | `channels` = **3** · `segments` = **3** · `expected_sets` = **150** · `accepted_sets` = **148** · `dropped_missing` = **2** · `max_offset_ms` = **0.182543** |
+| 측정 지표 | `channels` = **3** · `segments` = **3** · `expected_sets` = **150** · `accepted_sets` = **148** · `dropped_missing` = **2** · `max_offset_ms` = **0.149956** |
 | 바이너리 | `sv_integration_core` |
 
 <a id="t-sv-integration-core-corepipelinee2e-fourchannelsthreesegmentsboundarydropforcesidr"></a>
@@ -321,13 +321,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (6,245 ms) · ASan+UBSan ✅ PASS (6,260 ms) · Clang TSan ✅ PASS (6,274 ms) |
+| 상태 | Release ✅ PASS (6,250 ms) · ASan+UBSan ✅ PASS (6,282 ms) · Clang TSan ✅ PASS (6,280 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3, REQ-3.7 |
 | 불변식 | INV-1, INV-2, INV-3, INV-5 |
 | **Given** | 합성 소스 4채널(최대 채널 수) 25 fps, D=2 s, max_sets=150, 채널 0이 tick 50·51을 누락 |
 | **When** | 실제 Session을 시스템 시계로 끝까지 실행하고 커밋된 run 디렉터리를 재검사 |
 | **Then** | 4채널 모두 같은 set_id 열을 인코딩하고 구간마다 IDR로 시작하며 .part 잔여물 0, 회계식이 sets.csv와 일치 |
-| 측정 지표 | `channels` = **4** · `segments` = **3** · `expected_sets` = **150** · `accepted_sets` = **148** · `dropped_missing` = **2** · `max_offset_ms` = **0.179722** |
+| 측정 지표 | `channels` = **4** · `segments` = **3** · `expected_sets` = **150** · `accepted_sets` = **148** · `dropped_missing` = **2** · `max_offset_ms` = **0.202556** |
 | 바이너리 | `sv_integration_core` |
 
 <a id="t-sv-integration-core-corepipelinee2e-middlesegmentoffsetviolationscommitemptyvideoandreidr"></a>
@@ -336,13 +336,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (6,244 ms) · ASan+UBSan ✅ PASS (6,250 ms) · Clang TSan ✅ PASS (6,257 ms) |
+| 상태 | Release ✅ PASS (6,246 ms) · ASan+UBSan ✅ PASS (6,259 ms) · Clang TSan ✅ PASS (6,259 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3, REQ-3.7 |
 | 불변식 | INV-1, INV-2, INV-3, INV-4 |
 | **Given** | 3채널 세션에서 채널 2가 구간 1(tick 50..99) 동안 매 tick 8 ms 늦게 publish |
 | **When** | 세션을 끝까지 실행하고 sets.csv·manifest·채널 파일과 StatusBoard를 확인 |
 | **Then** | 구간 1의 50세트가 모두 offset(&gt;2,000,000 ns)으로 폐기되어 video_empty=true·채널 파일 없음·센서는 보존, 구간 2는 IDR로 시작하고 max_offset_ms&gt;2로 위반을 숨기지 않음 |
-| 측정 지표 | `dropped_offset` = **50** · `accepted_sets` = **100** · `max_offset_ms` = **9.55746** · `p99_offset_ms` = **9.5159** |
+| 측정 지표 | `dropped_offset` = **50** · `accepted_sets` = **100** · `max_offset_ms` = **10.6948** · `p99_offset_ms` = **10.6753** |
 | 바이너리 | `sv_integration_core` |
 
 <a id="t-sv-integration-core-corepipelinee2e-slowsinkbackpressuredropswholesetsandkeepschannelsaligned"></a>
@@ -351,13 +351,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4,243 ms) · ASan+UBSan ✅ PASS (4,254 ms) · Clang TSan ✅ PASS (4,257 ms) |
+| 상태 | Release ✅ PASS (4,239 ms) · ASan+UBSan ✅ PASS (4,257 ms) · Clang TSan ✅ PASS (4,257 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-1, INV-3, INV-5, INV-6 |
 | **Given** | queue_depth=2, storage_capacity=8인 3채널 세션과 세트 20..59마다 40 ms 멈추는 저장 단계 |
 | **When** | 세션을 tick 한도까지 실행하고 종료 시 큐를 drain |
 | **Then** | 세션이 교착 없이 끝나고 overload 폐기가 생기며(missing/offset 판정 이후), 승인된 세트는 모든 채널에서 인코딩·기록되어 written_sets=accepted_sets, .part 잔여물 0 |
-| 측정 지표 | `sink_stalls` = **39** · `accepted_sets` = **69** · `dropped_overload` = **31** |
+| 측정 지표 | `sink_stalls` = **36** · `accepted_sets` = **70** · `dropped_overload` = **30** |
 | 바이너리 | `sv_integration_core` |
 
 <a id="t-sv-integration-core-corepipelinee2e-backtobacksessionsonsharedboardstartclean"></a>
@@ -366,7 +366,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (3,492 ms) · ASan+UBSan ✅ PASS (3,481 ms) · Clang TSan ✅ PASS (3,484 ms) |
+| 상태 | Release ✅ PASS (3,483 ms) · ASan+UBSan ✅ PASS (3,498 ms) · Clang TSan ✅ PASS (3,510 ms) |
 | 요구사항 | REQ-3.2, REQ-3.7 |
 | 불변식 | INV-3, INV-7 |
 | **Given** | 프로세스 소유 StatusBoard 하나와, 채널 0이 tick 10·11을 누락하는 첫 세션(50 tick) |
@@ -427,15 +427,15 @@ flowchart TB
 
 ### `sv_integration_cuda_nvenc`
 
-#### 스위트 `CudaNvenc` — 5/5 PASS · 7,119 ms
+#### 스위트 `CudaNvenc` — 5/5 PASS · 7,261 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`CudaSourceProducesGpuHwFrameWithoutCpuLease`](#t-sv-integration-cuda-nvenc-cudanvenc-cudasourceproducesgpuhwframewithoutcpulease) | NVDEC looping | 2,757 | REQ-3.1 | INV-1 | ⏭️ SKIP | — |
-| ✅ PASS | [`NvencH264ZeroCopySegmentSwitchForcesIdrAndStandaloneHeaders`](#t-sv-integration-cuda-nvenc-cudanvenc-nvench264zerocopysegmentswitchforcesidrandstandaloneheaders) | H.264 segment switch | 237 | REQ-3.3 | INV-2 | ⏭️ SKIP | — |
-| ✅ PASS | [`NvencHevcZeroCopyProducesValidAnnexBIdr`](#t-sv-integration-cuda-nvenc-cudanvenc-nvenchevczerocopyproducesvalidannexbidr) | HEVC segment switch | 212 | REQ-3.3 | INV-2 | ⏭️ SKIP | — |
-| ✅ PASS | [`NvencAcceptsCpuI420`](#t-sv-integration-cuda-nvenc-cudanvenc-nvencacceptscpui420) | CPU input | 287 | REQ-3.3 | INV-2 | ⏭️ SKIP | — |
-| ✅ PASS | [`CudaNvencFourChannelSessionEndToEndPassesInspectRun`](#t-sv-integration-cuda-nvenc-cudanvenc-cudanvencfourchannelsessionendtoendpassesinspectrun) | Four channels | 3,626 | REQ-3.1, REQ-3.3 | INV-1, INV-2 | ⏭️ SKIP | — |
+| ✅ PASS | [`CudaSourceProducesGpuHwFrameWithoutCpuLease`](#t-sv-integration-cuda-nvenc-cudanvenc-cudasourceproducesgpuhwframewithoutcpulease) | NVDEC looping | 2,823 | REQ-3.1 | INV-1 | ⏭️ SKIP | — |
+| ✅ PASS | [`NvencH264ZeroCopySegmentSwitchForcesIdrAndStandaloneHeaders`](#t-sv-integration-cuda-nvenc-cudanvenc-nvench264zerocopysegmentswitchforcesidrandstandaloneheaders) | H.264 segment switch | 248 | REQ-3.3 | INV-2 | ⏭️ SKIP | — |
+| ✅ PASS | [`NvencHevcZeroCopyProducesValidAnnexBIdr`](#t-sv-integration-cuda-nvenc-cudanvenc-nvenchevczerocopyproducesvalidannexbidr) | HEVC segment switch | 232 | REQ-3.3 | INV-2 | ⏭️ SKIP | — |
+| ✅ PASS | [`NvencAcceptsCpuI420`](#t-sv-integration-cuda-nvenc-cudanvenc-nvencacceptscpui420) | CPU input | 290 | REQ-3.3 | INV-2 | ⏭️ SKIP | — |
+| ✅ PASS | [`CudaNvencFourChannelSessionEndToEndPassesInspectRun`](#t-sv-integration-cuda-nvenc-cudanvenc-cudanvencfourchannelsessionendtoendpassesinspectrun) | Four channels | 3,668 | REQ-3.1, REQ-3.3 | INV-1, INV-2 | ⏭️ SKIP | — |
 
 <a id="t-sv-integration-cuda-nvenc-cudanvenc-cudasourceproducesgpuhwframewithoutcpulease"></a>
 
@@ -443,7 +443,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (2,757 ms) · ASan+UBSan ⏭️ SKIP (103 ms) |
+| 상태 | Release ✅ PASS (2,823 ms) · ASan+UBSan ⏭️ SKIP (114 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | INV-1 |
 | **Given** | H.264 MP4 |
@@ -458,7 +458,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (237 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
+| 상태 | Release ✅ PASS (248 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-2 |
 | **Given** | CUDA frames |
@@ -473,7 +473,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (212 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
+| 상태 | Release ✅ PASS (232 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-2 |
 | **Given** | CUDA frames |
@@ -488,7 +488,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (287 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
+| 상태 | Release ✅ PASS (290 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-2 |
 | **Given** | I420 lease |
@@ -503,13 +503,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (3,626 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
+| 상태 | Release ✅ PASS (3,668 ms) · ASan+UBSan ⏭️ SKIP (0 ms) |
 | 요구사항 | REQ-3.1, REQ-3.3 |
 | 불변식 | INV-1, INV-2 |
 | **Given** | NVDEC and NVENC |
 | **When** | Record two segments |
 | **Then** | Aligned decodable channels |
-| 측정 지표 | `segments` = **2** · `accepted_sets` = **60** · `dropped_missing` = **0** · `dropped_timeout` = **0** · `dropped_overload` = **0** · `dropped_offset` = **0** · `max_offset_ms` = **0.207009** |
+| 측정 지표 | `segments` = **2** · `accepted_sets` = **60** · `dropped_missing` = **0** · `dropped_timeout` = **0** · `dropped_overload` = **0** · `dropped_offset` = **0** · `max_offset_ms` = **0.228145** |
 | 바이너리 | `sv_integration_cuda_nvenc` |
 
 ### `sv_integration_ffmpeg`
@@ -534,14 +534,14 @@ flowchart TB
 | **Then** | Available |
 | 바이너리 | `sv_integration_ffmpeg` |
 
-#### 스위트 `FfmpegBackend` — 4/4 PASS · 1,268 ms
+#### 스위트 `FfmpegBackend` — 4/4 PASS · 1,260 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`MjpegMetadataPoolPressureAndStop`](#t-sv-integration-ffmpeg-ffmpegbackend-mjpegmetadatapoolpressureandstop) | File source contract | 10 | REQ-3.1 | INV-1 | ✅ PASS | — |
-| ✅ PASS | [`DelayedFramesAndSixEpochs`](#t-sv-integration-ffmpeg-ffmpegbackend-delayedframesandsixepochs) | H.264 rewind | 115 | REQ-3.1 | INV-1 | ✅ PASS | — |
-| ✅ PASS | [`InvalidInputs`](#t-sv-integration-ffmpeg-ffmpegbackend-invalidinputs) | Input validation | 57 | REQ-3.1 | INV-1 | ✅ PASS | — |
-| ✅ PASS | [`ThreeChannel1080pSession`](#t-sv-integration-ffmpeg-ffmpegbackend-threechannel1080psession) | 1080p recording | 1,086 | REQ-3.1, REQ-3.2, REQ-3.3 | INV-1, INV-2 | ✅ PASS | — |
+| ✅ PASS | [`MjpegMetadataPoolPressureAndStop`](#t-sv-integration-ffmpeg-ffmpegbackend-mjpegmetadatapoolpressureandstop) | File source contract | 11 | REQ-3.1 | INV-1 | ✅ PASS | — |
+| ✅ PASS | [`DelayedFramesAndSixEpochs`](#t-sv-integration-ffmpeg-ffmpegbackend-delayedframesandsixepochs) | H.264 rewind | 61 | REQ-3.1 | INV-1 | ✅ PASS | — |
+| ✅ PASS | [`InvalidInputs`](#t-sv-integration-ffmpeg-ffmpegbackend-invalidinputs) | Input validation | 64 | REQ-3.1 | INV-1 | ✅ PASS | — |
+| ✅ PASS | [`ThreeChannel1080pSession`](#t-sv-integration-ffmpeg-ffmpegbackend-threechannel1080psession) | 1080p recording | 1,124 | REQ-3.1, REQ-3.2, REQ-3.3 | INV-1, INV-2 | ✅ PASS | — |
 
 <a id="t-sv-integration-ffmpeg-ffmpegbackend-mjpegmetadatapoolpressureandstop"></a>
 
@@ -549,7 +549,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (11 ms) · ASan+UBSan ✅ PASS (15 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | INV-1 |
 | **Given** | One buffer and MJPEG input |
@@ -563,13 +563,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (115 ms) · ASan+UBSan ✅ PASS (79 ms) |
+| 상태 | Release ✅ PASS (61 ms) · ASan+UBSan ✅ PASS (74 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | INV-1 |
 | **Given** | Nine barcoded frames with B-frames |
 | **When** | Decode six epochs |
 | **Then** | Every barcode, timestamp and first frame repeats exactly |
-| 측정 지표 | `max_wrap_ms` = **0.912431** |
+| 측정 지표 | `max_wrap_ms` = **0.74336** |
 | 바이너리 | `sv_integration_ffmpeg` |
 
 <a id="t-sv-integration-ffmpeg-ffmpegbackend-invalidinputs"></a>
@@ -578,7 +578,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (57 ms) · ASan+UBSan ✅ PASS (79 ms) |
+| 상태 | Release ✅ PASS (64 ms) · ASan+UBSan ✅ PASS (69 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | INV-1 |
 | **Given** | Missing file, wrong dimensions or 4:4:4 input |
@@ -592,7 +592,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1,086 ms) · ASan+UBSan ✅ PASS (1,736 ms) |
+| 상태 | Release ✅ PASS (1,124 ms) · ASan+UBSan ✅ PASS (1,737 ms) |
 | 요구사항 | REQ-3.1, REQ-3.2, REQ-3.3 |
 | 불변식 | INV-1, INV-2 |
 | **Given** | Three single-thread decoders |
@@ -603,12 +603,12 @@ flowchart TB
 
 ### `sv_integration_gstreamer`
 
-#### 스위트 `GStreamerBackend` — 2/2 PASS · 1,478 ms
+#### 스위트 `GStreamerBackend` — 2/2 PASS · 1,474 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`Available`](#t-sv-integration-gstreamer-gstreamerbackend-available) | GStreamer availability | 0 | REQ-3.1 | — | ✅ PASS | — |
-| ✅ PASS | [`ThreeChannelSession`](#t-sv-integration-gstreamer-gstreamerbackend-threechannelsession) | GStreamer to x264 session | 1,478 | REQ-3.1, REQ-3.3, REQ-3.7 | INV-1, INV-2 | ✅ PASS | — |
+| ✅ PASS | [`ThreeChannelSession`](#t-sv-integration-gstreamer-gstreamerbackend-threechannelsession) | GStreamer to x264 session | 1,474 | REQ-3.1, REQ-3.3, REQ-3.7 | INV-1, INV-2 | ✅ PASS | — |
 
 <a id="t-sv-integration-gstreamer-gstreamerbackend-available"></a>
 
@@ -630,7 +630,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1,478 ms) · ASan+UBSan ✅ PASS (1,519 ms) |
+| 상태 | Release ✅ PASS (1,474 ms) · ASan+UBSan ✅ PASS (1,522 ms) |
 | 요구사항 | REQ-3.1, REQ-3.3, REQ-3.7 |
 | 불변식 | INV-1, INV-2 |
 | **Given** | Three channels at 25 fps |
@@ -639,16 +639,16 @@ flowchart TB
 | 측정 지표 | `accepted_sets` = **30** |
 | 바이너리 | `sv_integration_gstreamer` |
 
-#### 스위트 `GStreamerFile` — 6/6 PASS · 81 ms
+#### 스위트 `GStreamerFile` — 6/6 PASS · 86 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`SimulationContract`](#t-sv-integration-gstreamer-gstreamerfile-simulationcontract) | File source contract | 10 | REQ-3.1 | — | ✅ PASS | — |
+| ✅ PASS | [`SimulationContract`](#t-sv-integration-gstreamer-gstreamerfile-simulationcontract) | File source contract | 11 | REQ-3.1 | — | ✅ PASS | — |
 | ✅ PASS | [`FiniteStream`](#t-sv-integration-gstreamer-gstreamerfile-finitestream) | Finite playback | 12 | REQ-3.1 | — | ✅ PASS | — |
-| ✅ PASS | [`RejectsDimensionMismatch`](#t-sv-integration-gstreamer-gstreamerfile-rejectsdimensionmismatch) | Dimension validation | 9.0 | REQ-3.1 | — | ✅ PASS | — |
+| ✅ PASS | [`RejectsDimensionMismatch`](#t-sv-integration-gstreamer-gstreamerfile-rejectsdimensionmismatch) | Dimension validation | 10 | REQ-3.1 | — | ✅ PASS | — |
 | ✅ PASS | [`ReportsDecodeFailure`](#t-sv-integration-gstreamer-gstreamerfile-reportsdecodefailure) | Decoder errors | 18 | REQ-3.1 | — | ✅ PASS | — |
-| ✅ PASS | [`RequestCancellation`](#t-sv-integration-gstreamer-gstreamerfile-requestcancellation) | Read cancellation | 9.0 | REQ-3.1 | — | ✅ PASS | — |
-| ✅ PASS | [`RewindPreservesPixels`](#t-sv-integration-gstreamer-gstreamerfile-rewindpreservespixels) | Looping playback | 23 | REQ-3.1 | INV-6 | ✅ PASS | — |
+| ✅ PASS | [`RequestCancellation`](#t-sv-integration-gstreamer-gstreamerfile-requestcancellation) | Read cancellation | 10 | REQ-3.1 | — | ✅ PASS | — |
+| ✅ PASS | [`RewindPreservesPixels`](#t-sv-integration-gstreamer-gstreamerfile-rewindpreservespixels) | Looping playback | 25 | REQ-3.1 | INV-6 | ✅ PASS | — |
 
 <a id="t-sv-integration-gstreamer-gstreamerfile-simulationcontract"></a>
 
@@ -656,7 +656,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (15 ms) |
+| 상태 | Release ✅ PASS (11 ms) · ASan+UBSan ✅ PASS (18 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | One pool slot |
@@ -670,7 +670,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (12 ms) · ASan+UBSan ✅ PASS (16 ms) |
+| 상태 | Release ✅ PASS (12 ms) · ASan+UBSan ✅ PASS (18 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | Ten frames |
@@ -684,7 +684,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (15 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | Wrong width |
@@ -698,7 +698,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (18 ms) · ASan+UBSan ✅ PASS (31 ms) |
+| 상태 | Release ✅ PASS (18 ms) · ASan+UBSan ✅ PASS (21 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | Invalid media |
@@ -712,7 +712,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (12 ms) |
+| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (13 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | Active playback |
@@ -726,24 +726,24 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (23 ms) · ASan+UBSan ✅ PASS (35 ms) |
+| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (35 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | INV-6 |
 | **Given** | Ten barcoded frames |
 | **When** | Read five epochs |
 | **Then** | Frame zero repeats byte for byte and the barcode matches each sequence |
-| 측정 지표 | `max_wrap_ms` = **0.658223** |
+| 측정 지표 | `max_wrap_ms` = **0.851555** |
 | 바이너리 | `sv_integration_gstreamer` |
 
 ### `sv_integration_media`
 
-#### 스위트 `FileSourceIntegration` — 3/3 PASS · 54 ms
+#### 스위트 `FileSourceIntegration` — 3/3 PASS · 55 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`LoopIncrementsEpochResetsSeqAndKeepsOriginalBarcode`](#t-sv-integration-media-filesourceintegration-loopincrementsepochresetsseqandkeepsoriginalbarcode) | 파일 소스 반복 재생: epoch 증가, seq 초기화, 원본 바코드 유지 | 18 | REQ-3.1 | — | ✅ PASS | — |
 | ✅ PASS | [`WithoutLoopEndsWithEof`](#t-sv-integration-media-filesourceintegration-withoutloopendswitheof) | 반복 없는 파일 소스는 마지막 프레임 뒤 EOF | 10 | REQ-3.1 | — | ✅ PASS | — |
-| ✅ PASS | [`LoopRewindPreservesFrameZeroPixelsAcrossEpochs`](#t-sv-integration-media-filesourceintegration-looprewindpreservesframezeropixelsacrossepochs) | 파일 소스 반복 되감기가 전 에포크에서 프레임 0 픽셀을 보존하고 재오픈 지연을 피함 | 26 | REQ-3.1 | INV-6 | ✅ PASS | — |
+| ✅ PASS | [`LoopRewindPreservesFrameZeroPixelsAcrossEpochs`](#t-sv-integration-media-filesourceintegration-looprewindpreservesframezeropixelsacrossepochs) | 파일 소스 반복 되감기가 전 에포크에서 프레임 0 픽셀을 보존하고 재오픈 지연을 피함 | 27 | REQ-3.1 | INV-6 | ✅ PASS | — |
 
 <a id="t-sv-integration-media-filesourceintegration-loopincrementsepochresetsseqandkeepsoriginalbarcode"></a>
 
@@ -751,7 +751,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (18 ms) · ASan+UBSan ✅ PASS (30 ms) |
+| 상태 | Release ✅ PASS (18 ms) · ASan+UBSan ✅ PASS (35 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | 바코드가 그려진 10프레임 MJPG AVI와 loop=true 파일 소스 |
@@ -765,7 +765,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (16 ms) |
+| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (21 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | 10프레임 MJPG AVI와 loop=false 파일 소스 |
@@ -779,25 +779,25 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (26 ms) · ASan+UBSan ✅ PASS (45 ms) |
+| 상태 | Release ✅ PASS (27 ms) · ASan+UBSan ✅ PASS (49 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | INV-6 |
 | **Given** | 바코드가 그려진 10프레임 MJPG AVI와 loop=true 파일 소스 |
 | **When** | 6회전(60 tick) 동안 슬롯을 즉시 반납하며 연속 읽고 경계 읽기 지연과 프레임 0 바이트를 비교 |
 | **Then** | 모든 에포크에서 프레임 0 픽셀과 바코드가 동일하며 source_epoch·source_seq가 정확히 갱신됨 |
-| 측정 지표 | `epochs_verified` = **6** · `max_wrap_ms` = **0.425555** |
+| 측정 지표 | `epochs_verified` = **6** · `max_wrap_ms` = **0.410355** |
 | 바이너리 | `sv_integration_media` |
 
-#### 스위트 `LatestFrameGrabberIntegration` — 6/6 PASS · 309 ms
+#### 스위트 `LatestFrameGrabberIntegration` — 6/6 PASS · 320 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`TraitsReportHostObservationWithoutExposureVerification`](#t-sv-integration-media-latestframegrabberintegration-traitsreporthostobservationwithoutexposureverification) | 실시간 입력은 host_observation·노출 미검증으로 정직하게 보고 | 0 | REQ-3.1, REQ-3.2 | INV-4 | ✅ PASS | — |
 | ✅ PASS | [`EmptySlotYieldsMissing`](#t-sv-integration-media-latestframegrabberintegration-emptyslotyieldsmissing) | 최신 프레임 슬롯이 비어 있으면 Missing | 0 | REQ-3.1, REQ-3.2 | — | ✅ PASS | — |
-| ✅ PASS | [`DeliversLatestFrameOnceAndNeverRepeatsIt`](#t-sv-integration-media-latestframegrabberintegration-deliverslatestframeonceandneverrepeatsit) | 최신 프레임은 한 번만 전달되고 반복되지 않음 | 32 | REQ-3.1, REQ-3.2 | — | ✅ PASS | — |
-| ✅ PASS | [`OverwritesUnconsumedFramesAndServesTheNewest`](#t-sv-integration-media-latestframegrabberintegration-overwritesunconsumedframesandservesthenewest) | 소비되지 않은 프레임은 덮어쓰고 최신 프레임을 제공 | 33 | REQ-3.1, REQ-3.2 | — | ✅ PASS | — |
-| ✅ PASS | [`ExpiresFramesOlderThanTwoPeriods`](#t-sv-integration-media-latestframegrabberintegration-expiresframesolderthantwoperiods) | 두 주기보다 오래된 라이브 프레임은 만료 | 192 | REQ-3.1, REQ-3.2 | INV-4 | ✅ PASS | — |
-| ✅ PASS | [`StopReleasesBlockedReaderAndGrabberPromptly`](#t-sv-integration-media-latestframegrabberintegration-stopreleasesblockedreaderandgrabberpromptly) | 정지 요청이 대기 중인 reader와 grabber를 즉시 해제 | 52 | REQ-3.1, REQ-3.2 | INV-6 | ✅ PASS | — |
+| ✅ PASS | [`DeliversLatestFrameOnceAndNeverRepeatsIt`](#t-sv-integration-media-latestframegrabberintegration-deliverslatestframeonceandneverrepeatsit) | 최신 프레임은 한 번만 전달되고 반복되지 않음 | 33 | REQ-3.1, REQ-3.2 | — | ✅ PASS | — |
+| ✅ PASS | [`OverwritesUnconsumedFramesAndServesTheNewest`](#t-sv-integration-media-latestframegrabberintegration-overwritesunconsumedframesandservesthenewest) | 소비되지 않은 프레임은 덮어쓰고 최신 프레임을 제공 | 34 | REQ-3.1, REQ-3.2 | — | ✅ PASS | — |
+| ✅ PASS | [`ExpiresFramesOlderThanTwoPeriods`](#t-sv-integration-media-latestframegrabberintegration-expiresframesolderthantwoperiods) | 두 주기보다 오래된 라이브 프레임은 만료 | 199 | REQ-3.1, REQ-3.2 | INV-4 | ✅ PASS | — |
+| ✅ PASS | [`StopReleasesBlockedReaderAndGrabberPromptly`](#t-sv-integration-media-latestframegrabberintegration-stopreleasesblockedreaderandgrabberpromptly) | 정지 요청이 대기 중인 reader와 grabber를 즉시 해제 | 54 | REQ-3.1, REQ-3.2 | INV-6 | ✅ PASS | — |
 
 <a id="t-sv-integration-media-latestframegrabberintegration-traitsreporthostobservationwithoutexposureverification"></a>
 
@@ -833,7 +833,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (32 ms) · ASan+UBSan ✅ PASS (34 ms) |
+| 상태 | Release ✅ PASS (33 ms) · ASan+UBSan ✅ PASS (35 ms) |
 | 요구사항 | REQ-3.1, REQ-3.2 |
 | 불변식 | — |
 | **Given** | 바코드 seq=7 프레임 하나를 게시한 라이브 소스 |
@@ -847,7 +847,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (33 ms) · ASan+UBSan ✅ PASS (34 ms) |
+| 상태 | Release ✅ PASS (34 ms) · ASan+UBSan ✅ PASS (35 ms) |
 | 요구사항 | REQ-3.1, REQ-3.2 |
 | 불변식 | — |
 | **Given** | 소비 없이 프레임 1, 2, 3을 연속 게시한 라이브 소스 |
@@ -861,7 +861,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (192 ms) · ASan+UBSan ✅ PASS (194 ms) |
+| 상태 | Release ✅ PASS (199 ms) · ASan+UBSan ✅ PASS (197 ms) |
 | 요구사항 | REQ-3.1, REQ-3.2 |
 | 불변식 | INV-4 |
 | **Given** | 게시 후 3 주기(120 ms) 동안 소비되지 않은 프레임 |
@@ -875,21 +875,21 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (52 ms) · ASan+UBSan ✅ PASS (52 ms) |
+| 상태 | Release ✅ PASS (54 ms) · ASan+UBSan ✅ PASS (52 ms) |
 | 요구사항 | REQ-3.1, REQ-3.2 |
 | 불변식 | INV-6 |
 | **Given** | 10 s 뒤 목표를 기다리는 reader와 라이브 소스 안에서 블로킹된 grabber 스레드 |
 | **When** | StopState::request_stop() 후 grabber를 정지·파괴 |
 | **Then** | reader가 2 s 안에 프레임 없이 반환되고 grabber 종료도 2 s 안에 끝나 교착이 없음 |
-| 측정 지표 | `grabber_shutdown_ms` = **0.107739** |
+| 측정 지표 | `grabber_shutdown_ms` = **0.197762** |
 | 바이너리 | `sv_integration_media` |
 
-#### 스위트 `MediaSessionE2E` — 2/2 PASS · 1,632 ms
+#### 스위트 `MediaSessionE2E` — 2/2 PASS · 1,630 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`PreserveCommitsDecodableSurvivorsAndStrictDropsAll`](#t-sv-integration-media-mediasessione2e-preservecommitsdecodablesurvivorsandstrictdropsall) | One channel drops out and recovers | 164 | REQ-3.2, REQ-3.3 | INV-1, INV-2, INV-5 | ✅ PASS | — |
-| ✅ PASS | [`FileSourcesCsvSensorAndX264CommitDecodableSegments`](#t-sv-integration-media-mediasessione2e-filesourcescsvsensorandx264commitdecodablesegments) | 파일 3채널 + CSV 센서 + x264 + SegmentWriter 종단 세션 | 1,468 | REQ-3.1, REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-5 | ✅ PASS | — |
+| ✅ PASS | [`PreserveCommitsDecodableSurvivorsAndStrictDropsAll`](#t-sv-integration-media-mediasessione2e-preservecommitsdecodablesurvivorsandstrictdropsall) | One channel drops out and recovers | 163 | REQ-3.2, REQ-3.3 | INV-1, INV-2, INV-5 | ✅ PASS | — |
+| ✅ PASS | [`FileSourcesCsvSensorAndX264CommitDecodableSegments`](#t-sv-integration-media-mediasessione2e-filesourcescsvsensorandx264commitdecodablesegments) | 파일 3채널 + CSV 센서 + x264 + SegmentWriter 종단 세션 | 1,467 | REQ-3.1, REQ-3.2, REQ-3.3, REQ-3.7 | INV-1, INV-2, INV-3, INV-5 | ✅ PASS | — |
 
 <a id="t-sv-integration-media-mediasessione2e-preservecommitsdecodablesurvivorsandstrictdropsall"></a>
 
@@ -897,7 +897,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (164 ms) · ASan+UBSan ✅ PASS (271 ms) |
+| 상태 | Release ✅ PASS (163 ms) · ASan+UBSan ✅ PASS (273 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-1, INV-2, INV-5 |
 | **Given** | Four synthetic channels with channel 1 missing for the first segment and the next tick |
@@ -911,21 +911,21 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1,468 ms) · ASan+UBSan ✅ PASS (1,508 ms) |
+| 상태 | Release ✅ PASS (1,467 ms) · ASan+UBSan ✅ PASS (1,507 ms) |
 | 요구사항 | REQ-3.1, REQ-3.2, REQ-3.3, REQ-3.7 |
 | 불변식 | INV-1, INV-2, INV-3, INV-5 |
 | **Given** | 30프레임 AVI 3채널, 10 Hz CSV 센서, 실제 x264, D=1 s |
 | **When** | 가장 짧은 EOF로 세션이 스스로 끝날 때까지 실행하고 커밋된 run을 재검사 |
 | **Then** | 2개 구간이 커밋되고(.part 0) 각 .h264가 SPS/PPS+IDR로 시작하며 프레임 열이 tick과 일치, 센서 행이 기록되고 StatusBoard 회계·saved_files가 디스크와 일치 |
-| 측정 지표 | `segments` = **2** · `expected_sets` = **30** · `accepted_sets` = **30** · `sensor_rows` = **12** · `max_offset_ms` = **0.207885** |
+| 측정 지표 | `segments` = **2** · `expected_sets` = **30** · `accepted_sets` = **30** · `sensor_rows` = **12** · `max_offset_ms` = **0.179741** |
 | 바이너리 | `sv_integration_media` |
 
-#### 스위트 `X264Encoder` — 2/2 PASS · 144 ms
+#### 스위트 `X264Encoder` — 2/2 PASS · 145 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`SegmentSwitchForcesIdrAndCopiesNals320x240`](#t-sv-integration-media-x264encoder-segmentswitchforcesidrandcopiesnals320x240) | x264: 구간 전환 시 IDR 강제와 NAL 복사 (320x240) | 16 | REQ-3.3 | INV-2 | ✅ PASS | — |
-| ✅ PASS | [`SegmentSwitchForcesIdrAndCopiesNals1920x1080`](#t-sv-integration-media-x264encoder-segmentswitchforcesidrandcopiesnals1920x1080) | x264: 구간 전환 시 IDR 강제와 NAL 복사 (1920x1080) | 128 | REQ-3.3 | INV-2 | ✅ PASS | — |
+| ✅ PASS | [`SegmentSwitchForcesIdrAndCopiesNals320x240`](#t-sv-integration-media-x264encoder-segmentswitchforcesidrandcopiesnals320x240) | x264: 구간 전환 시 IDR 강제와 NAL 복사 (320x240) | 15 | REQ-3.3 | INV-2 | ✅ PASS | — |
+| ✅ PASS | [`SegmentSwitchForcesIdrAndCopiesNals1920x1080`](#t-sv-integration-media-x264encoder-segmentswitchforcesidrandcopiesnals1920x1080) | x264: 구간 전환 시 IDR 강제와 NAL 복사 (1920x1080) | 130 | REQ-3.3 | INV-2 | ✅ PASS | — |
 
 <a id="t-sv-integration-media-x264encoder-segmentswitchforcesidrandcopiesnals320x240"></a>
 
@@ -933,7 +933,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (16 ms) · ASan+UBSan ✅ PASS (26 ms) |
+| 상태 | Release ✅ PASS (15 ms) · ASan+UBSan ✅ PASS (27 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-2 |
 | **Given** | 실제 libx264 인코더, 구간 0 프레임 20개, 경계에서 폐기된 2 tick, 구간 1 프레임 20개 |
@@ -948,7 +948,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (128 ms) · ASan+UBSan ✅ PASS (212 ms) |
+| 상태 | Release ✅ PASS (130 ms) · ASan+UBSan ✅ PASS (211 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-2 |
 | **Given** | 실제 libx264 인코더와 2 MP(1920x1080) 프레임 6+6개, 경계 폐기 2 tick |
@@ -994,7 +994,7 @@ flowchart TB
 | **Given** | 아무도 듣지 않는 127.0.0.1:1/status로 설정한 libcurl 클라이언트 |
 | **When** | 상태 스냅샷을 두 번 POST |
 | **Then** | 두 번 모두 예외 없이 false를 반환하고 연결 2 s/전체 4 s 제한으로 5 s 안에 끝나며 클라이언트는 재사용 가능 |
-| 측정 지표 | `refused_post_ms` = **0.190182** |
+| 측정 지표 | `refused_post_ms` = **0.244634** |
 | 바이너리 | `sv_integration_net` |
 
 <a id="t-sv-integration-net-networkintegration-statusreportercountshttpfailureswithoutpropagating"></a>
@@ -1018,7 +1018,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1,439 ms) · ASan+UBSan ✅ PASS (1,446 ms) |
+| 상태 | Release ✅ PASS (1,439 ms) · ASan+UBSan ✅ PASS (1,448 ms) |
 | 요구사항 | REQ-3.4, REQ-3.6, REQ-3.7 |
 | 불변식 | INV-3, INV-5 |
 | **Given** | 합성 3채널 30 tick 세션 실행 후의 StatusBoard |
@@ -1092,7 +1092,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (1.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (2.0 ms) |
 | 요구사항 | REQ-3.4, REQ-3.6 |
 | 불변식 | INV-3, INV-4 |
 | **Given** | 모든 필드가 채워진 StatusSnapshot |
@@ -1134,7 +1134,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (1.0 ms) |
 | 요구사항 | REQ-3.4, REQ-3.6 |
 | 불변식 | — |
 | **Given** | 따옴표·역슬래시·개행·제어 문자가 든 collector_id와 last_error |
@@ -1144,7 +1144,7 @@ flowchart TB
 
 ### `sv_unit_bounded_queue`
 
-#### 스위트 `BoundedQueue` — 8/8 PASS · 270 ms
+#### 스위트 `BoundedQueue` — 8/8 PASS · 289 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
@@ -1155,7 +1155,7 @@ flowchart TB
 | ✅ PASS | [`CloseDrainsThenReportsEnd`](#t-sv-unit-bounded-queue-boundedqueue-closedrainsthenreportsend) | close는 잔여 원소 소진 후 종료 | 0 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`AbortDiscardsQueuedItems`](#t-sv-unit-bounded-queue-boundedqueue-abortdiscardsqueueditems) | abort는 대기 원소 폐기 | 0 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`ShutdownIsIdempotent`](#t-sv-unit-bounded-queue-boundedqueue-shutdownisidempotent) | 종료 연산 멱등성 | 0 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`MultiProducerMultiConsumerPreservesEveryItem`](#t-sv-unit-bounded-queue-boundedqueue-multiproducermulticonsumerpreserveseveryitem) | 다중 생산자·소비자 원소 보존 | 270 | REQ-3.6 | — | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`MultiProducerMultiConsumerPreservesEveryItem`](#t-sv-unit-bounded-queue-boundedqueue-multiproducermulticonsumerpreserveseveryitem) | 다중 생산자·소비자 원소 보존 | 289 | REQ-3.6 | — | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-bounded-queue-boundedqueue-zerocapacityisrejected"></a>
 
@@ -1261,7 +1261,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (270 ms) · ASan+UBSan ✅ PASS (314 ms) · Clang TSan ✅ PASS (324 ms) |
+| 상태 | Release ✅ PASS (289 ms) · ASan+UBSan ✅ PASS (336 ms) · Clang TSan ✅ PASS (330 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | — |
 | **Given** | 용량 8 큐, 생산자 4×2,500개, 소비자 4 |
@@ -1269,18 +1269,18 @@ flowchart TB
 | **Then** | 0~9,999 모든 원소가 정확히 한 번씩 수신 |
 | 바이너리 | `sv_unit_bounded_queue` |
 
-#### 스위트 `CloseAndAbort/BoundedQueueShutdown` — 8/8 PASS · 403 ms
+#### 스위트 `CloseAndAbort/BoundedQueueShutdown` — 8/8 PASS · 420 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`WakesEveryBlockedProducer/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedproducer-close) | close/abort가 막힌 생산자를 모두 깨움 | 80 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`WakesEveryBlockedProducer/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedproducer-abort) | close/abort가 막힌 생산자를 모두 깨움 | 81 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`WakesEveryBlockedConsumer/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedconsumer-close) | close/abort가 막힌 소비자를 모두 깨움 | 81 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`WakesEveryBlockedConsumer/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedconsumer-abort) | close/abort가 막힌 소비자를 모두 깨움 | 81 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`WakesTimedConsumer/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakestimedconsumer-close) | close/abort가 시한부 소비자를 깨움 | 20 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesEveryBlockedProducer/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedproducer-close) | close/abort가 막힌 생산자를 모두 깨움 | 81 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesEveryBlockedProducer/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedproducer-abort) | close/abort가 막힌 생산자를 모두 깨움 | 86 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesEveryBlockedConsumer/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedconsumer-close) | close/abort가 막힌 소비자를 모두 깨움 | 85 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesEveryBlockedConsumer/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedconsumer-abort) | close/abort가 막힌 소비자를 모두 깨움 | 85 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesTimedConsumer/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakestimedconsumer-close) | close/abort가 시한부 소비자를 깨움 | 21 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`WakesTimedConsumer/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakestimedconsumer-abort) | close/abort가 시한부 소비자를 깨움 | 20 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`BlockedProducerUnblockedByConsumerThenShutdown/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-blockedproducerunblockedbyconsumerthenshutdown-close) | 소비로 풀린 생산자 후 종료 | 20 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`BlockedProducerUnblockedByConsumerThenShutdown/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-blockedproducerunblockedbyconsumerthenshutdown-abort) | 소비로 풀린 생산자 후 종료 | 20 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`BlockedProducerUnblockedByConsumerThenShutdown/Close`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-blockedproducerunblockedbyconsumerthenshutdown-close) | 소비로 풀린 생산자 후 종료 | 21 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`BlockedProducerUnblockedByConsumerThenShutdown/Abort`](#t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-blockedproducerunblockedbyconsumerthenshutdown-abort) | 소비로 풀린 생산자 후 종료 | 21 | REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-bounded-queue-closeandabort-boundedqueueshutdown-wakeseveryblockedproducer-close"></a>
 
@@ -1288,7 +1288,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (80 ms) · ASan+UBSan ✅ PASS (83 ms) · Clang TSan ✅ PASS (83 ms) |
+| 상태 | Release ✅ PASS (81 ms) · ASan+UBSan ✅ PASS (84 ms) · Clang TSan ✅ PASS (84 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 가득 찬 용량 1 큐에 push 중인 4개 스레드 |
@@ -1302,7 +1302,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (81 ms) · ASan+UBSan ✅ PASS (84 ms) · Clang TSan ✅ PASS (84 ms) |
+| 상태 | Release ✅ PASS (86 ms) · ASan+UBSan ✅ PASS (84 ms) · Clang TSan ✅ PASS (87 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 가득 찬 용량 1 큐에 push 중인 4개 스레드 |
@@ -1316,7 +1316,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (81 ms) · ASan+UBSan ✅ PASS (84 ms) · Clang TSan ✅ PASS (85 ms) |
+| 상태 | Release ✅ PASS (85 ms) · ASan+UBSan ✅ PASS (86 ms) · Clang TSan ✅ PASS (87 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 빈 큐에서 pop 중인 4개 스레드 |
@@ -1330,7 +1330,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (81 ms) · ASan+UBSan ✅ PASS (84 ms) · Clang TSan ✅ PASS (84 ms) |
+| 상태 | Release ✅ PASS (85 ms) · ASan+UBSan ✅ PASS (86 ms) · Clang TSan ✅ PASS (86 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 빈 큐에서 pop 중인 4개 스레드 |
@@ -1344,7 +1344,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (20 ms) · ASan+UBSan ✅ PASS (20 ms) · Clang TSan ✅ PASS (21 ms) |
+| 상태 | Release ✅ PASS (21 ms) · ASan+UBSan ✅ PASS (21 ms) · Clang TSan ✅ PASS (22 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 1시간 pop_until 대기 스레드 |
@@ -1358,7 +1358,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (20 ms) · ASan+UBSan ✅ PASS (20 ms) · Clang TSan ✅ PASS (20 ms) |
+| 상태 | Release ✅ PASS (20 ms) · ASan+UBSan ✅ PASS (20 ms) · Clang TSan ✅ PASS (22 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 1시간 pop_until 대기 스레드 |
@@ -1372,7 +1372,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (20 ms) · ASan+UBSan ✅ PASS (20 ms) · Clang TSan ✅ PASS (21 ms) |
+| 상태 | Release ✅ PASS (21 ms) · ASan+UBSan ✅ PASS (21 ms) · Clang TSan ✅ PASS (22 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 가득 찬 큐에 막힌 생산자 |
@@ -1386,7 +1386,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (20 ms) · ASan+UBSan ✅ PASS (20 ms) · Clang TSan ✅ PASS (21 ms) |
+| 상태 | Release ✅ PASS (21 ms) · ASan+UBSan ✅ PASS (21 ms) · Clang TSan ✅ PASS (22 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 가득 찬 큐에 막힌 생산자 |
@@ -1499,7 +1499,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (53 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (15 ms) · Clang TSan ✅ PASS (56 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | — |
 | **Given** | 슬롯 4개 BufferPool과 6개 스레드 |
@@ -1523,12 +1523,12 @@ flowchart TB
 
 ### `sv_unit_encode_fanout`
 
-#### 스위트 `CloseAndAbort/FanoutShutdown` — 4/4 PASS · 161 ms
+#### 스위트 `CloseAndAbort/FanoutShutdown` — 4/4 PASS · 166 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`WakesEveryBlockedConsumer/Close`](#t-sv-unit-encode-fanout-closeandabort-fanoutshutdown-wakeseveryblockedconsumer-close) | close/abort가 막힌 인코더 소비자를 깨움 | 80 | REQ-3.3, REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`WakesEveryBlockedConsumer/Abort`](#t-sv-unit-encode-fanout-closeandabort-fanoutshutdown-wakeseveryblockedconsumer-abort) | close/abort가 막힌 인코더 소비자를 깨움 | 81 | REQ-3.3, REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesEveryBlockedConsumer/Close`](#t-sv-unit-encode-fanout-closeandabort-fanoutshutdown-wakeseveryblockedconsumer-close) | close/abort가 막힌 인코더 소비자를 깨움 | 81 | REQ-3.3, REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`WakesEveryBlockedConsumer/Abort`](#t-sv-unit-encode-fanout-closeandabort-fanoutshutdown-wakeseveryblockedconsumer-abort) | close/abort가 막힌 인코더 소비자를 깨움 | 85 | REQ-3.3, REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`ShutdownIsIdempotent/Close`](#t-sv-unit-encode-fanout-closeandabort-fanoutshutdown-shutdownisidempotent-close) | fanout 종료 멱등성 | 0 | REQ-3.3 | INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`ShutdownIsIdempotent/Abort`](#t-sv-unit-encode-fanout-closeandabort-fanoutshutdown-shutdownisidempotent-abort) | fanout 종료 멱등성 | 0 | REQ-3.3 | INV-6 | ✅ PASS | ✅ PASS |
 
@@ -1538,7 +1538,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (80 ms) · ASan+UBSan ✅ PASS (82 ms) · Clang TSan ✅ PASS (83 ms) |
+| 상태 | Release ✅ PASS (81 ms) · ASan+UBSan ✅ PASS (82 ms) · Clang TSan ✅ PASS (84 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 빈 링에서 pop 중인 4채널 스레드 |
@@ -1552,7 +1552,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (81 ms) · ASan+UBSan ✅ PASS (84 ms) · Clang TSan ✅ PASS (84 ms) |
+| 상태 | Release ✅ PASS (85 ms) · ASan+UBSan ✅ PASS (85 ms) · Clang TSan ✅ PASS (87 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | 빈 링에서 pop 중인 4채널 스레드 |
@@ -1653,7 +1653,7 @@ flowchart TB
 | **Then** | push 거부, 큐 비고 lease 전부 반환 |
 | 바이너리 | `sv_unit_encode_fanout` |
 
-#### 스위트 `QueueDepths/FanoutDepth` — 6/6 PASS · 0 ms
+#### 스위트 `QueueDepths/FanoutDepth` — 6/6 PASS · 1.0 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
@@ -1662,7 +1662,7 @@ flowchart TB
 | ✅ PASS | [`StalledEncoderYieldsDeterministicOverload/Depth8`](#t-sv-unit-encode-fanout-queuedepths-fanoutdepth-stalledencoderyieldsdeterministicoverload-depth8) | 정체 인코더의 결정적 overload | 0 | REQ-3.3 | INV-1, INV-3 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`GateStalledSlowEncoderKeepsChannelsAligned/Depth1`](#t-sv-unit-encode-fanout-queuedepths-fanoutdepth-gatestalledslowencoderkeepschannelsaligned-depth1) | 게이트로 멈춘 SlowEncoder에서도 채널 정렬 유지 | 0 | REQ-3.3, REQ-3.6 | INV-1 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`GateStalledSlowEncoderKeepsChannelsAligned/Depth3`](#t-sv-unit-encode-fanout-queuedepths-fanoutdepth-gatestalledslowencoderkeepschannelsaligned-depth3) | 게이트로 멈춘 SlowEncoder에서도 채널 정렬 유지 | 0 | REQ-3.3, REQ-3.6 | INV-1 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`GateStalledSlowEncoderKeepsChannelsAligned/Depth8`](#t-sv-unit-encode-fanout-queuedepths-fanoutdepth-gatestalledslowencoderkeepschannelsaligned-depth8) | 게이트로 멈춘 SlowEncoder에서도 채널 정렬 유지 | 0 | REQ-3.3, REQ-3.6 | INV-1 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`GateStalledSlowEncoderKeepsChannelsAligned/Depth8`](#t-sv-unit-encode-fanout-queuedepths-fanoutdepth-gatestalledslowencoderkeepschannelsaligned-depth8) | 게이트로 멈춘 SlowEncoder에서도 채널 정렬 유지 | 1.0 | REQ-3.3, REQ-3.6 | INV-1 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-encode-fanout-queuedepths-fanoutdepth-stalledencoderyieldsdeterministicoverload-depth1"></a>
 
@@ -1698,7 +1698,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (1.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-3 |
 | **Given** | 채널 1 정체, 깊이 1·3·8 fanout |
@@ -1740,7 +1740,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (1.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (1.0 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-1 |
 | **Given** | 채널 1 SlowEncoder가 게이트에서 정지 |
@@ -1750,11 +1750,11 @@ flowchart TB
 
 ### `sv_unit_frame_payload_and_pool_bench`
 
-#### 스위트 `BufferPoolBench` — 1/1 PASS · 10 ms
+#### 스위트 `BufferPoolBench` — 1/1 PASS · 9.0 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`FixedPoolVsPerFrameDynamicAlloc1080pI420`](#t-sv-unit-frame-payload-and-pool-bench-bufferpoolbench-fixedpoolvsperframedynamicalloc1080pi420) | 1080p I420 allocation cost | 10 | REQ-3.1 | — | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FixedPoolVsPerFrameDynamicAlloc1080pI420`](#t-sv-unit-frame-payload-and-pool-bench-bufferpoolbench-fixedpoolvsperframedynamicalloc1080pi420) | 1080p I420 allocation cost | 9.0 | REQ-3.1 | — | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-frame-payload-and-pool-bench-bufferpoolbench-fixedpoolvsperframedynamicalloc1080pi420"></a>
 
@@ -1762,13 +1762,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (332 ms) · Clang TSan ✅ PASS (679 ms) |
+| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (283 ms) · Clang TSan ✅ PASS (655 ms) |
 | 요구사항 | REQ-3.1 |
 | 불변식 | — |
 | **Given** | 120 frames at four channels and 30 fps |
 | **When** | Write one byte per page with reuse and fresh vectors |
 | **Then** | Reuse incurs fewer minor faults |
-| 측정 지표 | `pool_total_ms` = **0.605704** · `dyn_total_ms` = **6.495568** · `pool_p99_us` = **6.133** · `dyn_p99_us` = **945.009** · `pool_minflt` = **0** · `dyn_minflt` = **1519** · `speedup_x` = **10.7239972** |
+| 측정 지표 | `pool_total_ms` = **0.845087** · `dyn_total_ms` = **7.065163** · `pool_p99_us` = **53.117** · `dyn_p99_us` = **1030.862** · `pool_minflt` = **0** · `dyn_minflt` = **1519** · `speedup_x` = **8.36027888253** |
 | 바이너리 | `sv_unit_frame_payload_and_pool_bench` |
 
 #### 스위트 `FramePayload` — 5/5 PASS · 0 ms
@@ -1874,11 +1874,11 @@ flowchart TB
 | 측정 지표 | `factory_calls` = **1** · `published_transitions` = **4** |
 | 바이너리 | `sv_unit_gmock_interactions` |
 
-#### 스위트 `GMockSessionInteraction` — 1/1 PASS · 68 ms
+#### 스위트 `GMockSessionInteraction` — 1/1 PASS · 73 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish`](#t-sv-unit-gmock-interactions-gmocksessioninteraction-cleanshutdownordersencodeflushendofstreamthenfinish) | 정상 종료 시 encode→flush→EOS 표지→finish 순서 | 68 | REQ-3.2, REQ-3.3 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish`](#t-sv-unit-gmock-interactions-gmocksessioninteraction-cleanshutdownordersencodeflushendofstreamthenfinish) | 정상 종료 시 encode→flush→EOS 표지→finish 순서 | 73 | REQ-3.2, REQ-3.3 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-gmock-interactions-gmocksessioninteraction-cleanshutdownordersencodeflushendofstreamthenfinish"></a>
 
@@ -1886,7 +1886,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (68 ms) · ASan+UBSan ✅ PASS (76 ms) · Clang TSan ✅ PASS (76 ms) |
+| 상태 | Release ✅ PASS (73 ms) · ASan+UBSan ✅ PASS (79 ms) · Clang TSan ✅ PASS (79 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-5, INV-6 |
 | **Given** | 1채널 Session(max_sets=25), StrictMock 인코더와 StrictMock 세그먼트 싱크 |
@@ -1907,7 +1907,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (2.0 ms) · Clang TSan ✅ PASS (2.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (3.0 ms) · Clang TSan ✅ PASS (2.0 ms) |
 | 요구사항 | REQ-3.4, REQ-3.6 |
 | 불변식 | — |
 | **Given** | 수동 FakeClock과 StrictMock HTTP 클라이언트(false 반환, 예외, 성공 순서) |
@@ -1916,12 +1916,12 @@ flowchart TB
 | 측정 지표 | `posts` = **5** · `min_interval_ns` = **25000000000** |
 | 바이너리 | `sv_unit_gmock_interactions` |
 
-#### 스위트 `Stages/GMockSessionFailure` — 2/2 PASS · 12 ms
+#### 스위트 `Stages/GMockSessionFailure` — 2/2 PASS · 13 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`FailureAbortsSinkAndNeverFinishes/EncoderThrows`](#t-sv-unit-gmock-interactions-stages-gmocksessionfailure-failureabortssinkandneverfinishes-encoderthrows) | 장애 시 finish() 금지·abort() 호출 | 4.0 | REQ-3.2, REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FailureAbortsSinkAndNeverFinishes/SourceThrows`](#t-sv-unit-gmock-interactions-stages-gmocksessionfailure-failureabortssinkandneverfinishes-sourcethrows) | 장애 시 finish() 금지·abort() 호출 | 8.0 | REQ-3.2, REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FailureAbortsSinkAndNeverFinishes/SourceThrows`](#t-sv-unit-gmock-interactions-stages-gmocksessionfailure-failureabortssinkandneverfinishes-sourcethrows) | 장애 시 finish() 금지·abort() 호출 | 9.0 | REQ-3.2, REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-gmock-interactions-stages-gmocksessionfailure-failureabortssinkandneverfinishes-encoderthrows"></a>
 
@@ -1929,7 +1929,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (6.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 1채널 Session과 StrictMock 싱크, 인코더 또는 영상 소스에 예외 주입 |
@@ -1943,7 +1943,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (8.0 ms) · ASan+UBSan ✅ PASS (9.0 ms) · Clang TSan ✅ PASS (10 ms) |
+| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (10 ms) · Clang TSan ✅ PASS (10 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 1채널 Session과 StrictMock 싱크, 인코더 또는 영상 소스에 예외 주입 |
@@ -2054,7 +2054,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (1.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (1.0 ms) |
 | 요구사항 | REQ-3.1, REQ-3.6 |
 | 불변식 | — |
 | **Given** | ISensorSource 구현체 |
@@ -2291,14 +2291,14 @@ flowchart TB
 
 ### `sv_unit_segment_writer_and_sensors`
 
-#### 스위트 `Boundaries/SegmentWriterFailure` — 4/4 PASS · 114 ms
+#### 스위트 `Boundaries/SegmentWriterFailure` — 4/4 PASS · 118 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`BoundaryFailureLeavesEarlierSegmentUntouched/write`](#t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-write) | 경계 장애 시 이전 구간 불변 | 24 | REQ-3.3, REQ-3.6 | INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`BoundaryFailureLeavesEarlierSegmentUntouched/write`](#t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-write) | 경계 장애 시 이전 구간 불변 | 25 | REQ-3.3, REQ-3.6 | INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`BoundaryFailureLeavesEarlierSegmentUntouched/flush`](#t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-flush) | 경계 장애 시 이전 구간 불변 | 25 | REQ-3.3, REQ-3.6 | INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`BoundaryFailureLeavesEarlierSegmentUntouched/close`](#t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-close) | 경계 장애 시 이전 구간 불변 | 25 | REQ-3.3, REQ-3.6 | INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`BoundaryFailureLeavesEarlierSegmentUntouched/rename`](#t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-rename) | 경계 장애 시 이전 구간 불변 | 40 | REQ-3.3, REQ-3.6 | INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`BoundaryFailureLeavesEarlierSegmentUntouched/rename`](#t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-rename) | 경계 장애 시 이전 구간 불변 | 43 | REQ-3.3, REQ-3.6 | INV-5 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-segment-writer-and-sensors-boundaries-segmentwriterfailure-boundaryfailureleavesearliersegmentuntouched-write"></a>
 
@@ -2306,7 +2306,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (24 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (26 ms) |
+| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (28 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-5 |
 | **Given** | 구간 0 확정 후 write/flush/close/rename 지점 장애 주입 |
@@ -2320,7 +2320,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (28 ms) |
+| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (27 ms) · Clang TSan ✅ PASS (27 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-5 |
 | **Given** | 구간 0 확정 후 write/flush/close/rename 지점 장애 주입 |
@@ -2334,7 +2334,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (24 ms) · Clang TSan ✅ PASS (26 ms) |
+| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (25 ms) · Clang TSan ✅ PASS (27 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-5 |
 | **Given** | 구간 0 확정 후 write/flush/close/rename 지점 장애 주입 |
@@ -2348,7 +2348,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (40 ms) · ASan+UBSan ✅ PASS (42 ms) · Clang TSan ✅ PASS (43 ms) |
+| 상태 | Release ✅ PASS (43 ms) · ASan+UBSan ✅ PASS (44 ms) · Clang TSan ✅ PASS (45 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-5 |
 | **Given** | 구간 0 확정 후 write/flush/close/rename 지점 장애 주입 |
@@ -2441,21 +2441,21 @@ flowchart TB
 | **Then** | 2 반환 |
 | 바이너리 | `sv_unit_segment_writer_and_sensors` |
 
-#### 스위트 `SegmentWriterTest` — 12/12 PASS · 264 ms
+#### 스위트 `SegmentWriterTest` — 12/12 PASS · 278 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`WatermarksCommitSegmentAtomically`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-watermarkscommitsegmentatomically) | 모든 생산자 표지 후 원자적 구간 확정 | 26 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`CommitCallbackSeesFinalManifestAndClosedFiles`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-commitcallbackseesfinalmanifestandclosedfiles) | 확정 콜백에서 최종 파일 확인 | 23 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`CommitCallbackSeesFinalManifestAndClosedFiles`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-commitcallbackseesfinalmanifestandclosedfiles) | 확정 콜백에서 최종 파일 확인 | 29 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`UnreadablePartDirectoryBlocksSyncAndPublication`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-unreadablepartdirectoryblockssyncandpublication) | 임시 디렉터리 동기화 실패 | 22 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`StrictStillRequiresEveryTrackForAcceptedTicks`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-strictstillrequireseverytrackforacceptedticks) | 기본 정책의 부분 세트 거부 | 4.0 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-preservecountspartialsetsonceandindexesonlyavailabletracks) | 부분 세트의 채널별 기록 | 23 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`PreserveRejectsEncodedMissingChannel`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-preserverejectsencodedmissingchannel) | 누락 채널의 영상 거부 | 4.0 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-preservecountspartialsetsonceandindexesonlyavailabletracks) | 부분 세트의 채널별 기록 | 25 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`PreserveRejectsEncodedMissingChannel`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-preserverejectsencodedmissingchannel) | 누락 채널의 영상 거부 | 5.0 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`PreserveRejectsSwappedTicksWithEqualTrackCounts`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-preserverejectsswappedtickswithequaltrackcounts) | 채널별 틱 불일치 거부 | 4.0 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FinishCommitsShortLastSegment`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-finishcommitsshortlastsegment) | finish가 짧은 마지막 구간 확정 | 45 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FinishCommitsShortLastSegment`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-finishcommitsshortlastsegment) | finish가 짧은 마지막 구간 확정 | 47 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FinishIsTheFinalBarrierWithoutWatermarks`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-finishisthefinalbarrierwithoutwatermarks) | 표지 없이도 finish가 최종 장벽 | 25 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`EmptyVideoSegmentHasNoChannelFiles`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-emptyvideosegmenthasnochannelfiles) | 영상 없는 구간은 채널 파일 생략 | 59 | REQ-3.3 | INV-2, INV-5 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`AbortNeverPublishesOpenSegment`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-abortneverpublishesopensegment) | abort는 열린 구간을 공개하지 않음 | 25 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`EmptyVideoSegmentHasNoChannelFiles`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-emptyvideosegmenthasnochannelfiles) | 영상 없는 구간은 채널 파일 생략 | 61 | REQ-3.3 | INV-2, INV-5 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`AbortNeverPublishesOpenSegment`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-abortneverpublishesopensegment) | abort는 열린 구간을 공개하지 않음 | 26 | REQ-3.3 | INV-5 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`TickListMismatchBlocksRename`](#t-sv-unit-segment-writer-and-sensors-segmentwritertest-ticklistmismatchblocksrename) | 채널 tick 목록 불일치 시 rename 차단 | 4.0 | REQ-3.3 | INV-1, INV-5 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-segment-writer-and-sensors-segmentwritertest-watermarkscommitsegmentatomically"></a>
@@ -2464,7 +2464,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (26 ms) · ASan+UBSan ✅ PASS (30 ms) · Clang TSan ✅ PASS (34 ms) |
+| 상태 | Release ✅ PASS (26 ms) · ASan+UBSan ✅ PASS (31 ms) · Clang TSan ✅ PASS (33 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-5 |
 | **Given** | 2채널 10틱 구간 0 이벤트 |
@@ -2478,7 +2478,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (23 ms) · ASan+UBSan ✅ PASS (29 ms) · Clang TSan ✅ PASS (25 ms) |
+| 상태 | Release ✅ PASS (29 ms) · ASan+UBSan ✅ PASS (25 ms) · Clang TSan ✅ PASS (29 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 두 채널 영상과 센서 표본 |
@@ -2492,7 +2492,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (22 ms) · ASan+UBSan ✅ PASS (22 ms) · Clang TSan ✅ PASS (23 ms) |
+| 상태 | Release ✅ PASS (22 ms) · ASan+UBSan ✅ PASS (23 ms) · Clang TSan ✅ PASS (23 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 임시 디렉터리 읽기 권한 제거 |
@@ -2506,7 +2506,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (9.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-5 |
 | **Given** | 누락 표시한 채널 영상 없음 |
@@ -2520,7 +2520,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (23 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (25 ms) |
+| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (27 ms) · Clang TSan ✅ PASS (31 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-5 |
 | **Given** | 채널별 누락과 전체 세트 혼합 |
@@ -2534,7 +2534,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (4.0 ms) |
+| 상태 | Release ✅ PASS (5.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-5 |
 | **Given** | 누락 표시한 채널도 인코딩 |
@@ -2548,7 +2548,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (6.0 ms) · Clang TSan ✅ PASS (4.0 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-5 |
 | **Given** | 두 채널의 틱만 교환 |
@@ -2562,7 +2562,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (45 ms) · ASan+UBSan ✅ PASS (46 ms) · Clang TSan ✅ PASS (47 ms) |
+| 상태 | Release ✅ PASS (47 ms) · ASan+UBSan ✅ PASS (44 ms) · Clang TSan ✅ PASS (47 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 구간 0 확정 후 구간 1에 3틱 |
@@ -2576,7 +2576,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (25 ms) · Clang TSan ✅ PASS (30 ms) |
+| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (24 ms) · Clang TSan ✅ PASS (25 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 4틱만 기록 |
@@ -2590,7 +2590,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (59 ms) · ASan+UBSan ✅ PASS (58 ms) · Clang TSan ✅ PASS (68 ms) |
+| 상태 | Release ✅ PASS (61 ms) · ASan+UBSan ✅ PASS (60 ms) · Clang TSan ✅ PASS (63 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-2, INV-5 |
 | **Given** | 구간 1의 10틱 모두 offset 폐기 |
@@ -2604,7 +2604,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (25 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (27 ms) |
+| 상태 | Release ✅ PASS (26 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (26 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-5 |
 | **Given** | 구간 0 확정, 구간 1 기록 중 |
@@ -2618,7 +2618,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (4.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1, INV-5 |
 | **Given** | tick 3에서 채널 1 AccessUnit 누락 |
@@ -2648,15 +2648,15 @@ flowchart TB
 
 ### `sv_unit_session_and_controller`
 
-#### 스위트 `Controller` — 7/7 PASS · 47 ms
+#### 스위트 `Controller` — 7/7 PASS · 55 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`StartsIdle`](#t-sv-unit-session-and-controller-controller-startsidle) | Controller 초기 상태 idle | 0 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`IdleStartRunningStopIdle`](#t-sv-unit-session-and-controller-controller-idlestartrunningstopidle) | idle→running→idle 전이 | 0 | REQ-3.5 | INV-7 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`NormalEofReturnsToIdleWithoutError`](#t-sv-unit-session-and-controller-controller-normaleofreturnstoidlewithouterror) | 정상 EOF는 오류 없이 idle | 14 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`TickLimitReturnsToIdle`](#t-sv-unit-session-and-controller-controller-ticklimitreturnstoidle) | 틱 한도 도달 시 idle | 23 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`RunningFailureThenRestartThenStop`](#t-sv-unit-session-and-controller-controller-runningfailurethenrestartthenstop) | 실행 중 장애 후 재시작 | 9.0 | REQ-3.5, REQ-3.6 | INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`IdleStartRunningStopIdle`](#t-sv-unit-session-and-controller-controller-idlestartrunningstopidle) | idle→running→idle 전이 | 1.0 | REQ-3.5 | INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`NormalEofReturnsToIdleWithoutError`](#t-sv-unit-session-and-controller-controller-normaleofreturnstoidlewithouterror) | 정상 EOF는 오류 없이 idle | 16 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`TickLimitReturnsToIdle`](#t-sv-unit-session-and-controller-controller-ticklimitreturnstoidle) | 틱 한도 도달 시 idle | 27 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`RunningFailureThenRestartThenStop`](#t-sv-unit-session-and-controller-controller-runningfailurethenrestartthenstop) | 실행 중 장애 후 재시작 | 10 | REQ-3.5, REQ-3.6 | INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailedStopGoesIdle`](#t-sv-unit-session-and-controller-controller-failedstopgoesidle) | failed 상태에서 stop은 idle | 0 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`StopWhileStartingCancels`](#t-sv-unit-session-and-controller-controller-stopwhilestartingcancels) | starting 중 stop은 취소 | 1.0 | REQ-3.5, REQ-3.6 | INV-6, INV-7 | ✅ PASS | ✅ PASS |
 
@@ -2666,7 +2666,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (0 ms) |
 | 요구사항 | REQ-3.5 |
 | 불변식 | — |
 | **Given** | 새 Controller |
@@ -2680,7 +2680,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (3.0 ms) · Clang TSan ✅ PASS (3.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (4.0 ms) · Clang TSan ✅ PASS (3.0 ms) |
 | 요구사항 | REQ-3.5 |
 | 불변식 | INV-7 |
 | **Given** | 새 Controller |
@@ -2694,7 +2694,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (14 ms) · ASan+UBSan ✅ PASS (18 ms) · Clang TSan ✅ PASS (18 ms) |
+| 상태 | Release ✅ PASS (16 ms) · ASan+UBSan ✅ PASS (18 ms) · Clang TSan ✅ PASS (18 ms) |
 | 요구사항 | REQ-3.5 |
 | 불변식 | — |
 | **Given** | 5틱에서 EOF인 소스 |
@@ -2708,7 +2708,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (23 ms) · ASan+UBSan ✅ PASS (26 ms) · Clang TSan ✅ PASS (27 ms) |
+| 상태 | Release ✅ PASS (27 ms) · ASan+UBSan ✅ PASS (28 ms) · Clang TSan ✅ PASS (27 ms) |
 | 요구사항 | REQ-3.5 |
 | 불변식 | — |
 | **Given** | max_sets=8 |
@@ -2722,7 +2722,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (14 ms) · Clang TSan ✅ PASS (14 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-7 |
 | **Given** | tick 3에 capture 예외 |
@@ -2758,7 +2758,7 @@ flowchart TB
 | **Then** | idle로 정착, 자원 누수 없음 |
 | 바이너리 | `sv_unit_session_and_controller` |
 
-#### 스위트 `ControllerCommands` — 5/5 PASS · 15 ms
+#### 스위트 `ControllerCommands` — 5/5 PASS · 17 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
@@ -2766,7 +2766,7 @@ flowchart TB
 | ✅ PASS | [`OnlyTargetCollectorStartsAndRequiresTargetForStop`](#t-sv-unit-session-and-controller-controllercommands-onlytargetcollectorstartsandrequirestargetforstop) | Collector routing | 1.0 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`DisabledRemoteControlAllowsLocalRecording`](#t-sv-unit-session-and-controller-controllercommands-disabledremotecontrolallowslocalrecording) | Local control | 1.0 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`TargetBootSequenceAbsentMatchingMismatching`](#t-sv-unit-session-and-controller-controllercommands-targetbootsequenceabsentmatchingmismatching) | target_boot_seq 없음·일치·불일치 구분 | 1.0 | REQ-3.5 | — | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`SubmitFromManyThreadsIsSafe`](#t-sv-unit-session-and-controller-controllercommands-submitfrommanythreadsissafe) | 다중 스레드 submit 안전 | 11 | REQ-3.5, REQ-3.6 | — | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`SubmitFromManyThreadsIsSafe`](#t-sv-unit-session-and-controller-controllercommands-submitfrommanythreadsissafe) | 다중 스레드 submit 안전 | 13 | REQ-3.5, REQ-3.6 | — | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-session-and-controller-controllercommands-duplicatestartafterstopisignored"></a>
 
@@ -2802,7 +2802,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (3.0 ms) · Clang TSan ✅ PASS (2.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (3.0 ms) · Clang TSan ✅ PASS (3.0 ms) |
 | 요구사항 | REQ-3.5 |
 | 불변식 | — |
 | **Given** | Remote disabled |
@@ -2816,7 +2816,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (6.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
 | 요구사항 | REQ-3.5 |
 | 불변식 | — |
 | **Given** | boot_seq 7 보드 |
@@ -2830,7 +2830,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (11 ms) · ASan+UBSan ✅ PASS (51 ms) · Clang TSan ✅ PASS (55 ms) |
+| 상태 | Release ✅ PASS (13 ms) · ASan+UBSan ✅ PASS (56 ms) · Clang TSan ✅ PASS (55 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | — |
 | **Given** | 4개 스레드가 start/stop 10회씩 제출 |
@@ -2838,11 +2838,11 @@ flowchart TB
 | **Then** | idle, 누수·TSan 경고 없음 |
 | 바이너리 | `sv_unit_session_and_controller` |
 
-#### 스위트 `ControllerRestart` — 1/1 PASS · 60 ms
+#### 스위트 `ControllerRestart` — 1/1 PASS · 70 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`HundredStartStopCyclesAreClean`](#t-sv-unit-session-and-controller-controllerrestart-hundredstartstopcyclesareclean) | start/stop 100회 무오염 재시작 | 60 | REQ-3.5, REQ-3.6 | INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`HundredStartStopCyclesAreClean`](#t-sv-unit-session-and-controller-controllerrestart-hundredstartstopcyclesareclean) | start/stop 100회 무오염 재시작 | 70 | REQ-3.5, REQ-3.6 | INV-7 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-session-and-controller-controllerrestart-hundredstartstopcyclesareclean"></a>
 
@@ -2850,7 +2850,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (60 ms) · ASan+UBSan ✅ PASS (247 ms) · Clang TSan ✅ PASS (267 ms) |
+| 상태 | Release ✅ PASS (70 ms) · ASan+UBSan ✅ PASS (263 ms) · Clang TSan ✅ PASS (276 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-7 |
 | **Given** | Controller와 계수형 가짜 자원 |
@@ -2858,21 +2858,21 @@ flowchart TB
 | **Then** | run_id 100개 고유, 팩토리 100회, 생성 자원 수 정확, 누수 0, 프로세스 식별·카운터 보존 |
 | 바이너리 | `sv_unit_session_and_controller` |
 
-#### 스위트 `Matrix/ControllerFaultMatrix` — 13/13 PASS · 50 ms
+#### 스위트 `Matrix/ControllerFaultMatrix` — 13/13 PASS · 55 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`FailsCleanlyAndRecovers/CaptureInit`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-captureinit) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FailsCleanlyAndRecovers/CaptureRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-capturerun) | 장애 주입 매트릭스 후 정상 복구 | 9.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FailsCleanlyAndRecovers/CaptureShutdown`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-captureshutdown) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FailsCleanlyAndRecovers/CaptureRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-capturerun) | 장애 주입 매트릭스 후 정상 복구 | 10 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FailsCleanlyAndRecovers/CaptureShutdown`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-captureshutdown) | 장애 주입 매트릭스 후 정상 복구 | 3.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/EncoderInit`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-encoderinit) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FailsCleanlyAndRecovers/EncoderRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-encoderrun) | 장애 주입 매트릭스 후 정상 복구 | 9.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FailsCleanlyAndRecovers/EncoderRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-encoderrun) | 장애 주입 매트릭스 후 정상 복구 | 10 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/EncoderShutdown`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-encodershutdown) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/SensorInit`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-sensorinit) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/SensorRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-sensorrun) | 장애 주입 매트릭스 후 정상 복구 | 11 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/SensorShutdown`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-sensorshutdown) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/StorageInit`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-storageinit) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`FailsCleanlyAndRecovers/StorageRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-storagerun) | 장애 주입 매트릭스 후 정상 복구 | 4.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`FailsCleanlyAndRecovers/StorageRun`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-storagerun) | 장애 주입 매트릭스 후 정상 복구 | 5.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/StorageShutdown`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-storageshutdown) | 장애 주입 매트릭스 후 정상 복구 | 1.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder`](#t-sv-unit-session-and-controller-matrix-controllerfaultmatrix-failscleanlyandrecovers-concurrentcaptureandencoder) | 장애 주입 매트릭스 후 정상 복구 | 9.0 | REQ-3.5, REQ-3.6 | INV-5, INV-7 | ✅ PASS | ✅ PASS |
 
@@ -2896,7 +2896,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (12 ms) · Clang TSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (13 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -2910,7 +2910,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
+| 상태 | Release ✅ PASS (3.0 ms) · ASan+UBSan ✅ PASS (6.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -2924,7 +2924,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (2.0 ms) · Clang TSan ✅ PASS (3.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (3.0 ms) · Clang TSan ✅ PASS (3.0 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -2938,7 +2938,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (10 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (14 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -2980,7 +2980,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (11 ms) · ASan+UBSan ✅ PASS (15 ms) · Clang TSan ✅ PASS (16 ms) |
+| 상태 | Release ✅ PASS (11 ms) · ASan+UBSan ✅ PASS (16 ms) · Clang TSan ✅ PASS (16 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -2994,7 +2994,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -3022,7 +3022,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (7.0 ms) · Clang TSan ✅ PASS (7.0 ms) |
+| 상태 | Release ✅ PASS (5.0 ms) · ASan+UBSan ✅ PASS (8.0 ms) · Clang TSan ✅ PASS (8.0 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -3036,7 +3036,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -3050,7 +3050,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (12 ms) · Clang TSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (14 ms) |
 | 요구사항 | REQ-3.5, REQ-3.6 |
 | 불변식 | INV-5, INV-7 |
 | **Given** | (capture·encoder·sensor·storage)×(init·run·shutdown)+동시 장애 |
@@ -3058,14 +3058,14 @@ flowchart TB
 | **Then** | 기대 상태로 정착(오류 메시지 포함), 이후 running→idle 복구, 자원 누수 없음 |
 | 바이너리 | `sv_unit_session_and_controller` |
 
-#### 스위트 `Session` — 4/4 PASS · 76 ms
+#### 스위트 `Session` — 4/4 PASS · 83 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`RunsToTickLimitAndDrains`](#t-sv-unit-session-and-controller-session-runstoticklimitanddrains) | 틱 한도까지 실행 후 drain | 29 | REQ-3.2, REQ-3.3 | INV-1, INV-3, INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`DelayedEncoderOutputIsFlushedOnDrain`](#t-sv-unit-session-and-controller-session-delayedencoderoutputisflushedondrain) | 지연 인코더 출력도 drain에서 flush | 33 | REQ-3.3 | INV-1 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`RunsToTickLimitAndDrains`](#t-sv-unit-session-and-controller-session-runstoticklimitanddrains) | 틱 한도까지 실행 후 drain | 31 | REQ-3.2, REQ-3.3 | INV-1, INV-3, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`DelayedEncoderOutputIsFlushedOnDrain`](#t-sv-unit-session-and-controller-session-delayedencoderoutputisflushedondrain) | 지연 인코더 출력도 drain에서 flush | 36 | REQ-3.3 | INV-1 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`RequestStopDrainsAndFinalizes`](#t-sv-unit-session-and-controller-session-requeststopdrainsandfinalizes) | request_stop은 drain 후 확정 | 9.0 | REQ-3.2, REQ-3.3 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`AbortAllNeverFinalizes`](#t-sv-unit-session-and-controller-session-abortallneverfinalizes) | abort_all은 확정하지 않음 | 5.0 | REQ-3.3, REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`AbortAllNeverFinalizes`](#t-sv-unit-session-and-controller-session-abortallneverfinalizes) | abort_all은 확정하지 않음 | 7.0 | REQ-3.3, REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-session-and-controller-session-runstoticklimitanddrains"></a>
 
@@ -3073,7 +3073,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (29 ms) · ASan+UBSan ✅ PASS (34 ms) · Clang TSan ✅ PASS (35 ms) |
+| 상태 | Release ✅ PASS (31 ms) · ASan+UBSan ✅ PASS (34 ms) · Clang TSan ✅ PASS (36 ms) |
 | 요구사항 | REQ-3.2, REQ-3.3 |
 | 불변식 | INV-1, INV-3, INV-6 |
 | **Given** | 2채널 Session(max_sets=10) |
@@ -3087,7 +3087,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (33 ms) · ASan+UBSan ✅ PASS (37 ms) · Clang TSan ✅ PASS (38 ms) |
+| 상태 | Release ✅ PASS (36 ms) · ASan+UBSan ✅ PASS (38 ms) · Clang TSan ✅ PASS (39 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1 |
 | **Given** | 3프레임 지연 인코더 2채널 |
@@ -3115,7 +3115,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (5.0 ms) · ASan+UBSan ✅ PASS (8.0 ms) · Clang TSan ✅ PASS (8.0 ms) |
+| 상태 | Release ✅ PASS (7.0 ms) · ASan+UBSan ✅ PASS (9.0 ms) · Clang TSan ✅ PASS (8.0 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-5, INV-6 |
 | **Given** | 실행 중 Session |
@@ -3123,13 +3123,13 @@ flowchart TB
 | **Then** | finish 0회, 자원 누수 없음 |
 | 바이너리 | `sv_unit_session_and_controller` |
 
-#### 스위트 `Stages/SessionFailure` — 4/4 PASS · 26 ms
+#### 스위트 `Stages/SessionFailure` — 4/4 PASS · 29 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Capture`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-capture) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 8.0 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Encoder`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-encoder) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 3.0 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Sensor`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-sensor) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 11 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Capture`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-capture) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 9.0 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Encoder`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-encoder) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 4.0 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Sensor`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-sensor) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 12 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`JoinRethrowsStageFailureWithoutFinalizing/Storage`](#t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-storage) | 단계 장애는 join에서 재전파되고 확정 안 됨 | 4.0 | REQ-3.6 | INV-5, INV-6 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-session-and-controller-stages-sessionfailure-joinrethrowsstagefailurewithoutfinalizing-capture"></a>
@@ -3138,7 +3138,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (8.0 ms) · ASan+UBSan ✅ PASS (10 ms) · Clang TSan ✅ PASS (10 ms) |
+| 상태 | Release ✅ PASS (9.0 ms) · ASan+UBSan ✅ PASS (11 ms) · Clang TSan ✅ PASS (11 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-5, INV-6 |
 | **Given** | capture·encoder·sensor·storage 중 한 단계 예외 |
@@ -3152,7 +3152,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (3.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-5, INV-6 |
 | **Given** | capture·encoder·sensor·storage 중 한 단계 예외 |
@@ -3166,7 +3166,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (11 ms) · ASan+UBSan ✅ PASS (12 ms) · Clang TSan ✅ PASS (13 ms) |
+| 상태 | Release ✅ PASS (12 ms) · ASan+UBSan ✅ PASS (13 ms) · Clang TSan ✅ PASS (13 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-5, INV-6 |
 | **Given** | capture·encoder·sensor·storage 중 한 단계 예외 |
@@ -3180,7 +3180,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (6.0 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (5.0 ms) |
 | 요구사항 | REQ-3.6 |
 | 불변식 | INV-5, INV-6 |
 | **Given** | capture·encoder·sensor·storage 중 한 단계 예외 |
@@ -3230,7 +3230,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (1.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (0 ms) |
 | 요구사항 | REQ-3.4 |
 | 불변식 | INV-5 |
 | **Given** | 확정 manifest 60개 |
@@ -3282,7 +3282,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (0 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (1.0 ms) |
 | 요구사항 | REQ-3.4, REQ-3.6 |
 | 불변식 | — |
 | **Given** | 첫 post에서 예외 |
@@ -3347,7 +3347,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (3.0 ms) · ASan+UBSan ✅ PASS (9.0 ms) · Clang TSan ✅ PASS (10 ms) |
+| 상태 | Release ✅ PASS (3.0 ms) · ASan+UBSan ✅ PASS (9.0 ms) · Clang TSan ✅ PASS (11 ms) |
 | 요구사항 | REQ-3.4, REQ-3.6 |
 | 불변식 | INV-1, INV-6 |
 | **Given** | Manual 25 fps clock and two encoders retaining all outputs until flush |
@@ -3357,11 +3357,11 @@ flowchart TB
 
 ### `sv_unit_spsc_and_batch_bench`
 
-#### 스위트 `FanoutBench` — 1/1 PASS · 1,107 ms
+#### 스위트 `FanoutBench` — 1/1 PASS · 1,235 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
-| ✅ PASS | [`MutexAndSpsc`](#t-sv-unit-spsc-and-batch-bench-fanoutbench-mutexandspsc) | Set completion latency | 1,107 | REQ-3.3 | INV-1 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`MutexAndSpsc`](#t-sv-unit-spsc-and-batch-bench-fanoutbench-mutexandspsc) | Set completion latency | 1,235 | REQ-3.3 | INV-1 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-spsc-and-batch-bench-fanoutbench-mutexandspsc"></a>
 
@@ -3369,22 +3369,22 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1,107 ms) · ASan+UBSan ✅ PASS (1,284 ms) · Clang TSan ✅ PASS (1,317 ms) |
+| 상태 | Release ✅ PASS (1,235 ms) · ASan+UBSan ✅ PASS (1,406 ms) · Clang TSan ✅ PASS (1,427 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1 |
 | **Given** | 16 independent encoder consumers |
 | **When** | Send 2000 sets through each queue mode |
 | **Then** | All channels receive every set in order |
-| 측정 지표 | `mutex_p50_us` = **274.239** · `mutex_p99_us` = **421.724** · `mutex_p999_us` = **483.383** · `mutex_max_us` = **526.964** · `mutex_throughput_sets_per_s` = **3471.36643999** · `spsc_p50_us` = **270.531** · `spsc_p99_us` = **373.711** · `spsc_p999_us` = **522.18** · `spsc_max_us` = **586.54** · `spsc_throughput_sets_per_s` = **3782.97734605** |
+| 측정 지표 | `mutex_p50_us` = **294.517** · `mutex_p99_us` = **526.939** · `mutex_p999_us` = **577.705** · `mutex_max_us` = **615.84** · `mutex_throughput_sets_per_s` = **3129.95779446** · `spsc_p50_us` = **290.986** · `spsc_p99_us` = **520.168** · `spsc_p999_us` = **727.535** · `spsc_max_us` = **994.109** · `spsc_throughput_sets_per_s` = **3375.78786606** |
 | 바이너리 | `sv_unit_spsc_and_batch_bench` |
 
-#### 스위트 `SpscFanout` — 4/4 PASS · 40 ms
+#### 스위트 `SpscFanout` — 4/4 PASS · 41 ms
 
 | 상태 | 케이스 | 시나리오 | ms | REQ | INV | ASan+UBSan | Clang TSan |
 |---|---|---|---:|---|---|---|---|
 | ✅ PASS | [`LogicalDepthAndAtomicAdmission`](#t-sv-unit-spsc-and-batch-bench-spscfanout-logicaldepthandatomicadmission) | Exact logical depth | 0 | REQ-3.3 | INV-1, INV-3, INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`AbortReleasesQueuedPayloads`](#t-sv-unit-spsc-and-batch-bench-spscfanout-abortreleasesqueuedpayloads) | Abort discards pending jobs | 0 | REQ-3.3 | INV-6, INV-7 | ✅ PASS | ✅ PASS |
-| ✅ PASS | [`ShutdownWakesConsumers`](#t-sv-unit-spsc-and-batch-bench-spscfanout-shutdownwakesconsumers) | Shutdown wakes idle channels | 40 | REQ-3.3, REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
+| ✅ PASS | [`ShutdownWakesConsumers`](#t-sv-unit-spsc-and-batch-bench-spscfanout-shutdownwakesconsumers) | Shutdown wakes idle channels | 41 | REQ-3.3, REQ-3.6 | INV-6 | ✅ PASS | ✅ PASS |
 | ✅ PASS | [`ConcurrentShutdown`](#t-sv-unit-spsc-and-batch-bench-spscfanout-concurrentshutdown) | Shutdown during transfer | 0 | REQ-3.3, REQ-3.6 | INV-1, INV-6 | ✅ PASS | ✅ PASS |
 
 <a id="t-sv-unit-spsc-and-batch-bench-spscfanout-logicaldepthandatomicadmission"></a>
@@ -3421,7 +3421,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (40 ms) · ASan+UBSan ✅ PASS (42 ms) · Clang TSan ✅ PASS (42 ms) |
+| 상태 | Release ✅ PASS (41 ms) · ASan+UBSan ✅ PASS (42 ms) · Clang TSan ✅ PASS (43 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-6 |
 | **Given** | Two empty rings |
@@ -3435,7 +3435,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (1.0 ms) · Clang TSan ✅ PASS (1.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (2.0 ms) · Clang TSan ✅ PASS (2.0 ms) |
 | 요구사항 | REQ-3.3, REQ-3.6 |
 | 불변식 | INV-1, INV-6 |
 | **Given** | A producer and two active consumers |
@@ -3457,7 +3457,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (2.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (0 ms) · Clang TSan ✅ PASS (0 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-3 |
 | **Given** | Zero, small and non-power-of-two capacities |
@@ -3485,7 +3485,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (8.0 ms) · Clang TSan ✅ PASS (31 ms) |
+| 상태 | Release ✅ PASS (1.0 ms) · ASan+UBSan ✅ PASS (10 ms) · Clang TSan ✅ PASS (33 ms) |
 | 요구사항 | REQ-3.3 |
 | 불변식 | INV-1 |
 | **Given** | One producer and one consumer |
@@ -3506,13 +3506,13 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (35 ms) · Clang TSan ✅ PASS (90 ms) |
+| 상태 | Release ✅ PASS (4.0 ms) · ASan+UBSan ✅ PASS (38 ms) · Clang TSan ✅ PASS (95 ms) |
 | 요구사항 | REQ-3.4 |
 | 불변식 | — |
 | **Given** | 16 encoder threads at a simulated 60 fps |
 | **When** | Update every frame or publish counters every 50 ms |
 | **Then** | The final partial batch preserves all channel rates |
-| 측정 지표 | `per_frame_lock_us` = **1863.347** · `batched_atomic_us` = **335.54** · `board_lock_count_before` = **32000** · `board_lock_count_after` = **667** · `speedup_x` = **5.55327829767** |
+| 측정 지표 | `per_frame_lock_us` = **1524.14** · `batched_atomic_us` = **384.235** · `board_lock_count_before` = **32000** · `board_lock_count_after` = **667** · `speedup_x` = **3.9666870535** |
 | 바이너리 | `sv_unit_spsc_and_batch_bench` |
 
 ### `sv_unit_sync_and_assembler`
@@ -3892,7 +3892,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (47 ms) · Clang TSan ✅ PASS (95 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (57 ms) · Clang TSan ✅ PASS (104 ms) |
 | 요구사항 | REQ-3.2 |
 | 불변식 | INV-3, INV-4 |
 | **Given** | 4096개까지 정확한 오프셋을 저장 |
@@ -3906,7 +3906,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (3.0 ms) · Clang TSan ✅ PASS (7.0 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (4.0 ms) · Clang TSan ✅ PASS (7.0 ms) |
 | 요구사항 | REQ-3.2 |
 | 불변식 | INV-3, INV-4 |
 | **Given** | 4950개는 10.19ms, 50개는 1초 초과 |
@@ -4158,7 +4158,7 @@ flowchart TB
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (10 ms) |
+| 상태 | Release ✅ PASS (0 ms) · ASan+UBSan ✅ PASS (5.0 ms) · Clang TSan ✅ PASS (11 ms) |
 | 요구사항 | REQ-3.2 |
 | 불변식 | — |
 | **Given** | 30000/1001 fps TickSchedule |
@@ -4243,4 +4243,4 @@ python3 tools/gen_gtest_docs.py --json-dir <release-json-dir> \
 
 ---
 
-_Generated by `tools/gen_gtest_docs.py` (schema v1) at 2026-12-13T06:06:06Z._
+_Generated by `tools/gen_gtest_docs.py` (schema v1) at 2026-12-13T14:55:52Z._

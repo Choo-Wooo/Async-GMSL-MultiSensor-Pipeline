@@ -1,0 +1,2282 @@
+[... truncated, tail 128 KiB ...]
+------] 1 test from CloseAndAbort/BoundedQueueShutdown
+[ RUN      ] CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Close
+[       OK ] CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Close (80 ms)
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown (80 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (80 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort" classname="bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort" time="0.0833799" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown
+[ RUN      ] CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort
+[       OK ] CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort (80 ms)
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown (80 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (80 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close" classname="bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close" time="0.0235215" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown
+[ RUN      ] CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close
+[       OK ] CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close (20 ms)
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown (20 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (20 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort" classname="bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort" time="0.0248987" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown
+[ RUN      ] CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort
+[       OK ] CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort (20 ms)
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown (20 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (20 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close" classname="bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close" time="0.0235155" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown
+[ RUN      ] CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close
+[       OK ] CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close (20 ms)
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown (20 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (20 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort" classname="bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort" time="0.0247718" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown
+[ RUN      ] CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort
+[       OK ] CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort (20 ms)
+[----------] 1 test from CloseAndAbort/BoundedQueueShutdown (20 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (20 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond" classname="sync_and_assembler/FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond" time="0.01416" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond
+[       OK ] FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.CustomMaxOffset" classname="sync_and_assembler/FrameSetAssembler.CustomMaxOffset" time="0.012829" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.CustomMaxOffset
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.CustomMaxOffset
+[       OK ] FrameSetAssembler.CustomMaxOffset (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel" classname="sync_and_assembler/FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel" time="0.0134353" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel
+[       OK ] FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.DroppedSetReturnsEveryLease" classname="sync_and_assembler/FrameSetAssembler.DroppedSetReturnsEveryLease" time="0.012872" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.DroppedSetReturnsEveryLease
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.DroppedSetReturnsEveryLease
+[       OK ] FrameSetAssembler.DroppedSetReturnsEveryLease (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.AbsentInputIsTimeout" classname="sync_and_assembler/FrameSetAssembler.AbsentInputIsTimeout" time="0.0135628" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.AbsentInputIsTimeout
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.AbsentInputIsTimeout
+[       OK ] FrameSetAssembler.AbsentInputIsTimeout (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.PublishPastDeadlineIsTimeout" classname="sync_and_assembler/FrameSetAssembler.PublishPastDeadlineIsTimeout" time="0.0136667" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.PublishPastDeadlineIsTimeout
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.PublishPastDeadlineIsTimeout
+[       OK ] FrameSetAssembler.PublishPastDeadlineIsTimeout (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.ReasonPriorityTimeoutMissingOffset" classname="sync_and_assembler/FrameSetAssembler.ReasonPriorityTimeoutMissingOffset" time="0.0133142" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.ReasonPriorityTimeoutMissingOffset
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.ReasonPriorityTimeoutMissingOffset
+[       OK ] FrameSetAssembler.ReasonPriorityTimeoutMissingOffset (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/FrameSetAssembler.NeverReportsOverloadItself" classname="sync_and_assembler/FrameSetAssembler.NeverReportsOverloadItself" time="0.0141142" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.NeverReportsOverloadItself
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.NeverReportsOverloadItself
+[       OK ] FrameSetAssembler.NeverReportsOverloadItself (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent" classname="sync_and_assembler/CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent" time="0.0140468" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommonTraits
+[ RUN      ] CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent
+[       OK ] CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent (0 ms)
+[----------] 1 test from CommonTraits (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/CommonTraits.PartialHardwareChannelsAreNotPromoted" classname="sync_and_assembler/CommonTraits.PartialHardwareChannelsAreNotPromoted" time="0.00802616" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CommonTraits.PartialHardwareChannelsAreNotPromoted
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommonTraits
+[ RUN      ] CommonTraits.PartialHardwareChannelsAreNotPromoted
+[       OK ] CommonTraits.PartialHardwareChannelsAreNotPromoted (0 ms)
+[----------] 1 test from CommonTraits (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/CommonTraits.DomainOrEventMismatchBlocksPromotion" classname="sync_and_assembler/CommonTraits.DomainOrEventMismatchBlocksPromotion" time="0.0135988" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CommonTraits.DomainOrEventMismatchBlocksPromotion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommonTraits
+[ RUN      ] CommonTraits.DomainOrEventMismatchBlocksPromotion
+[       OK ] CommonTraits.DomainOrEventMismatchBlocksPromotion (0 ms)
+[----------] 1 test from CommonTraits (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/CommonTraits.SourceClockPromotionFollowsTheSameRule" classname="sync_and_assembler/CommonTraits.SourceClockPromotionFollowsTheSameRule" time="0.0124961" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CommonTraits.SourceClockPromotionFollowsTheSameRule
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommonTraits
+[ RUN      ] CommonTraits.SourceClockPromotionFollowsTheSameRule
+[       OK ] CommonTraits.SourceClockPromotionFollowsTheSameRule (0 ms)
+[----------] 1 test from CommonTraits (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/CommonTraits.UniformBasesAreKept" classname="sync_and_assembler/CommonTraits.UniformBasesAreKept" time="0.0133655" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CommonTraits.UniformBasesAreKept
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CommonTraits
+[ RUN      ] CommonTraits.UniformBasesAreKept
+[       OK ] CommonTraits.UniformBasesAreKept (0 ms)
+[----------] 1 test from CommonTraits (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.LocksOnThirtiethConsecutivePass" classname="sync_and_assembler/SyncMonitor.LocksOnThirtiethConsecutivePass" time="0.0130012" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.LocksOnThirtiethConsecutivePass
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.LocksOnThirtiethConsecutivePass
+[       OK ] SyncMonitor.LocksOnThirtiethConsecutivePass (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.OverloadCountsAsSyncPass" classname="sync_and_assembler/SyncMonitor.OverloadCountsAsSyncPass" time="0.0131705" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.OverloadCountsAsSyncPass
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.OverloadCountsAsSyncPass
+[       OK ] SyncMonitor.OverloadCountsAsSyncPass (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.FailureInterruptsLockStreak" classname="sync_and_assembler/SyncMonitor.FailureInterruptsLockStreak" time="0.0138764" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.FailureInterruptsLockStreak
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.FailureInterruptsLockStreak
+[       OK ] SyncMonitor.FailureInterruptsLockStreak (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.UnlocksOnThirdConsecutiveFailure" classname="sync_and_assembler/SyncMonitor.UnlocksOnThirdConsecutiveFailure" time="0.00889047" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.UnlocksOnThirdConsecutiveFailure
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.UnlocksOnThirdConsecutiveFailure
+[       OK ] SyncMonitor.UnlocksOnThirdConsecutiveFailure (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.PassBetweenFailuresResetsUnlockCount" classname="sync_and_assembler/SyncMonitor.PassBetweenFailuresResetsUnlockCount" time="0.0137789" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.PassBetweenFailuresResetsUnlockCount
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.PassBetweenFailuresResetsUnlockCount
+[       OK ] SyncMonitor.PassBetweenFailuresResetsUnlockCount (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.StopUnlocksImmediately" classname="sync_and_assembler/SyncMonitor.StopUnlocksImmediately" time="0.0129221" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.StopUnlocksImmediately
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.StopUnlocksImmediately
+[       OK ] SyncMonitor.StopUnlocksImmediately (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.ExpiryUnlocksWithoutFreshSamples" classname="sync_and_assembler/SyncMonitor.ExpiryUnlocksWithoutFreshSamples" time="0.007256" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.ExpiryUnlocksWithoutFreshSamples
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.ExpiryUnlocksWithoutFreshSamples
+[       OK ] SyncMonitor.ExpiryUnlocksWithoutFreshSamples (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak" classname="sync_and_assembler/SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak" time="0.0140186" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak
+[       OK ] SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.MaxAndP99IncludeOffsetViolations" classname="sync_and_assembler/SyncMonitor.MaxAndP99IncludeOffsetViolations" time="0.0129597" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.MaxAndP99IncludeOffsetViolations
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.MaxAndP99IncludeOffsetViolations
+[       OK ] SyncMonitor.MaxAndP99IncludeOffsetViolations (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion" classname="sync_and_assembler/SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion" time="0.0154426" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion
+[       OK ] SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion (1 ms)
+[----------] 1 test from SyncMonitor (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets" classname="sync_and_assembler/SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets" time="0.00659839" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets
+[       OK ] SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.ReportsSourceTraits" classname="sync_and_assembler/SyncMonitor.ReportsSourceTraits" time="0.0056524" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.ReportsSourceTraits
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.ReportsSourceTraits
+[       OK ] SyncMonitor.ReportsSourceTraits (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/SyncMonitor.EmptyMonitorIsUnlockedAndConsistent" classname="sync_and_assembler/SyncMonitor.EmptyMonitorIsUnlockedAndConsistent" time="0.0140697" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SyncMonitor.EmptyMonitorIsUnlockedAndConsistent
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SyncMonitor
+[ RUN      ] SyncMonitor.EmptyMonitorIsUnlockedAndConsistent
+[       OK ] SyncMonitor.EmptyMonitorIsUnlockedAndConsistent (0 ms)
+[----------] 1 test from SyncMonitor (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="sync_and_assembler/Accounting.IdentityHoldsAcrossEveryVerdict" classname="sync_and_assembler/Accounting.IdentityHoldsAcrossEveryVerdict" time="0.0128044" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Accounting.IdentityHoldsAcrossEveryVerdict
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Accounting
+[ RUN      ] Accounting.IdentityHoldsAcrossEveryVerdict
+[       OK ] Accounting.IdentityHoldsAcrossEveryVerdict (0 ms)
+[----------] 1 test from Accounting (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="recording_policy/RecordingPolicy.CudaRequiresDirectDecodeAndNvenc" classname="recording_policy/RecordingPolicy.CudaRequiresDirectDecodeAndNvenc" time="0.00350214" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RecordingPolicy.CudaRequiresDirectDecodeAndNvenc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RecordingPolicy
+[ RUN      ] RecordingPolicy.CudaRequiresDirectDecodeAndNvenc
+[       OK ] RecordingPolicy.CudaRequiresDirectDecodeAndNvenc (0 ms)
+[----------] 1 test from RecordingPolicy (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="recording_policy/RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools" classname="recording_policy/RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools" time="0.00814574" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from RecordingPolicy
+[ RUN      ] RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools
+[       OK ] RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools (1 ms)
+[----------] 1 test from RecordingPolicy (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="recording_policy/FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet" classname="recording_policy/FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet" time="0.00516625" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet
+[       OK ] FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="recording_policy/FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors" classname="recording_policy/FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors" time="0.00558247" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameSetAssembler
+[ RUN      ] FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors
+[       OK ] FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors (0 ms)
+[----------] 1 test from FrameSetAssembler (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="recording_policy/EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels" classname="recording_policy/EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels" time="0.0032282" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EncodeFanout
+[ RUN      ] EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels
+[       OK ] EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels (0 ms)
+[----------] 1 test from EncodeFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo" classname="encode_fanout/EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo" time="0.0133993" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EncodeFanout
+[ RUN      ] EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo
+[       OK ] EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo (0 ms)
+[----------] 1 test from EncodeFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers" classname="encode_fanout/EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers" time="0.0135071" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EncodeFanout
+[ RUN      ] EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers
+[       OK ] EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers (0 ms)
+[----------] 1 test from EncodeFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/EncodeFanout.CloseDrainsThenEnds" classname="encode_fanout/EncodeFanout.CloseDrainsThenEnds" time="0.00202725" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = EncodeFanout.CloseDrainsThenEnds
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EncodeFanout
+[ RUN      ] EncodeFanout.CloseDrainsThenEnds
+[       OK ] EncodeFanout.CloseDrainsThenEnds (0 ms)
+[----------] 1 test from EncodeFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/EncodeFanout.AbortDiscardsQueuedJobs" classname="encode_fanout/EncodeFanout.AbortDiscardsQueuedJobs" time="0.00476146" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = EncodeFanout.AbortDiscardsQueuedJobs
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EncodeFanout
+[ RUN      ] EncodeFanout.AbortDiscardsQueuedJobs
+[       OK ] EncodeFanout.AbortDiscardsQueuedJobs (0 ms)
+[----------] 1 test from EncodeFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close" classname="encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close" time="0.0831412" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/FanoutShutdown
+[ RUN      ] CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close
+[       OK ] CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close (80 ms)
+[----------] 1 test from CloseAndAbort/FanoutShutdown (80 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (80 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort" classname="encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort" time="0.0843212" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/FanoutShutdown
+[ RUN      ] CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort
+[       OK ] CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort (80 ms)
+[----------] 1 test from CloseAndAbort/FanoutShutdown (80 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (80 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close" classname="encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close" time="0.0139437" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/FanoutShutdown
+[ RUN      ] CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close
+[       OK ] CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close (0 ms)
+[----------] 1 test from CloseAndAbort/FanoutShutdown (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort" classname="encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort" time="0.013533" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CloseAndAbort/FanoutShutdown
+[ RUN      ] CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort
+[       OK ] CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort (0 ms)
+[----------] 1 test from CloseAndAbort/FanoutShutdown (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1" classname="encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1" time="0.0133473" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from QueueDepths/FanoutDepth
+[ RUN      ] QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1
+[       OK ] QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1 (0 ms)
+[----------] 1 test from QueueDepths/FanoutDepth (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3" classname="encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3" time="0.0134866" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from QueueDepths/FanoutDepth
+[ RUN      ] QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3
+[       OK ] QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3 (0 ms)
+[----------] 1 test from QueueDepths/FanoutDepth (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8" classname="encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8" time="0.0134471" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from QueueDepths/FanoutDepth
+[ RUN      ] QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8
+[       OK ] QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8 (0 ms)
+[----------] 1 test from QueueDepths/FanoutDepth (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1" classname="encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1" time="0.0134102" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from QueueDepths/FanoutDepth
+[ RUN      ] QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1
+[       OK ] QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1 (0 ms)
+[----------] 1 test from QueueDepths/FanoutDepth (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3" classname="encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3" time="0.0139647" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from QueueDepths/FanoutDepth
+[ RUN      ] QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3
+[       OK ] QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3 (0 ms)
+[----------] 1 test from QueueDepths/FanoutDepth (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8" classname="encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8" time="0.0135911" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from QueueDepths/FanoutDepth
+[ RUN      ] QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8
+[       OK ] QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8 (0 ms)
+[----------] 1 test from QueueDepths/FanoutDepth (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscRing.CapacityAndWraparound" classname="spsc_and_batch_bench/SpscRing.CapacityAndWraparound" time="0.0138902" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscRing.CapacityAndWraparound
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscRing
+[ RUN      ] SpscRing.CapacityAndWraparound
+[       OK ] SpscRing.CapacityAndWraparound (0 ms)
+[----------] 1 test from SpscRing (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscRing.TransfersOnlyOnSuccess" classname="spsc_and_batch_bench/SpscRing.TransfersOnlyOnSuccess" time="0.00445656" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscRing.TransfersOnlyOnSuccess
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscRing
+[ RUN      ] SpscRing.TransfersOnlyOnSuccess
+[       OK ] SpscRing.TransfersOnlyOnSuccess (0 ms)
+[----------] 1 test from SpscRing (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscRing.ThreadedFifo" classname="spsc_and_batch_bench/SpscRing.ThreadedFifo" time="0.00695721" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscRing.ThreadedFifo
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscRing
+[ RUN      ] SpscRing.ThreadedFifo
+[       OK ] SpscRing.ThreadedFifo (1 ms)
+[----------] 1 test from SpscRing (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscFanout.LogicalDepthAndAtomicAdmission" classname="spsc_and_batch_bench/SpscFanout.LogicalDepthAndAtomicAdmission" time="0.00742028" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscFanout.LogicalDepthAndAtomicAdmission
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscFanout
+[ RUN      ] SpscFanout.LogicalDepthAndAtomicAdmission
+[       OK ] SpscFanout.LogicalDepthAndAtomicAdmission (0 ms)
+[----------] 1 test from SpscFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscFanout.AbortReleasesQueuedPayloads" classname="spsc_and_batch_bench/SpscFanout.AbortReleasesQueuedPayloads" time="0.0137459" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscFanout.AbortReleasesQueuedPayloads
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscFanout
+[ RUN      ] SpscFanout.AbortReleasesQueuedPayloads
+[       OK ] SpscFanout.AbortReleasesQueuedPayloads (0 ms)
+[----------] 1 test from SpscFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscFanout.ShutdownWakesConsumers" classname="spsc_and_batch_bench/SpscFanout.ShutdownWakesConsumers" time="0.0429157" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscFanout.ShutdownWakesConsumers
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscFanout
+[ RUN      ] SpscFanout.ShutdownWakesConsumers
+[       OK ] SpscFanout.ShutdownWakesConsumers (40 ms)
+[----------] 1 test from SpscFanout (40 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (40 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/SpscFanout.ConcurrentShutdown" classname="spsc_and_batch_bench/SpscFanout.ConcurrentShutdown" time="0.00573212" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SpscFanout.ConcurrentShutdown
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpscFanout
+[ RUN      ] SpscFanout.ConcurrentShutdown
+[       OK ] SpscFanout.ConcurrentShutdown (0 ms)
+[----------] 1 test from SpscFanout (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/FanoutBench.MutexAndSpsc" classname="spsc_and_batch_bench/FanoutBench.MutexAndSpsc" time="1.14183" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FanoutBench.MutexAndSpsc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FanoutBench
+[ RUN      ] FanoutBench.MutexAndSpsc
+[       OK ] FanoutBench.MutexAndSpsc (1140 ms)
+[----------] 1 test from FanoutBench (1140 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1140 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="spsc_and_batch_bench/StatusBench.PerFrameAndBatched" classname="spsc_and_batch_bench/StatusBench.PerFrameAndBatched" time="0.015764" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusBench.PerFrameAndBatched
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusBench
+[ RUN      ] StatusBench.PerFrameAndBatched
+[       OK ] StatusBench.PerFrameAndBatched (4 ms)
+[----------] 1 test from StatusBench (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.WatermarksCommitSegmentAtomically" classname="segment_writer_and_sensors/SegmentWriterTest.WatermarksCommitSegmentAtomically" time="0.068734" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.WatermarksCommitSegmentAtomically
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.WatermarksCommitSegmentAtomically
+[       OK ] SegmentWriterTest.WatermarksCommitSegmentAtomically (61 ms)
+[----------] 1 test from SegmentWriterTest (61 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (61 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles" classname="segment_writer_and_sensors/SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles" time="0.0630254" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles
+[       OK ] SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles (61 ms)
+[----------] 1 test from SegmentWriterTest (61 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (61 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication" classname="segment_writer_and_sensors/SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication" time="0.0581919" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication
+[       OK ] SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication (56 ms)
+[----------] 1 test from SegmentWriterTest (56 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (56 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks" classname="segment_writer_and_sensors/SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks" time="0.0103657" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks
+[       OK ] SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks (7 ms)
+[----------] 1 test from SegmentWriterTest (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (7 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks" classname="segment_writer_and_sensors/SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks" time="0.0681472" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks
+[       OK ] SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks (66 ms)
+[----------] 1 test from SegmentWriterTest (66 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (66 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsEncodedMissingChannel" classname="segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsEncodedMissingChannel" time="0.0113955" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.PreserveRejectsEncodedMissingChannel
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.PreserveRejectsEncodedMissingChannel
+[       OK ] SegmentWriterTest.PreserveRejectsEncodedMissingChannel (9 ms)
+[----------] 1 test from SegmentWriterTest (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (9 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts" classname="segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts" time="0.0126076" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts
+[       OK ] SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts (8 ms)
+[----------] 1 test from SegmentWriterTest (8 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (8 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.FinishCommitsShortLastSegment" classname="segment_writer_and_sensors/SegmentWriterTest.FinishCommitsShortLastSegment" time="0.117755" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.FinishCommitsShortLastSegment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.FinishCommitsShortLastSegment
+[       OK ] SegmentWriterTest.FinishCommitsShortLastSegment (115 ms)
+[----------] 1 test from SegmentWriterTest (115 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (115 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks" classname="segment_writer_and_sensors/SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks" time="0.0598054" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks
+[       OK ] SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks (57 ms)
+[----------] 1 test from SegmentWriterTest (57 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (57 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles" classname="segment_writer_and_sensors/SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles" time="0.154974" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles
+[       OK ] SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles (149 ms)
+[----------] 1 test from SegmentWriterTest (149 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (149 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.AbortNeverPublishesOpenSegment" classname="segment_writer_and_sensors/SegmentWriterTest.AbortNeverPublishesOpenSegment" time="0.0643119" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.AbortNeverPublishesOpenSegment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.AbortNeverPublishesOpenSegment
+[       OK ] SegmentWriterTest.AbortNeverPublishesOpenSegment (59 ms)
+[----------] 1 test from SegmentWriterTest (59 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (59 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterTest.TickListMismatchBlocksRename" classname="segment_writer_and_sensors/SegmentWriterTest.TickListMismatchBlocksRename" time="0.0170629" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.TickListMismatchBlocksRename
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.TickListMismatchBlocksRename
+[       OK ] SegmentWriterTest.TickListMismatchBlocksRename (6 ms)
+[----------] 1 test from SegmentWriterTest (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (6 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SegmentWriterIncomplete.CountsPartDirectoriesOnly" classname="segment_writer_and_sensors/SegmentWriterIncomplete.CountsPartDirectoriesOnly" time="0.0148192" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterIncomplete.CountsPartDirectoriesOnly
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SegmentWriterIncomplete
+[ RUN      ] SegmentWriterIncomplete.CountsPartDirectoriesOnly
+[       OK ] SegmentWriterIncomplete.CountsPartDirectoriesOnly (3 ms)
+[----------] 1 test from SegmentWriterIncomplete (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue" classname="segment_writer_and_sensors/CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue" time="0.0135373" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CsvSensorSource
+[ RUN      ] CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue
+sensor CSV line 3: non_numeric
+[       OK ] CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue (0 ms)
+[----------] 1 test from CsvSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards" classname="segment_writer_and_sensors/CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards" time="0.0132397" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CsvSensorSource
+[ RUN      ] CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards
+sensor CSV line 3: missing_column
+sensor CSV line 5: timestamp_regression
+[       OK ] CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards (0 ms)
+[----------] 1 test from CsvSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/CsvSensorSource.AcceptsFourMeasurementColumns" classname="segment_writer_and_sensors/CsvSensorSource.AcceptsFourMeasurementColumns" time="0.0138018" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CsvSensorSource.AcceptsFourMeasurementColumns
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CsvSensorSource
+[ RUN      ] CsvSensorSource.AcceptsFourMeasurementColumns
+[       OK ] CsvSensorSource.AcceptsFourMeasurementColumns (0 ms)
+[----------] 1 test from CsvSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty" classname="segment_writer_and_sensors/CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty" time="0.0140994" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CsvSensorSource
+[ RUN      ] CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty
+[       OK ] CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty (0 ms)
+[----------] 1 test from CsvSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/SimulatedSensorSource.FixedSeedIsReproducible" classname="segment_writer_and_sensors/SimulatedSensorSource.FixedSeedIsReproducible" time="0.013743" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SimulatedSensorSource.FixedSeedIsReproducible
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SimulatedSensorSource
+[ RUN      ] SimulatedSensorSource.FixedSeedIsReproducible
+[       OK ] SimulatedSensorSource.FixedSeedIsReproducible (0 ms)
+[----------] 1 test from SimulatedSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write" classname="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write" time="0.0560196" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundaries/SegmentWriterFailure
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write (53 ms)
+[----------] 1 test from Boundaries/SegmentWriterFailure (53 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (53 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush" classname="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush" time="0.0600714" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundaries/SegmentWriterFailure
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush (57 ms)
+[----------] 1 test from Boundaries/SegmentWriterFailure (57 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (57 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close" classname="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close" time="0.0674689" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundaries/SegmentWriterFailure
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close (60 ms)
+[----------] 1 test from Boundaries/SegmentWriterFailure (60 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (60 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename" classname="segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename" time="0.103377" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Boundaries/SegmentWriterFailure
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename (101 ms)
+[----------] 1 test from Boundaries/SegmentWriterFailure (101 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (101 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusBoard.NextReportAssignsMonotoneSequence" classname="session_and_controller/StatusBoard.NextReportAssignsMonotoneSequence" time="0.0137189" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusBoard.NextReportAssignsMonotoneSequence
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusBoard
+[ RUN      ] StatusBoard.NextReportAssignsMonotoneSequence
+[       OK ] StatusBoard.NextReportAssignsMonotoneSequence (0 ms)
+[----------] 1 test from StatusBoard (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusBoard.SnapshotIsACopy" classname="session_and_controller/StatusBoard.SnapshotIsACopy" time="0.0129754" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusBoard.SnapshotIsACopy
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusBoard
+[ RUN      ] StatusBoard.SnapshotIsACopy
+[       OK ] StatusBoard.SnapshotIsACopy (0 ms)
+[----------] 1 test from StatusBoard (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusBoard.RecordSegmentRetainsLatestFifty" classname="session_and_controller/StatusBoard.RecordSegmentRetainsLatestFifty" time="0.0135284" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusBoard.RecordSegmentRetainsLatestFifty
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusBoard
+[ RUN      ] StatusBoard.RecordSegmentRetainsLatestFifty
+[       OK ] StatusBoard.RecordSegmentRetainsLatestFifty (0 ms)
+[----------] 1 test from StatusBoard (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Session.RunsToTickLimitAndDrains" classname="session_and_controller/Session.RunsToTickLimitAndDrains" time="0.0350219" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Session.RunsToTickLimitAndDrains
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Session
+[ RUN      ] Session.RunsToTickLimitAndDrains
+[       OK ] Session.RunsToTickLimitAndDrains (32 ms)
+[----------] 1 test from Session (32 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (32 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Session.DelayedEncoderOutputIsFlushedOnDrain" classname="session_and_controller/Session.DelayedEncoderOutputIsFlushedOnDrain" time="0.038573" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Session.DelayedEncoderOutputIsFlushedOnDrain
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Session
+[ RUN      ] Session.DelayedEncoderOutputIsFlushedOnDrain
+[       OK ] Session.DelayedEncoderOutputIsFlushedOnDrain (34 ms)
+[----------] 1 test from Session (34 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (34 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Session.RequestStopDrainsAndFinalizes" classname="session_and_controller/Session.RequestStopDrainsAndFinalizes" time="0.0181977" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Session.RequestStopDrainsAndFinalizes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Session
+[ RUN      ] Session.RequestStopDrainsAndFinalizes
+[       OK ] Session.RequestStopDrainsAndFinalizes (9 ms)
+[----------] 1 test from Session (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (9 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Session.AbortAllNeverFinalizes" classname="session_and_controller/Session.AbortAllNeverFinalizes" time="0.0180519" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Session.AbortAllNeverFinalizes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Session
+[ RUN      ] Session.AbortAllNeverFinalizes
+[       OK ] Session.AbortAllNeverFinalizes (7 ms)
+[----------] 1 test from Session (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (7 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.StartsIdle" classname="session_and_controller/Controller.StartsIdle" time="0.0132872" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.StartsIdle
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.StartsIdle
+[       OK ] Controller.StartsIdle (0 ms)
+[----------] 1 test from Controller (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.IdleStartRunningStopIdle" classname="session_and_controller/Controller.IdleStartRunningStopIdle" time="0.0143631" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.IdleStartRunningStopIdle
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.IdleStartRunningStopIdle
+[       OK ] Controller.IdleStartRunningStopIdle (2 ms)
+[----------] 1 test from Controller (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.NormalEofReturnsToIdleWithoutError" classname="session_and_controller/Controller.NormalEofReturnsToIdleWithoutError" time="0.0262324" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.NormalEofReturnsToIdleWithoutError
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.NormalEofReturnsToIdleWithoutError
+[       OK ] Controller.NormalEofReturnsToIdleWithoutError (16 ms)
+[----------] 1 test from Controller (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (16 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.TickLimitReturnsToIdle" classname="session_and_controller/Controller.TickLimitReturnsToIdle" time="0.026662" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.TickLimitReturnsToIdle
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.TickLimitReturnsToIdle
+[       OK ] Controller.TickLimitReturnsToIdle (24 ms)
+[----------] 1 test from Controller (24 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (24 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.RunningFailureThenRestartThenStop" classname="session_and_controller/Controller.RunningFailureThenRestartThenStop" time="0.0168155" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.RunningFailureThenRestartThenStop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.RunningFailureThenRestartThenStop
+[       OK ] Controller.RunningFailureThenRestartThenStop (11 ms)
+[----------] 1 test from Controller (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (11 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.FailedStopGoesIdle" classname="session_and_controller/Controller.FailedStopGoesIdle" time="0.0127895" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.FailedStopGoesIdle
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.FailedStopGoesIdle
+[       OK ] Controller.FailedStopGoesIdle (0 ms)
+[----------] 1 test from Controller (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Controller.StopWhileStartingCancels" classname="session_and_controller/Controller.StopWhileStartingCancels" time="0.0145028" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Controller.StopWhileStartingCancels
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Controller
+[ RUN      ] Controller.StopWhileStartingCancels
+[       OK ] Controller.StopWhileStartingCancels (1 ms)
+[----------] 1 test from Controller (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/ControllerCommands.DuplicateStartAfterStopIsIgnored" classname="session_and_controller/ControllerCommands.DuplicateStartAfterStopIsIgnored" time="0.0140663" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = ControllerCommands.DuplicateStartAfterStopIsIgnored
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ControllerCommands
+[ RUN      ] ControllerCommands.DuplicateStartAfterStopIsIgnored
+[       OK ] ControllerCommands.DuplicateStartAfterStopIsIgnored (1 ms)
+[----------] 1 test from ControllerCommands (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop" classname="session_and_controller/ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop" time="0.0169928" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ControllerCommands
+[ RUN      ] ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop
+[       OK ] ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop (3 ms)
+[----------] 1 test from ControllerCommands (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/ControllerCommands.DisabledRemoteControlAllowsLocalRecording" classname="session_and_controller/ControllerCommands.DisabledRemoteControlAllowsLocalRecording" time="0.00595793" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = ControllerCommands.DisabledRemoteControlAllowsLocalRecording
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ControllerCommands
+[ RUN      ] ControllerCommands.DisabledRemoteControlAllowsLocalRecording
+[       OK ] ControllerCommands.DisabledRemoteControlAllowsLocalRecording (2 ms)
+[----------] 1 test from ControllerCommands (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/ControllerCommands.TargetBootSequenceAbsentMatchingMismatching" classname="session_and_controller/ControllerCommands.TargetBootSequenceAbsentMatchingMismatching" time="0.0153517" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = ControllerCommands.TargetBootSequenceAbsentMatchingMismatching
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ControllerCommands
+[ RUN      ] ControllerCommands.TargetBootSequenceAbsentMatchingMismatching
+[       OK ] ControllerCommands.TargetBootSequenceAbsentMatchingMismatching (3 ms)
+[----------] 1 test from ControllerCommands (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/ControllerCommands.SubmitFromManyThreadsIsSafe" classname="session_and_controller/ControllerCommands.SubmitFromManyThreadsIsSafe" time="0.0318648" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = ControllerCommands.SubmitFromManyThreadsIsSafe
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ControllerCommands
+[ RUN      ] ControllerCommands.SubmitFromManyThreadsIsSafe
+[       OK ] ControllerCommands.SubmitFromManyThreadsIsSafe (21 ms)
+[----------] 1 test from ControllerCommands (21 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (21 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/ControllerRestart.HundredStartStopCyclesAreClean" classname="session_and_controller/ControllerRestart.HundredStartStopCyclesAreClean" time="0.103998" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = ControllerRestart.HundredStartStopCyclesAreClean
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ControllerRestart
+[ RUN      ] ControllerRestart.HundredStartStopCyclesAreClean
+[       OK ] ControllerRestart.HundredStartStopCyclesAreClean (96 ms)
+[----------] 1 test from ControllerRestart (96 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (96 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusReporter.BootReportThenAbsoluteGrid" classname="session_and_controller/StatusReporter.BootReportThenAbsoluteGrid" time="0.0142523" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusReporter.BootReportThenAbsoluteGrid
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusReporter
+[ RUN      ] StatusReporter.BootReportThenAbsoluteGrid
+[       OK ] StatusReporter.BootReportThenAbsoluteGrid (1 ms)
+[----------] 1 test from StatusReporter (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid" classname="session_and_controller/StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid" time="0.0144002" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusReporter
+[ RUN      ] StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid
+[       OK ] StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid (1 ms)
+[----------] 1 test from StatusReporter (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusReporter.ThrowingClientDoesNotStopReporting" classname="session_and_controller/StatusReporter.ThrowingClientDoesNotStopReporting" time="0.0145294" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusReporter.ThrowingClientDoesNotStopReporting
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusReporter
+[ RUN      ] StatusReporter.ThrowingClientDoesNotStopReporting
+[       OK ] StatusReporter.ThrowingClientDoesNotStopReporting (1 ms)
+[----------] 1 test from StatusReporter (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusReporter.BootReportIsSentOnceAcrossSessions" classname="session_and_controller/StatusReporter.BootReportIsSentOnceAcrossSessions" time="0.0142311" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusReporter.BootReportIsSentOnceAcrossSessions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusReporter
+[ RUN      ] StatusReporter.BootReportIsSentOnceAcrossSessions
+[       OK ] StatusReporter.BootReportIsSentOnceAcrossSessions (1 ms)
+[----------] 1 test from StatusReporter (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/StatusReporter.StopInterruptsWaitAndEndsReporting" classname="session_and_controller/StatusReporter.StopInterruptsWaitAndEndsReporting" time="0.0143545" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = StatusReporter.StopInterruptsWaitAndEndsReporting
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from StatusReporter
+[ RUN      ] StatusReporter.StopInterruptsWaitAndEndsReporting
+[       OK ] StatusReporter.StopInterruptsWaitAndEndsReporting (1 ms)
+[----------] 1 test from StatusReporter (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture" classname="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture" time="0.0167028" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stages/SessionFailure
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture (9 ms)
+[----------] 1 test from Stages/SessionFailure (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (9 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder" classname="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder" time="0.0150477" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stages/SessionFailure
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder (4 ms)
+[----------] 1 test from Stages/SessionFailure (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor" classname="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor" time="0.0196555" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stages/SessionFailure
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor (11 ms)
+[----------] 1 test from Stages/SessionFailure (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (11 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage" classname="session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage" time="0.0145561" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stages/SessionFailure
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage (4 ms)
+[----------] 1 test from Stages/SessionFailure (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit" time="0.0143964" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit (1 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun" time="0.0233286" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun (10 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (10 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown" time="0.0145869" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown (3 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit" time="0.0144513" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit (2 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun" time="0.0193678" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun (12 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (12 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown" time="0.01454" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown (1 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit" time="0.0145028" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit (1 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun" time="0.0254436" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun (12 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (12 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown" time="0.0151566" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown (2 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit" time="0.0142009" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit (1 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun" time="0.0155049" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun (5 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown" time="0.0142991" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown (2 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder" classname="session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder" time="0.0168551" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder (10 ms)
+[----------] 1 test from Matrix/ControllerFaultMatrix (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (10 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_status_batch/SessionStatusBatch.ValidatesModeAndInterval" classname="session_status_batch/SessionStatusBatch.ValidatesModeAndInterval" time="0.0141651" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SessionStatusBatch.ValidatesModeAndInterval
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SessionStatusBatch
+[ RUN      ] SessionStatusBatch.ValidatesModeAndInterval
+[       OK ] SessionStatusBatch.ValidatesModeAndInterval (0 ms)
+[----------] 1 test from SessionStatusBatch (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="session_status_batch/SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain" classname="session_status_batch/SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain" time="0.0116079" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SessionStatusBatch
+[ RUN      ] SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain
+[       OK ] SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain (6 ms)
+[----------] 1 test from SessionStatusBatch (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (6 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable" classname="lsp_contracts/VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable" time="0.0137151" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/FakeVideoSource, where TypeParam = (anonymous namespace)::FakeVideoMaker
+[ RUN      ] VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable
+[       OK ] VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable (0 ms)
+[----------] 1 test from VideoSourceContract/FakeVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick" classname="lsp_contracts/VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick" time="0.0129104" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/FakeVideoSource, where TypeParam = (anonymous namespace)::FakeVideoMaker
+[ RUN      ] VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick
+[       OK ] VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick (0 ms)
+[----------] 1 test from VideoSourceContract/FakeVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks" classname="lsp_contracts/VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks" time="0.0140527" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/FakeVideoSource, where TypeParam = (anonymous namespace)::FakeVideoMaker
+[ RUN      ] VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks
+[       OK ] VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks (0 ms)
+[----------] 1 test from VideoSourceContract/FakeVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking" classname="lsp_contracts/VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking" time="0.0137951" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/FakeVideoSource, where TypeParam = (anonymous namespace)::FakeVideoMaker
+[ RUN      ] VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking
+[       OK ] VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking (0 ms)
+[----------] 1 test from VideoSourceContract/FakeVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable" classname="lsp_contracts/VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable" time="0.0136147" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource, where TypeParam = (anonymous namespace)::SyntheticVideoMaker
+[ RUN      ] VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable
+[       OK ] VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable (0 ms)
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick" classname="lsp_contracts/VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick" time="0.0135531" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource, where TypeParam = (anonymous namespace)::SyntheticVideoMaker
+[ RUN      ] VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick
+[       OK ] VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick (0 ms)
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks" classname="lsp_contracts/VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks" time="0.0139316" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource, where TypeParam = (anonymous namespace)::SyntheticVideoMaker
+[ RUN      ] VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks
+[       OK ] VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks (0 ms)
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking" classname="lsp_contracts/VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking" time="0.0130896" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource, where TypeParam = (anonymous namespace)::SyntheticVideoMaker
+[ RUN      ] VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking
+[       OK ] VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking (0 ms)
+[----------] 1 test from VideoSourceContract/SyntheticVideoSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone" classname="lsp_contracts/SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone" time="0.0127772" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SensorSourceContract/FakeSensorSource, where TypeParam = (anonymous namespace)::FakeSensorMaker
+[ RUN      ] SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+[       OK ] SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone (0 ms)
+[----------] 1 test from SensorSourceContract/FakeSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable" classname="lsp_contracts/SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable" time="0.0133537" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SensorSourceContract/FakeSensorSource, where TypeParam = (anonymous namespace)::FakeSensorMaker
+[ RUN      ] SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+[       OK ] SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable (0 ms)
+[----------] 1 test from SensorSourceContract/FakeSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone" classname="lsp_contracts/SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone" time="0.0133617" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SensorSourceContract/CsvSensorSource, where TypeParam = (anonymous namespace)::CsvSensorMaker
+[ RUN      ] SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+sensor CSV line 4: not_finite
+[       OK ] SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone (0 ms)
+[----------] 1 test from SensorSourceContract/CsvSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable" classname="lsp_contracts/SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable" time="0.0139959" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SensorSourceContract/CsvSensorSource, where TypeParam = (anonymous namespace)::CsvSensorMaker
+[ RUN      ] SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+sensor CSV line 4: not_finite
+[       OK ] SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable (0 ms)
+[----------] 1 test from SensorSourceContract/CsvSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone" classname="lsp_contracts/SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone" time="0.0134177" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SensorSourceContract/SimulatedSensorSource, where TypeParam = (anonymous namespace)::SimulatedSensorMaker
+[ RUN      ] SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+[       OK ] SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone (0 ms)
+[----------] 1 test from SensorSourceContract/SimulatedSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="lsp_contracts/SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable" classname="lsp_contracts/SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable" time="0.0131166" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SensorSourceContract/SimulatedSensorSource, where TypeParam = (anonymous namespace)::SimulatedSensorMaker
+[ RUN      ] SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+[       OK ] SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable (0 ms)
+[----------] 1 test from SensorSourceContract/SimulatedSensorSource (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="gmock_interactions/GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish" classname="gmock_interactions/GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish" time="0.0712794" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GMockSessionInteraction
+[ RUN      ] GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish
+[       OK ] GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish (69 ms)
+[----------] 1 test from GMockSessionInteraction (69 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (69 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="gmock_interactions/GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures" classname="gmock_interactions/GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures" time="0.014199" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GMockStatusReporterInteraction
+[ RUN      ] GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures
+[       OK ] GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures (1 ms)
+[----------] 1 test from GMockStatusReporterInteraction (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="gmock_interactions/GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce" classname="gmock_interactions/GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce" time="0.0142277" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GMockControllerInteraction
+[ RUN      ] GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce
+[       OK ] GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce (1 ms)
+[----------] 1 test from GMockControllerInteraction (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows" classname="gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows" time="0.0154749" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stages/GMockSessionFailure
+[ RUN      ] Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows
+[       OK ] Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows (4 ms)
+[----------] 1 test from Stages/GMockSessionFailure (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows" classname="gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows" time="0.0153657" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Stages/GMockSessionFailure
+[ RUN      ] Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows
+[       OK ] Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows (9 ms)
+[----------] 1 test from Stages/GMockSessionFailure (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (9 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="frame_payload_and_pool_bench/FramePayload.LeaseOrLastHardwareOwner" classname="frame_payload_and_pool_bench/FramePayload.LeaseOrLastHardwareOwner" time="0.0160211" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FramePayload.LeaseOrLastHardwareOwner
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FramePayload
+[ RUN      ] FramePayload.LeaseOrLastHardwareOwner
+[       OK ] FramePayload.LeaseOrLastHardwareOwner (0 ms)
+[----------] 1 test from FramePayload (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="frame_payload_and_pool_bench/FramePayload.QueueDrainAndAbort" classname="frame_payload_and_pool_bench/FramePayload.QueueDrainAndAbort" time="0.0152247" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FramePayload.QueueDrainAndAbort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FramePayload
+[ RUN      ] FramePayload.QueueDrainAndAbort
+[       OK ] FramePayload.QueueDrainAndAbort (0 ms)
+[----------] 1 test from FramePayload (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="frame_payload_and_pool_bench/FramePayload.FanoutDrainAndAbort" classname="frame_payload_and_pool_bench/FramePayload.FanoutDrainAndAbort" time="0.0170583" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FramePayload.FanoutDrainAndAbort
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FramePayload
+[ RUN      ] FramePayload.FanoutDrainAndAbort
+[       OK ] FramePayload.FanoutDrainAndAbort (0 ms)
+[----------] 1 test from FramePayload (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="frame_payload_and_pool_bench/FramePayload.DmaBufDescriptorLifetime" classname="frame_payload_and_pool_bench/FramePayload.DmaBufDescriptorLifetime" time="0.0160751" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FramePayload.DmaBufDescriptorLifetime
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FramePayload
+[ RUN      ] FramePayload.DmaBufDescriptorLifetime
+[       OK ] FramePayload.DmaBufDescriptorLifetime (0 ms)
+[----------] 1 test from FramePayload (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="frame_payload_and_pool_bench/FramePayload.ChannelBounds" classname="frame_payload_and_pool_bench/FramePayload.ChannelBounds" time="0.0161446" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = FramePayload.ChannelBounds
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FramePayload
+[ RUN      ] FramePayload.ChannelBounds
+[       OK ] FramePayload.ChannelBounds (0 ms)
+[----------] 1 test from FramePayload (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="frame_payload_and_pool_bench/BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420" classname="frame_payload_and_pool_bench/BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420" time="0.0154053" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from BufferPoolBench
+[ RUN      ] BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420
+[       OK ] BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420 (10 ms)
+[----------] 1 test from BufferPoolBench (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (10 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+</testsuite>

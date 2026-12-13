@@ -1,0 +1,4 @@
+Invalid recorder configuration or arguments. See --help.
+Invalid recorder configuration or arguments. See --help.
+Invalid recorder configuration or arguments. See --help.
+Invalid recorder configuration or arguments. See --help.

@@ -1,0 +1,24 @@
+verify_run: PASS (<data>/smoke/20261213T142807Z-933/runs/st04/run_1797172092820981-1797172092832659566-1)
+  PASS  accounting
+  PASS  annexb
+  PASS  barcode
+  PASS  barcode_crc
+  PASS  barcode_unreadable
+  PASS  ffprobe
+  PASS  files
+  PASS  frames_index
+  PASS  frames_sets
+  SKIP  ground_truth (no --ground-truth given)
+  PASS  layout
+  PASS  manifest
+  PASS  run_consistency
+  PASS  segment_mapping
+  PASS  sensor_join
+  PASS  sensors
+  PASS  sets_schema
+  PASS  soft_fps_ratio
+  PASS  soft_sync_rate
+  PASS  strict_decode
+  PASS  sync_recompute
+  PASS  zero_frames
+  totals: expected 150 accepted 150 written 150 dropped {'timeout': 0, 'missing': 0, 'offset': 0, 'overload': 0} rate 1.0000 barcode {'frames': 450, 'ok': 450, 'crc_error': 0, 'unreadable': 0, 'mismatch': 0}

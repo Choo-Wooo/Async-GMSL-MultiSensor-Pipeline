@@ -1,0 +1,8 @@
+sensor CSV line 12: non_numeric
+sensor CSV line 13: missing_column
+sensor CSV line 14: empty_fields
+sensor CSV line 15: not_finite
+sensor CSV line 16: extra_column
+sensor CSV line 17: negative_timestamp
+sensor CSV line 18: humidity_out_of_range
+sensor CSV line 19: timestamp_regression

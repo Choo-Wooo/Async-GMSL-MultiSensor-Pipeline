@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T06:06:06Z",
+  "generated_at": "2026-12-13T14:55:52Z",
   "git": {
-    "commit": "8d31dd45c059",
+    "commit": "f5468e13d099",
     "branch": "main",
-    "dirty": true
+    "dirty": false
   },
   "host": "Linux 6.18.58.1-microsoft-standard-WSL2 · x86_64 · Python 3.10.12",
   "environment": {
@@ -17,26 +17,26 @@
     "release": {
       "label": "Release",
       "files": [
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_cuda_nvenc.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_ffmpeg.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_gstreamer.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_media.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_integration_net.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_frame_payload_and_pool_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_recording_policy.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_session_status_batch.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_spsc_and_batch_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.tp301V/release/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_cuda_nvenc.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_ffmpeg.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_gstreamer.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_media.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_integration_net.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_frame_payload_and_pool_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_recording_policy.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_session_status_batch.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_spsc_and_batch_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/release/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_bench",
@@ -60,39 +60,39 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 45091.0,
+      "wall_time_ms": 45461.0,
       "totals": {
         "total": 243,
         "passed": 242,
         "failed": 0,
         "skipped": 1,
         "disabled": 0,
-        "time_ms": 45028.0
+        "time_ms": 45395.0
       }
     },
     "asan": {
       "label": "ASan+UBSan",
       "files": [
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_cuda_nvenc.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_ffmpeg.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_gstreamer.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_media.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_integration_net.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_frame_payload_and_pool_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_recording_policy.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_session_status_batch.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_spsc_and_batch_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.tp301V/asan-ubsan/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_cuda_nvenc.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_ffmpeg.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_gstreamer.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_media.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_integration_net.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_frame_payload_and_pool_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_recording_policy.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_session_status_batch.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_spsc_and_batch_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/asan-ubsan/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_bench",
@@ -116,33 +116,33 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 40327.0,
+      "wall_time_ms": 40543.0,
       "totals": {
         "total": 243,
         "passed": 237,
         "failed": 0,
         "skipped": 6,
         "disabled": 0,
-        "time_ms": 40233.0
+        "time_ms": 40456.0
       }
     },
     "tsan": {
       "label": "Clang TSan",
       "files": [
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_integration_core.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_bounded_queue.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_buffer_pool.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_encode_fanout.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_frame_payload_and_pool_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_gmock_interactions.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_lsp_contracts.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_recording_policy.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_segment_writer_and_sensors.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_session_and_controller.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_session_status_batch.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_spsc_and_batch_bench.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_sync_and_assembler.json",
-        "/tmp/sv-gtest-docs.tp301V/tsan/json/sv_unit_time_and_clock.json"
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_integration_core.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_bounded_queue.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_buffer_pool.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_encode_fanout.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_frame_payload_and_pool_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_gmock_interactions.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_lsp_contracts.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_recording_policy.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_segment_writer_and_sensors.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_session_and_controller.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_session_status_batch.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_spsc_and_batch_bench.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_sync_and_assembler.json",
+        "/tmp/sv-gtest-docs.6ZiWqo/tsan/json/sv_unit_time_and_clock.json"
       ],
       "binaries": [
         "sv_integration_core",
@@ -160,14 +160,14 @@
         "sv_unit_sync_and_assembler",
         "sv_unit_time_and_clock"
       ],
-      "wall_time_ms": 31033.0,
+      "wall_time_ms": 31224.0,
       "totals": {
         "total": 195,
         "passed": 195,
         "failed": 0,
         "skipped": 0,
         "disabled": 0,
-        "time_ms": 30964.0
+        "time_ms": 31155.0
       }
     }
   },
@@ -1095,7 +1095,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 8.0,
           "failures": []
         }
       }
@@ -1124,12 +1124,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 39.0,
+          "time_ms": 35.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 71.0,
+          "time_ms": 72.0,
           "failures": []
         }
       }
@@ -1153,7 +1153,7 @@
       ],
       "inv": [],
       "metrics": {
-        "events_ms": "0.722214"
+        "events_ms": "0.815197"
       },
       "runs": {
         "release": {
@@ -1163,7 +1163,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 63.0,
+          "time_ms": 38.0,
           "failures": []
         }
       }
@@ -1231,12 +1231,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2216.0,
+          "time_ms": 2220.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2226.0,
+          "time_ms": 2225.0,
           "failures": []
         }
       }
@@ -1263,7 +1263,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 14.0,
           "failures": []
         },
         "asan": {
@@ -1337,12 +1337,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "tsan": {
@@ -1494,22 +1494,22 @@
         "expected_sets": "150",
         "accepted_sets": "148",
         "dropped_missing": "2",
-        "max_offset_ms": "0.182543"
+        "max_offset_ms": "0.149956"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6244.0,
+          "time_ms": 6240.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6257.0,
+          "time_ms": 6268.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6264.0,
+          "time_ms": 6269.0,
           "failures": []
         }
       }
@@ -1545,22 +1545,22 @@
         "expected_sets": "150",
         "accepted_sets": "148",
         "dropped_missing": "2",
-        "max_offset_ms": "0.179722"
+        "max_offset_ms": "0.202556"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6245.0,
+          "time_ms": 6250.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6260.0,
+          "time_ms": 6282.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6274.0,
+          "time_ms": 6280.0,
           "failures": []
         }
       }
@@ -1593,23 +1593,23 @@
       "metrics": {
         "dropped_offset": "50",
         "accepted_sets": "100",
-        "max_offset_ms": "9.55746",
-        "p99_offset_ms": "9.5159"
+        "max_offset_ms": "10.6948",
+        "p99_offset_ms": "10.6753"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 6244.0,
+          "time_ms": 6246.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6250.0,
+          "time_ms": 6259.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6257.0,
+          "time_ms": 6259.0,
           "failures": []
         }
       }
@@ -1639,19 +1639,19 @@
         "INV-6"
       ],
       "metrics": {
-        "sink_stalls": "39",
-        "accepted_sets": "69",
-        "dropped_overload": "31"
+        "sink_stalls": "36",
+        "accepted_sets": "70",
+        "dropped_overload": "30"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4243.0,
+          "time_ms": 4239.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4254.0,
+          "time_ms": 4257.0,
           "failures": []
         },
         "tsan": {
@@ -1691,17 +1691,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3492.0,
+          "time_ms": 3483.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3481.0,
+          "time_ms": 3498.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 3484.0,
+          "time_ms": 3510.0,
           "failures": []
         }
       }
@@ -1732,12 +1732,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 2757.0,
+          "time_ms": 2823.0,
           "failures": []
         },
         "asan": {
           "status": "SKIP",
-          "time_ms": 103.0,
+          "time_ms": 114.0,
           "failures": []
         }
       }
@@ -1769,7 +1769,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 237.0,
+          "time_ms": 248.0,
           "failures": []
         },
         "asan": {
@@ -1806,7 +1806,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 212.0,
+          "time_ms": 232.0,
           "failures": []
         },
         "asan": {
@@ -1842,7 +1842,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 287.0,
+          "time_ms": 290.0,
           "failures": []
         },
         "asan": {
@@ -1881,12 +1881,12 @@
         "dropped_timeout": "0",
         "dropped_overload": "0",
         "dropped_offset": "0",
-        "max_offset_ms": "0.207009"
+        "max_offset_ms": "0.228145"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3626.0,
+          "time_ms": 3668.0,
           "failures": []
         },
         "asan": {
@@ -1954,12 +1954,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 15.0,
           "failures": []
         }
       }
@@ -1985,17 +1985,17 @@
         "INV-1"
       ],
       "metrics": {
-        "max_wrap_ms": "0.912431"
+        "max_wrap_ms": "0.74336"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 115.0,
+          "time_ms": 61.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 79.0,
+          "time_ms": 74.0,
           "failures": []
         }
       }
@@ -2024,12 +2024,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 57.0,
+          "time_ms": 64.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 79.0,
+          "time_ms": 69.0,
           "failures": []
         }
       }
@@ -2063,12 +2063,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1086.0,
+          "time_ms": 1124.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1736.0,
+          "time_ms": 1737.0,
           "failures": []
         }
       }
@@ -2134,12 +2134,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1478.0,
+          "time_ms": 1474.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1519.0,
+          "time_ms": 1522.0,
           "failures": []
         }
       }
@@ -2166,12 +2166,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 15.0,
+          "time_ms": 18.0,
           "failures": []
         }
       }
@@ -2203,7 +2203,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 16.0,
+          "time_ms": 18.0,
           "failures": []
         }
       }
@@ -2230,12 +2230,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 15.0,
           "failures": []
         }
       }
@@ -2267,7 +2267,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 31.0,
+          "time_ms": 21.0,
           "failures": []
         }
       }
@@ -2294,12 +2294,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         }
       }
@@ -2325,12 +2325,12 @@
         "INV-6"
       ],
       "metrics": {
-        "max_wrap_ms": "0.658223"
+        "max_wrap_ms": "0.851555"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
@@ -2368,12 +2368,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 16.0,
+          "time_ms": 15.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 27.0,
           "failures": []
         }
       }
@@ -2406,12 +2406,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 128.0,
+          "time_ms": 130.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 212.0,
+          "time_ms": 211.0,
           "failures": []
         }
       }
@@ -2507,12 +2507,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 32.0,
+          "time_ms": 33.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 34.0,
+          "time_ms": 35.0,
           "failures": []
         }
       }
@@ -2540,12 +2540,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 34.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 34.0,
+          "time_ms": 35.0,
           "failures": []
         }
       }
@@ -2575,12 +2575,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 192.0,
+          "time_ms": 199.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 194.0,
+          "time_ms": 197.0,
           "failures": []
         }
       }
@@ -2607,12 +2607,12 @@
         "INV-6"
       ],
       "metrics": {
-        "grabber_shutdown_ms": "0.107739"
+        "grabber_shutdown_ms": "0.197762"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 52.0,
+          "time_ms": 54.0,
           "failures": []
         },
         "asan": {
@@ -2649,7 +2649,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 30.0,
+          "time_ms": 35.0,
           "failures": []
         }
       }
@@ -2681,7 +2681,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 16.0,
+          "time_ms": 21.0,
           "failures": []
         }
       }
@@ -2708,17 +2708,17 @@
       ],
       "metrics": {
         "epochs_verified": "6",
-        "max_wrap_ms": "0.425555"
+        "max_wrap_ms": "0.410355"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 27.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 45.0,
+          "time_ms": 49.0,
           "failures": []
         }
       }
@@ -2750,12 +2750,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 164.0,
+          "time_ms": 163.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 271.0,
+          "time_ms": 273.0,
           "failures": []
         }
       }
@@ -2791,17 +2791,17 @@
         "expected_sets": "30",
         "accepted_sets": "30",
         "sensor_rows": "12",
-        "max_offset_ms": "0.207885"
+        "max_offset_ms": "0.179741"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1468.0,
+          "time_ms": 1467.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1508.0,
+          "time_ms": 1507.0,
           "failures": []
         }
       }
@@ -2837,7 +2837,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         }
       }
@@ -2939,7 +2939,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -3095,7 +3095,7 @@
         "INV-6"
       ],
       "metrics": {
-        "refused_post_ms": "0.190182"
+        "refused_post_ms": "0.244634"
       },
       "runs": {
         "release": {
@@ -3181,7 +3181,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1446.0,
+          "time_ms": 1448.0,
           "failures": []
         }
       }
@@ -3475,17 +3475,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 270.0,
+          "time_ms": 289.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 314.0,
+          "time_ms": 336.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 324.0,
+          "time_ms": 330.0,
           "failures": []
         }
       }
@@ -3514,17 +3514,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 84.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 84.0,
           "failures": []
         }
       }
@@ -3553,7 +3553,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 86.0,
           "failures": []
         },
         "asan": {
@@ -3563,7 +3563,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 84.0,
+          "time_ms": 87.0,
           "failures": []
         }
       }
@@ -3592,17 +3592,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 85.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 84.0,
+          "time_ms": 86.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 85.0,
+          "time_ms": 87.0,
           "failures": []
         }
       }
@@ -3631,17 +3631,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 85.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 84.0,
+          "time_ms": 86.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 84.0,
+          "time_ms": 86.0,
           "failures": []
         }
       }
@@ -3670,17 +3670,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 21.0,
+          "time_ms": 22.0,
           "failures": []
         }
       }
@@ -3719,7 +3719,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 22.0,
           "failures": []
         }
       }
@@ -3748,17 +3748,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 21.0,
+          "time_ms": 22.0,
           "failures": []
         }
       }
@@ -3787,17 +3787,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 20.0,
+          "time_ms": 21.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 21.0,
+          "time_ms": 22.0,
           "failures": []
         }
       }
@@ -4058,12 +4058,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 15.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 53.0,
+          "time_ms": 56.0,
           "failures": []
         }
       }
@@ -4290,7 +4290,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 80.0,
+          "time_ms": 81.0,
           "failures": []
         },
         "asan": {
@@ -4300,7 +4300,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 83.0,
+          "time_ms": 84.0,
           "failures": []
         }
       }
@@ -4330,17 +4330,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 81.0,
+          "time_ms": 85.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 84.0,
+          "time_ms": 85.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 84.0,
+          "time_ms": 87.0,
           "failures": []
         }
       }
@@ -4538,7 +4538,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         }
       }
@@ -4648,7 +4648,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
@@ -4867,28 +4867,28 @@
       ],
       "inv": [],
       "metrics": {
-        "pool_total_ms": "0.605704",
-        "dyn_total_ms": "6.495568",
-        "pool_p99_us": "6.133",
-        "dyn_p99_us": "945.009",
+        "pool_total_ms": "0.845087",
+        "dyn_total_ms": "7.065163",
+        "pool_p99_us": "53.117",
+        "dyn_p99_us": "1030.862",
         "pool_minflt": "0",
         "dyn_minflt": "1519",
-        "speedup_x": "10.7239972"
+        "speedup_x": "8.36027888253"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 332.0,
+          "time_ms": 283.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 679.0,
+          "time_ms": 655.0,
           "failures": []
         }
       }
@@ -4922,17 +4922,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 68.0,
+          "time_ms": 73.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 76.0,
+          "time_ms": 79.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 76.0,
+          "time_ms": 79.0,
           "failures": []
         }
       }
@@ -4968,7 +4968,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "tsan": {
@@ -5050,7 +5050,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "tsan": {
@@ -5085,12 +5085,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "tsan": {
@@ -5645,7 +5645,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         },
         "tsan": {
@@ -5884,12 +5884,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 30.0,
+          "time_ms": 31.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 34.0,
+          "time_ms": 33.0,
           "failures": []
         }
       }
@@ -5918,17 +5918,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 29.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 29.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 25.0,
+          "time_ms": 29.0,
           "failures": []
         }
       }
@@ -5962,7 +5962,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 22.0,
+          "time_ms": 23.0,
           "failures": []
         },
         "tsan": {
@@ -6002,12 +6002,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -6037,17 +6037,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 27.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 25.0,
+          "time_ms": 31.0,
           "failures": []
         }
       }
@@ -6077,7 +6077,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "asan": {
@@ -6087,7 +6087,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -6122,12 +6122,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -6156,12 +6156,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 45.0,
+          "time_ms": 47.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 46.0,
+          "time_ms": 44.0,
           "failures": []
         },
         "tsan": {
@@ -6200,12 +6200,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 25.0,
+          "time_ms": 24.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 30.0,
+          "time_ms": 25.0,
           "failures": []
         }
       }
@@ -6235,17 +6235,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 59.0,
+          "time_ms": 61.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 58.0,
+          "time_ms": 60.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 68.0,
+          "time_ms": 63.0,
           "failures": []
         }
       }
@@ -6274,7 +6274,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 25.0,
+          "time_ms": 26.0,
           "failures": []
         },
         "asan": {
@@ -6284,7 +6284,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 27.0,
+          "time_ms": 26.0,
           "failures": []
         }
       }
@@ -6319,7 +6319,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "tsan": {
@@ -6578,7 +6578,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 24.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "asan": {
@@ -6588,7 +6588,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 28.0,
           "failures": []
         }
       }
@@ -6623,12 +6623,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 27.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 28.0,
+          "time_ms": 27.0,
           "failures": []
         }
       }
@@ -6663,12 +6663,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 24.0,
+          "time_ms": 25.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 27.0,
           "failures": []
         }
       }
@@ -6698,17 +6698,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 40.0,
+          "time_ms": 43.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 42.0,
+          "time_ms": 44.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 43.0,
+          "time_ms": 45.0,
           "failures": []
         }
       }
@@ -6822,7 +6822,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 0.0,
           "failures": []
         }
       }
@@ -6854,7 +6854,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 29.0,
+          "time_ms": 31.0,
           "failures": []
         },
         "asan": {
@@ -6864,7 +6864,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 35.0,
+          "time_ms": 36.0,
           "failures": []
         }
       }
@@ -6893,17 +6893,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 33.0,
+          "time_ms": 36.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 37.0,
+          "time_ms": 38.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 38.0,
+          "time_ms": 39.0,
           "failures": []
         }
       }
@@ -6975,12 +6975,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 7.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "tsan": {
@@ -7017,7 +7017,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "tsan": {
@@ -7051,12 +7051,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "tsan": {
@@ -7088,7 +7088,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 14.0,
+          "time_ms": 16.0,
           "failures": []
         },
         "asan": {
@@ -7125,12 +7125,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 23.0,
+          "time_ms": 27.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 26.0,
+          "time_ms": 28.0,
           "failures": []
         },
         "tsan": {
@@ -7165,17 +7165,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 14.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 14.0,
           "failures": []
         }
       }
@@ -7366,7 +7366,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         }
       }
@@ -7398,7 +7398,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "tsan": {
@@ -7431,12 +7431,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 11.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 51.0,
+          "time_ms": 56.0,
           "failures": []
         },
         "tsan": {
@@ -7471,17 +7471,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 60.0,
+          "time_ms": 70.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 247.0,
+          "time_ms": 263.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 267.0,
+          "time_ms": 276.0,
           "failures": []
         }
       }
@@ -7594,7 +7594,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 0.0,
+          "time_ms": 1.0,
           "failures": []
         }
       }
@@ -7701,17 +7701,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 9.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         }
       }
@@ -7741,7 +7741,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "asan": {
@@ -7781,12 +7781,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 11.0,
+          "time_ms": 12.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "tsan": {
@@ -7831,7 +7831,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -7903,12 +7903,12 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "tsan": {
@@ -7944,17 +7944,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -7990,7 +7990,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 3.0,
           "failures": []
         },
         "tsan": {
@@ -8026,7 +8026,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 9.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "asan": {
@@ -8036,7 +8036,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 14.0,
           "failures": []
         }
       }
@@ -8154,7 +8154,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 15.0,
+          "time_ms": 16.0,
           "failures": []
         },
         "tsan": {
@@ -8200,7 +8200,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 5.0,
+          "time_ms": 6.0,
           "failures": []
         }
       }
@@ -8272,17 +8272,17 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 4.0,
+          "time_ms": 5.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 8.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 7.0,
+          "time_ms": 8.0,
           "failures": []
         }
       }
@@ -8323,7 +8323,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 6.0,
+          "time_ms": 5.0,
           "failures": []
         }
       }
@@ -8359,12 +8359,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 12.0,
+          "time_ms": 13.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 13.0,
+          "time_ms": 14.0,
           "failures": []
         }
       }
@@ -8444,7 +8444,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         }
       }
@@ -8483,7 +8483,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 2.0,
+          "time_ms": 0.0,
           "failures": []
         }
       }
@@ -8559,12 +8559,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 8.0,
+          "time_ms": 10.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 31.0,
+          "time_ms": 33.0,
           "failures": []
         }
       }
@@ -8675,7 +8675,7 @@
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 40.0,
+          "time_ms": 41.0,
           "failures": []
         },
         "asan": {
@@ -8685,7 +8685,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 42.0,
+          "time_ms": 43.0,
           "failures": []
         }
       }
@@ -8721,12 +8721,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 1.0,
+          "time_ms": 2.0,
           "failures": []
         }
       }
@@ -8752,31 +8752,31 @@
         "INV-1"
       ],
       "metrics": {
-        "mutex_p50_us": "274.239",
-        "mutex_p99_us": "421.724",
-        "mutex_p999_us": "483.383",
-        "mutex_max_us": "526.964",
-        "mutex_throughput_sets_per_s": "3471.36643999",
-        "spsc_p50_us": "270.531",
-        "spsc_p99_us": "373.711",
-        "spsc_p999_us": "522.18",
-        "spsc_max_us": "586.54",
-        "spsc_throughput_sets_per_s": "3782.97734605"
+        "mutex_p50_us": "294.517",
+        "mutex_p99_us": "526.939",
+        "mutex_p999_us": "577.705",
+        "mutex_max_us": "615.84",
+        "mutex_throughput_sets_per_s": "3129.95779446",
+        "spsc_p50_us": "290.986",
+        "spsc_p99_us": "520.168",
+        "spsc_p999_us": "727.535",
+        "spsc_max_us": "994.109",
+        "spsc_throughput_sets_per_s": "3375.78786606"
       },
       "runs": {
         "release": {
           "status": "PASS",
-          "time_ms": 1107.0,
+          "time_ms": 1235.0,
           "failures": []
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 1284.0,
+          "time_ms": 1406.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 1317.0,
+          "time_ms": 1427.0,
           "failures": []
         }
       }
@@ -8800,11 +8800,11 @@
       ],
       "inv": [],
       "metrics": {
-        "per_frame_lock_us": "1863.347",
-        "batched_atomic_us": "335.54",
+        "per_frame_lock_us": "1524.14",
+        "batched_atomic_us": "384.235",
         "board_lock_count_before": "32000",
         "board_lock_count_after": "667",
-        "speedup_x": "5.55327829767"
+        "speedup_x": "3.9666870535"
       },
       "runs": {
         "release": {
@@ -8814,12 +8814,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 35.0,
+          "time_ms": 38.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 90.0,
+          "time_ms": 95.0,
           "failures": []
         }
       }
@@ -9697,12 +9697,12 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 47.0,
+          "time_ms": 57.0,
           "failures": []
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 95.0,
+          "time_ms": 104.0,
           "failures": []
         }
       }
@@ -9737,7 +9737,7 @@
         },
         "asan": {
           "status": "PASS",
-          "time_ms": 3.0,
+          "time_ms": 4.0,
           "failures": []
         },
         "tsan": {
@@ -9932,7 +9932,7 @@
         },
         "tsan": {
           "status": "PASS",
-          "time_ms": 10.0,
+          "time_ms": 11.0,
           "failures": []
         }
       }

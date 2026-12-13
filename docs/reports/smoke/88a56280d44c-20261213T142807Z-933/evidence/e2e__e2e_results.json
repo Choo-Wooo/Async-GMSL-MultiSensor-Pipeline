@@ -1,0 +1,423 @@
+{
+  "schema": "sv-e2e-timeline/1",
+  "project": "sv-smoke-933",
+  "duration_s": 137.209,
+  "budget_s": 190.0,
+  "cases": [
+    {
+      "id": "ST-01",
+      "sub": "ST-01.e2e-env",
+      "name": "isolated compose project",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 8.438,
+      "message": "project=sv-smoke-933 api=127.0.0.1:59807 broker=127.0.0.1:51615 mqtt-client=host",
+      "evidence": []
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.empty-404",
+      "name": "first GET /status on empty volume",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.002,
+      "message": "HTTP 404",
+      "evidence": []
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.openapi",
+      "name": "OpenAPI diff",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.015,
+      "message": "normalized diff = 0",
+      "evidence": []
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.boot-h0",
+      "name": "boot online + H0 (idle)",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.208,
+      "message": "availability online=yes; H0 after 0.21s boot_seq=1797172138093044 state='idle'",
+      "evidence": []
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.schema",
+      "name": "GET /status schema",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.0,
+      "message": "H0 body validates against served schema",
+      "evidence": []
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.start-202",
+      "name": "start(A) accepted and applied",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.213,
+      "message": "HTTP 202, command_id echoed=True, running=yes run_id=1797172138093044-1797172138260146632-1",
+      "evidence": []
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.conflict-409",
+      "name": "same command_id, different body",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.002,
+      "message": "HTTP 409",
+      "evidence": []
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.malformed-422",
+      "name": "malformed control",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.004,
+      "message": "HTTP [422, 422, 422]",
+      "evidence": []
+    },
+    {
+      "id": "ST-14",
+      "sub": "ST-14.h1",
+      "name": "H1 at absolute 25 s period (H0 once per boot)",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 24.802,
+      "message": "H0->H1 25.02s (window 20..30 s)",
+      "evidence": []
+    },
+    {
+      "id": "ST-10",
+      "sub": "ST-10.saved-files",
+      "name": "saved_files after H1 (D=2 s)",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 0.0,
+      "message": "50 entries, total_files=72, .part entries=0",
+      "evidence": []
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.a-h2-fail",
+      "name": "H2 real HTTP failure observed",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 25.156,
+      "message": "MQTT counter 0->1",
+      "evidence": []
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.a-isolation",
+      "name": "recording continues during API outage",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 25.157,
+      "message": "written_sets 600->1200, committed segments 12->24",
+      "evidence": []
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.a-h3-recover",
+      "name": "H3 real HTTP 200 + last_http_at moved",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 24.826,
+      "message": "H3 at +75.00s, T_recover=23.68s, stale=False",
+      "evidence": []
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.b-broker",
+      "name": "broker restart: 503 -> resubscribe -> stop(B) applied",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 5.976,
+      "message": "503 during outage=yes, collector online again=yes, stop(B) 202=yes, idle=yes, T_recover=4.10s",
+      "evidence": []
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.redelivery",
+      "name": "start(A)->stop(B)->start(A) redelivered stays idle",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 6.522,
+      "message": "raw MQTT redelivery=sent, API re-POST HTTP 202; 2 status messages, all 'idle'",
+      "evidence": []
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.target-boot-seq",
+      "name": "mismatched target_boot_seq not applied by collector",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 6.564,
+      "message": "HTTP 202; 2 status messages, all 'idle'",
+      "evidence": []
+    },
+    {
+      "id": "ST-11",
+      "sub": "ST-11.restart3",
+      "name": "3 restarts: distinct run_id, earlier runs immutable",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 8.078,
+      "message": "run_ids=['1797172138093044-1797172138260146632-1', '1797172138093044-1797172226342447689-2', '1797172138093044-1797172229044003464-3', '1797172138093044-1797172231717089697-4']",
+      "evidence": []
+    },
+    {
+      "id": "ST-16",
+      "sub": "ST-16.sigterm",
+      "name": "SIGTERM while running: exit 0, last segment committed",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 2.502,
+      "message": "exit 0 in 0.06s (WARN >2 s), offline published=yes",
+      "evidence": []
+    },
+    {
+      "id": "ST-12",
+      "sub": "ST-12.verify-runs",
+      "name": "verify_run.py hard checks on every run",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 11.989,
+      "message": "5/5 PASS",
+      "evidence": [
+        "verify_run_1797172138093044-1797172138260146632-1.json",
+        "verify_run_1797172138093044-1797172226342447689-2.json",
+        "verify_run_1797172138093044-1797172229044003464-3.json",
+        "verify_run_1797172138093044-1797172231717089697-4.json",
+        "verify_run_1797172138093044-1797172234420774055-5.json"
+      ]
+    },
+    {
+      "id": "ST-15",
+      "sub": "ST-15.lwt-retain",
+      "name": "LWT retained",
+      "status": "PASS",
+      "required": false,
+      "duration_s": 2.71,
+      "message": "fresh subscriber received retained 'offline' LWT",
+      "evidence": []
+    },
+    {
+      "id": "ST-15",
+      "sub": "ST-15.sigkill",
+      "name": "SIGKILL -> LWT offline -> reboot incomplete_segments, no replay",
+      "status": "PASS",
+      "required": true,
+      "duration_s": 9.652,
+      "message": "LWT offline ok, 1 .part kept & counted, offline start (HTTP 202) not replayed, reboot in 6.9s",
+      "evidence": []
+    }
+  ],
+  "events": [
+    {
+      "t_s": 8.439,
+      "event": "compose_ready",
+      "detail": "sv-smoke-933",
+      "value": "api:59807,broker:51615"
+    },
+    {
+      "t_s": 8.459,
+      "event": "collector_boot",
+      "detail": "main",
+      "value": 6251
+    },
+    {
+      "t_s": 8.666,
+      "event": "H0",
+      "detail": "http",
+      "value": "2026-12-13T14:28:58.106435Z"
+    },
+    {
+      "t_s": 8.676,
+      "event": "control_post",
+      "detail": "e2e-A:start",
+      "value": 202
+    },
+    {
+      "t_s": 8.879,
+      "event": "run_started",
+      "detail": "1797172138093044-1797172138260146632-1",
+      "value": "e2e-A"
+    },
+    {
+      "t_s": 33.686,
+      "event": "H1",
+      "detail": "http",
+      "value": "2026-12-13T14:29:21.459744Z"
+    },
+    {
+      "t_s": 33.687,
+      "event": "outage_start",
+      "detail": "api",
+      "value": ""
+    },
+    {
+      "t_s": 59.991,
+      "event": "service_ready",
+      "detail": "api",
+      "value": ""
+    },
+    {
+      "t_s": 83.669,
+      "event": "function_confirmed",
+      "detail": "api",
+      "value": 23.678
+    },
+    {
+      "t_s": 83.669,
+      "event": "outage_start",
+      "detail": "broker",
+      "value": ""
+    },
+    {
+      "t_s": 85.371,
+      "event": "service_ready",
+      "detail": "broker",
+      "value": ""
+    },
+    {
+      "t_s": 89.467,
+      "event": "function_confirmed",
+      "detail": "broker",
+      "value": 4.096
+    },
+    {
+      "t_s": 102.762,
+      "event": "control_post",
+      "detail": "e2e-R1-start:start",
+      "value": 202
+    },
+    {
+      "t_s": 102.977,
+      "event": "run_started",
+      "detail": "1797172138093044-1797172226342447689-2",
+      "value": "e2e-R1-start"
+    },
+    {
+      "t_s": 105.251,
+      "event": "control_post",
+      "detail": "e2e-R1-stop:stop",
+      "value": 202
+    },
+    {
+      "t_s": 105.465,
+      "event": "control_post",
+      "detail": "e2e-R2-start:start",
+      "value": 202
+    },
+    {
+      "t_s": 105.666,
+      "event": "run_started",
+      "detail": "1797172138093044-1797172229044003464-3",
+      "value": "e2e-R2-start"
+    },
+    {
+      "t_s": 107.922,
+      "event": "control_post",
+      "detail": "e2e-R2-stop:stop",
+      "value": 202
+    },
+    {
+      "t_s": 108.137,
+      "event": "control_post",
+      "detail": "e2e-R3-start:start",
+      "value": 202
+    },
+    {
+      "t_s": 108.351,
+      "event": "run_started",
+      "detail": "1797172138093044-1797172231717089697-4",
+      "value": "e2e-R3-start"
+    },
+    {
+      "t_s": 110.596,
+      "event": "control_post",
+      "detail": "e2e-R3-stop:stop",
+      "value": 202
+    },
+    {
+      "t_s": 110.84,
+      "event": "control_post",
+      "detail": "e2e-T-start:start",
+      "value": 202
+    },
+    {
+      "t_s": 113.333,
+      "event": "sigterm_exit",
+      "detail": "1797172138093044-1797172234420774055-5",
+      "value": 0.065
+    },
+    {
+      "t_s": 125.539,
+      "event": "control_post",
+      "detail": "e2e-K-start:start",
+      "value": 202
+    },
+    {
+      "t_s": 127.972,
+      "event": "sigkill",
+      "detail": "1797172246831168-1797172246986773511-1",
+      "value": ""
+    },
+    {
+      "t_s": 128.041,
+      "event": "control_post",
+      "detail": "e2e-K-offline-start:start",
+      "value": 202
+    },
+    {
+      "t_s": 134.977,
+      "event": "sigterm_exit",
+      "detail": "reboot",
+      "value": 0.033
+    }
+  ],
+  "runs": [
+    {
+      "run_dir": "run_1797172138093044-1797172138260146632-1",
+      "verify_rc": 0,
+      "json": "verify_run_1797172138093044-1797172138260146632-1.json"
+    },
+    {
+      "run_dir": "run_1797172138093044-1797172226342447689-2",
+      "verify_rc": 0,
+      "json": "verify_run_1797172138093044-1797172226342447689-2.json"
+    },
+    {
+      "run_dir": "run_1797172138093044-1797172229044003464-3",
+      "verify_rc": 0,
+      "json": "verify_run_1797172138093044-1797172229044003464-3.json"
+    },
+    {
+      "run_dir": "run_1797172138093044-1797172231717089697-4",
+      "verify_rc": 0,
+      "json": "verify_run_1797172138093044-1797172231717089697-4.json"
+    },
+    {
+      "run_dir": "run_1797172138093044-1797172234420774055-5",
+      "verify_rc": 0,
+      "json": "verify_run_1797172138093044-1797172234420774055-5.json"
+    }
+  ],
+  "run_ids": [
+    "1797172138093044-1797172138260146632-1",
+    "1797172138093044-1797172226342447689-2",
+    "1797172138093044-1797172229044003464-3",
+    "1797172138093044-1797172231717089697-4",
+    "1797172138093044-1797172234420774055-5",
+    "1797172246831168-1797172246986773511-1"
+  ]
+}

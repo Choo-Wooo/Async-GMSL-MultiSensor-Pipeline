@@ -1,0 +1,22 @@
+[e2e] PASS    ST-01.e2e-env                project=sv-smoke-933 api=127.0.0.1:59807 broker=127.0.0.1:51615 mqtt-client=host
+[e2e] PASS    ST-10.empty-404              HTTP 404
+[e2e] PASS    ST-10.openapi                normalized diff = 0
+[e2e] PASS    ST-10.boot-h0                availability online=yes; H0 after 0.21s boot_seq=1797172138093044 state='idle'
+[e2e] PASS    ST-10.schema                 H0 body validates against served schema
+[e2e] PASS    ST-11.start-202              HTTP 202, command_id echoed=True, running=yes run_id=1797172138093044-1797172138260146632-1
+[e2e] PASS    ST-11.conflict-409           HTTP 409
+[e2e] PASS    ST-11.malformed-422          HTTP [422, 422, 422]
+[e2e] PASS    ST-14.h1                     H0->H1 25.02s (window 20..30 s)
+[e2e] PASS    ST-10.saved-files            50 entries, total_files=72, .part entries=0
+[e2e] PASS    ST-12.a-h2-fail              MQTT counter 0->1
+[e2e] PASS    ST-12.a-isolation            written_sets 600->1200, committed segments 12->24
+[e2e] PASS    ST-12.a-h3-recover           H3 at +75.00s, T_recover=23.68s, stale=False
+[e2e] PASS    ST-12.b-broker               503 during outage=yes, collector online again=yes, stop(B) 202=yes, idle=yes, T_recover=4.10s
+[e2e] PASS    ST-11.redelivery             raw MQTT redelivery=sent, API re-POST HTTP 202; 2 status messages, all 'idle'
+[e2e] PASS    ST-11.target-boot-seq        HTTP 202; 2 status messages, all 'idle'
+[e2e] PASS    ST-11.restart3               run_ids=['1797172138093044-1797172138260146632-1', '1797172138093044-1797172226342447689-2', '1797172138093044-1797172229044003464-3', '1797172138093044-1797172231717089697-4']
+[e2e] PASS    ST-16.sigterm                exit 0 in 0.06s (WARN >2 s), offline published=yes
+[e2e] PASS    ST-12.verify-runs            5/5 PASS
+[e2e] PASS    ST-15.lwt-retain             fresh subscriber received retained 'offline' LWT
+[e2e] PASS    ST-15.sigkill                LWT offline ok, 1 .part kept & counted, offline start (HTTP 202) not replayed, reboot in 6.9s
+[e2e] done in 137.2s -> <data>/smoke/20261213T142807Z-933/e2e/e2e_results.json

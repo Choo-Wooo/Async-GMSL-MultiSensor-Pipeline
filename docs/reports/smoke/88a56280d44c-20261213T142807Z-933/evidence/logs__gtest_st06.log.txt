@@ -1,0 +1,32 @@
+== tests/integration/sv_integration_core=CorePipelineE2E.*BoundaryDropForcesIdr:CorePipelineE2E.MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr (3 tests)
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = CorePipelineE2E.*BoundaryDropForcesIdr:CorePipelineE2E.MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from CorePipelineE2E
+[ RUN      ] CorePipelineE2E.ThreeChannelsThreeSegmentsBoundaryDropForcesIdr
+[       OK ] CorePipelineE2E.ThreeChannelsThreeSegmentsBoundaryDropForcesIdr (6239 ms)
+[ RUN      ] CorePipelineE2E.FourChannelsThreeSegmentsBoundaryDropForcesIdr
+[       OK ] CorePipelineE2E.FourChannelsThreeSegmentsBoundaryDropForcesIdr (6242 ms)
+[ RUN      ] CorePipelineE2E.MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr
+[       OK ] CorePipelineE2E.MiddleSegmentOffsetViolationsCommitEmptyVideoAndReIdr (6243 ms)
+[----------] 3 tests from CorePipelineE2E (18725 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (18725 ms total)
+[  PASSED  ] 3 tests.
+== tests/unit/sv_unit_segment_writer_and_sensors=SegmentWriterTest.FinishCommitsShortLastSegment:SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles (2 tests)
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = SegmentWriterTest.FinishCommitsShortLastSegment:SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.FinishCommitsShortLastSegment
+[       OK ] SegmentWriterTest.FinishCommitsShortLastSegment (43 ms)
+[ RUN      ] SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles
+[       OK ] SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles (55 ms)
+[----------] 2 tests from SegmentWriterTest (98 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (98 ms total)
+[  PASSED  ] 2 tests.

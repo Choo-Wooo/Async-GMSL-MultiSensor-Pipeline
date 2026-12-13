@@ -1,0 +1,74 @@
+== tests/unit/sv_unit_segment_writer_and_sensors=*SegmentWriterFailure.*:SegmentWriterTest.AbortNeverPublishesOpenSegment:SegmentWriterTest.TickListMismatchBlocksRename (6 tests)
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = *SegmentWriterFailure.*:SegmentWriterTest.AbortNeverPublishesOpenSegment:SegmentWriterTest.TickListMismatchBlocksRename
+[==========] Running 6 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SegmentWriterTest
+[ RUN      ] SegmentWriterTest.AbortNeverPublishesOpenSegment
+[       OK ] SegmentWriterTest.AbortNeverPublishesOpenSegment (26 ms)
+[ RUN      ] SegmentWriterTest.TickListMismatchBlocksRename
+[       OK ] SegmentWriterTest.TickListMismatchBlocksRename (4 ms)
+[----------] 2 tests from SegmentWriterTest (30 ms total)
+
+[----------] 4 tests from Boundaries/SegmentWriterFailure
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write (24 ms)
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush (23 ms)
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close (24 ms)
+[ RUN      ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename
+[       OK ] Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename (39 ms)
+[----------] 4 tests from Boundaries/SegmentWriterFailure (112 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 2 test suites ran. (143 ms total)
+[  PASSED  ] 6 tests.
+== tests/unit/sv_unit_session_and_controller=*SessionFailure.*:*ControllerFaultMatrix.* (17 tests)
+Running main() from ./googletest/src/gtest_main.cc
+Note: Google Test filter = *SessionFailure.*:*ControllerFaultMatrix.*
+[==========] Running 17 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from Stages/SessionFailure
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture (9 ms)
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder (4 ms)
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor (11 ms)
+[ RUN      ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage
+[       OK ] Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage (4 ms)
+[----------] 4 tests from Stages/SessionFailure (28 ms total)
+
+[----------] 13 tests from Matrix/ControllerFaultMatrix
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun (9 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun (9 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun (11 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun (4 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown (1 ms)
+[ RUN      ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder
+[       OK ] Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder (9 ms)
+[----------] 13 tests from Matrix/ControllerFaultMatrix (56 ms total)
+
+[----------] Global test environment tear-down
+[==========] 17 tests from 2 test suites ran. (85 ms total)
+[  PASSED  ] 17 tests.

@@ -1,0 +1,380 @@
+Internal ctest changing into directory: ~/build/sv-recorder/release
+Test project ~/build/sv-recorder/release
+        Start  93: spsc_and_batch_bench/FanoutBench.MutexAndSpsc
+        Start  31: bounded_queue/BoundedQueue.MultiProducerMultiConsumerPreservesEveryItem
+        Start 104: segment_writer_and_sensors/SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles
+        Start  96: segment_writer_and_sensors/SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles
+        Start  99: segment_writer_and_sensors/SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks
+        Start  97: segment_writer_and_sensors/SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication
+        Start  33: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedProducer/Abort
+        Start  76: encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close
+        Start  35: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort
+        Start  34: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Close
+        Start  32: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedProducer/Close
+        Start  77: encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort
+        Start 102: segment_writer_and_sensors/SegmentWriterTest.FinishCommitsShortLastSegment
+        Start 116: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename
+        Start  91: spsc_and_batch_bench/SpscFanout.ShutdownWakesConsumers
+        Start 175: gmock_interactions/GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish
+  1/185 Test  #91: spsc_and_batch_bench/SpscFanout.ShutdownWakesConsumers ...........................................................   Passed    0.04 sec
+        Start 136: session_and_controller/ControllerRestart.HundredStartStopCyclesAreClean
+  2/185 Test  #97: segment_writer_and_sensors/SegmentWriterTest.UnreadablePartDirectoryBlocksSyncAndPublication .....................   Passed    0.06 sec
+        Start 113: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write
+  3/185 Test  #96: segment_writer_and_sensors/SegmentWriterTest.CommitCallbackSeesFinalManifestAndClosedFiles .......................   Passed    0.06 sec
+        Start 114: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush
+  4/185 Test  #99: segment_writer_and_sensors/SegmentWriterTest.PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks ..........   Passed    0.07 sec
+        Start 103: segment_writer_and_sensors/SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks
+  5/185 Test #175: gmock_interactions/GMockSessionInteraction.CleanShutdownOrdersEncodeFlushEndOfStreamThenFinish ...................   Passed    0.07 sec
+        Start 105: segment_writer_and_sensors/SegmentWriterTest.AbortNeverPublishesOpenSegment
+  6/185 Test  #33: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedProducer/Abort .................................   Passed    0.08 sec
+        Start 115: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close
+  7/185 Test  #76: encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Close .......................................   Passed    0.08 sec
+        Start  95: segment_writer_and_sensors/SegmentWriterTest.WatermarksCommitSegmentAtomically
+  8/185 Test  #35: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Abort .................................   Passed    0.08 sec
+        Start 121: session_and_controller/Session.DelayedEncoderOutputIsFlushedOnDrain
+  9/185 Test  #34: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedConsumer/Close .................................   Passed    0.08 sec
+        Start 120: session_and_controller/Session.RunsToTickLimitAndDrains
+ 10/185 Test  #32: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesEveryBlockedProducer/Close .................................   Passed    0.08 sec
+        Start 127: session_and_controller/Controller.TickLimitReturnsToIdle
+ 11/185 Test  #77: encode_fanout/CloseAndAbort/FanoutShutdown.WakesEveryBlockedConsumer/Abort .......................................   Passed    0.08 sec
+        Start 100: segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsEncodedMissingChannel
+ 12/185 Test #100: segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsEncodedMissingChannel ................................   Passed    0.01 sec
+        Start  98: segment_writer_and_sensors/SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks
+ 13/185 Test #116: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/rename ...   Passed    0.10 sec
+        Start  36: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close
+ 14/185 Test  #98: segment_writer_and_sensors/SegmentWriterTest.StrictStillRequiresEveryTrackForAcceptedTicks .......................   Passed    0.01 sec
+        Start  37: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort
+ 15/185 Test #113: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/write ....   Passed    0.06 sec
+        Start  38: bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close
+ 16/185 Test #127: session_and_controller/Controller.TickLimitReturnsToIdle .........................................................   Passed    0.03 sec
+        Start  39: bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort
+ 17/185 Test #114: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/flush ....   Passed    0.06 sec
+        Start  63: sync_and_assembler/SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets
+ 18/185 Test #120: session_and_controller/Session.RunsToTickLimitAndDrains ..........................................................   Passed    0.04 sec
+        Start 101: segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts
+ 19/185 Test #102: segment_writer_and_sensors/SegmentWriterTest.FinishCommitsShortLastSegment .......................................   Passed    0.12 sec
+        Start  69: recording_policy/FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet
+ 20/185 Test #121: session_and_controller/Session.DelayedEncoderOutputIsFlushedOnDrain ..............................................   Passed    0.04 sec
+        Start  70: recording_policy/FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors
+ 21/185 Test #103: segment_writer_and_sensors/SegmentWriterTest.FinishIsTheFinalBarrierWithoutWatermarks ............................   Passed    0.06 sec
+        Start 135: session_and_controller/ControllerCommands.SubmitFromManyThreadsIsSafe
+ 22/185 Test  #63: sync_and_assembler/SyncMonitor.HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets ............................   Passed    0.01 sec
+        Start  67: recording_policy/RecordingPolicy.CudaRequiresDirectDecodeAndNvenc
+ 23/185 Test  #69: recording_policy/FrameSetAssembler.HardwareUsesCommonTimestampsOrFallsBackForWholeSet ............................   Passed    0.01 sec
+        Start  71: recording_policy/EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels
+ 24/185 Test  #70: recording_policy/FrameSetAssembler.PreserveExcludesLateAndMissingChannelsAndChecksSurvivors ......................   Passed    0.01 sec
+        Start 185: frame_payload_and_pool_bench/BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420
+ 25/185 Test  #67: recording_policy/RecordingPolicy.CudaRequiresDirectDecodeAndNvenc ................................................   Passed    0.00 sec
+        Start 126: session_and_controller/Controller.NormalEofReturnsToIdleWithoutError
+ 26/185 Test  #71: recording_policy/EncodeFanout.PartialAdmissionIsAtomicAcrossSelectedChannels .....................................   Passed    0.00 sec
+        Start 133: session_and_controller/ControllerCommands.DisabledRemoteControlAllowsLocalRecording
+ 27/185 Test  #36: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Close ........................................   Passed    0.02 sec
+        Start  88: spsc_and_batch_bench/SpscRing.ThreadedFifo
+ 28/185 Test #101: segment_writer_and_sensors/SegmentWriterTest.PreserveRejectsSwappedTicksWithEqualTrackCounts .....................   Passed    0.01 sec
+        Start 160: session_status_batch/SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain
+ 29/185 Test  #37: bounded_queue/CloseAndAbort/BoundedQueueShutdown.WakesTimedConsumer/Abort ........................................   Passed    0.02 sec
+        Start  92: spsc_and_batch_bench/SpscFanout.ConcurrentShutdown
+ 30/185 Test  #38: bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Close ............   Passed    0.02 sec
+        Start 122: session_and_controller/Session.RequestStopDrainsAndFinalizes
+ 31/185 Test #133: session_and_controller/ControllerCommands.DisabledRemoteControlAllowsLocalRecording ..............................   Passed    0.01 sec
+        Start  87: spsc_and_batch_bench/SpscRing.TransfersOnlyOnSuccess
+ 32/185 Test  #39: bounded_queue/CloseAndAbort/BoundedQueueShutdown.BlockedProducerUnblockedByConsumerThenShutdown/Abort ............   Passed    0.02 sec
+        Start  68: recording_policy/RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools
+ 33/185 Test  #88: spsc_and_batch_bench/SpscRing.ThreadedFifo .......................................................................   Passed    0.01 sec
+        Start 153: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun
+ 34/185 Test  #92: spsc_and_batch_bench/SpscFanout.ConcurrentShutdown ...............................................................   Passed    0.01 sec
+        Start  89: spsc_and_batch_bench/SpscFanout.LogicalDepthAndAtomicAdmission
+ 35/185 Test  #87: spsc_and_batch_bench/SpscRing.TransfersOnlyOnSuccess .............................................................   Passed    0.00 sec
+        Start 144: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor
+ 36/185 Test #105: segment_writer_and_sensors/SegmentWriterTest.AbortNeverPublishesOpenSegment ......................................   Passed    0.06 sec
+        Start 150: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun
+ 37/185 Test #185: frame_payload_and_pool_bench/BufferPoolBench.FixedPoolVsPerFrameDynamicAlloc1080pI420 ............................   Passed    0.02 sec
+        Start 159: session_status_batch/SessionStatusBatch.ValidatesModeAndInterval
+ 38/185 Test #160: session_status_batch/SessionStatusBatch.PublishesOnDeadlineCommitStopAndDrain ....................................   Passed    0.01 sec
+        Start  86: spsc_and_batch_bench/SpscRing.CapacityAndWraparound
+ 39/185 Test  #68: recording_policy/RecordingPolicy.SessionUsesHardwareClockAndOnlyAllocatesNeededPools .............................   Passed    0.01 sec
+        Start  90: spsc_and_batch_bench/SpscFanout.AbortReleasesQueuedPayloads
+ 40/185 Test  #89: spsc_and_batch_bench/SpscFanout.LogicalDepthAndAtomicAdmission ...................................................   Passed    0.01 sec
+        Start 179: gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows
+ 41/185 Test #115: segment_writer_and_sensors/Boundaries/SegmentWriterFailure.BoundaryFailureLeavesEarlierSegmentUntouched/close ....   Passed    0.07 sec
+        Start 147: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun
+ 42/185 Test #104: segment_writer_and_sensors/SegmentWriterTest.EmptyVideoSegmentHasNoChannelFiles ..................................   Passed    0.15 sec
+        Start  62: sync_and_assembler/SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion
+ 43/185 Test  #95: segment_writer_and_sensors/SegmentWriterTest.WatermarksCommitSegmentAtomically ...................................   Passed    0.07 sec
+        Start 183: frame_payload_and_pool_bench/FramePayload.DmaBufDescriptorLifetime
+ 44/185 Test #136: session_and_controller/ControllerRestart.HundredStartStopCyclesAreClean ..........................................   Passed    0.10 sec
+        Start 180: frame_payload_and_pool_bench/FramePayload.LeaseOrLastHardwareOwner
+ 45/185 Test #122: session_and_controller/Session.RequestStopDrainsAndFinalizes .....................................................   Passed    0.02 sec
+        Start 184: frame_payload_and_pool_bench/FramePayload.ChannelBounds
+ 46/185 Test #126: session_and_controller/Controller.NormalEofReturnsToIdleWithoutError .............................................   Passed    0.03 sec
+        Start 181: frame_payload_and_pool_bench/FramePayload.QueueDrainAndAbort
+ 47/185 Test #135: session_and_controller/ControllerCommands.SubmitFromManyThreadsIsSafe ............................................   Passed    0.03 sec
+        Start 128: session_and_controller/Controller.RunningFailureThenRestartThenStop
+ 48/185 Test #159: session_status_batch/SessionStatusBatch.ValidatesModeAndInterval .................................................   Passed    0.01 sec
+        Start 142: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture
+ 49/185 Test  #86: spsc_and_batch_bench/SpscRing.CapacityAndWraparound ..............................................................   Passed    0.01 sec
+        Start 158: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder
+ 50/185 Test  #90: spsc_and_batch_bench/SpscFanout.AbortReleasesQueuedPayloads ......................................................   Passed    0.01 sec
+        Start 182: frame_payload_and_pool_bench/FramePayload.FanoutDrainAndAbort
+ 51/185 Test #144: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Sensor ....................   Passed    0.02 sec
+        Start 132: session_and_controller/ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop
+ 52/185 Test #150: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderRun ...........................   Passed    0.02 sec
+        Start 106: segment_writer_and_sensors/SegmentWriterTest.TickListMismatchBlocksRename
+ 53/185 Test #179: gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/SourceThrows .....................   Passed    0.02 sec
+        Start 123: session_and_controller/Session.AbortAllNeverFinalizes
+ 54/185 Test #153: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorRun ............................   Passed    0.03 sec
+        Start  94: spsc_and_batch_bench/StatusBench.PerFrameAndBatched
+ 55/185 Test  #62: sync_and_assembler/SyncMonitor.BoundsOffsetStorageAndKeepsViolationsAfterPromotion ...............................   Passed    0.02 sec
+        Start 156: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun
+ 56/185 Test #183: frame_payload_and_pool_bench/FramePayload.DmaBufDescriptorLifetime ...............................................   Passed    0.02 sec
+        Start 178: gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows
+ 57/185 Test #180: frame_payload_and_pool_bench/FramePayload.LeaseOrLastHardwareOwner ...............................................   Passed    0.02 sec
+        Start 134: session_and_controller/ControllerCommands.TargetBootSequenceAbsentMatchingMismatching
+ 58/185 Test #184: frame_payload_and_pool_bench/FramePayload.ChannelBounds ..........................................................   Passed    0.02 sec
+        Start 143: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder
+ 59/185 Test #181: frame_payload_and_pool_bench/FramePayload.QueueDrainAndAbort .....................................................   Passed    0.02 sec
+        Start 154: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown
+ 60/185 Test #147: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureRun ...........................   Passed    0.02 sec
+        Start 107: segment_writer_and_sensors/SegmentWriterIncomplete.CountsPartDirectoriesOnly
+ 61/185 Test #128: session_and_controller/Controller.RunningFailureThenRestartThenStop ..............................................   Passed    0.02 sec
+        Start 148: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown
+ 62/185 Test #142: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Capture ...................   Passed    0.02 sec
+        Start 151: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown
+ 63/185 Test #158: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/ConcurrentCaptureAndEncoder ..........   Passed    0.02 sec
+        Start 145: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage
+ 64/185 Test #182: frame_payload_and_pool_bench/FramePayload.FanoutDrainAndAbort ....................................................   Passed    0.02 sec
+        Start 157: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown
+ 65/185 Test #132: session_and_controller/ControllerCommands.OnlyTargetCollectorStartsAndRequiresTargetForStop ......................   Passed    0.02 sec
+        Start 176: gmock_interactions/GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures
+ 66/185 Test #106: segment_writer_and_sensors/SegmentWriterTest.TickListMismatchBlocksRename ........................................   Passed    0.02 sec
+        Start 137: session_and_controller/StatusReporter.BootReportThenAbsoluteGrid
+ 67/185 Test  #94: spsc_and_batch_bench/StatusBench.PerFrameAndBatched ..............................................................   Passed    0.02 sec
+        Start 138: session_and_controller/StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid
+ 68/185 Test #123: session_and_controller/Session.AbortAllNeverFinalizes ............................................................   Passed    0.02 sec
+        Start 141: session_and_controller/StatusReporter.StopInterruptsWaitAndEndsReporting
+ 69/185 Test #156: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageRun ...........................   Passed    0.02 sec
+        Start 125: session_and_controller/Controller.IdleStartRunningStopIdle
+ 70/185 Test #178: gmock_interactions/Stages/GMockSessionFailure.FailureAbortsSinkAndNeverFinishes/EncoderThrows ....................   Passed    0.02 sec
+        Start 130: session_and_controller/Controller.StopWhileStartingCancels
+ 71/185 Test #134: session_and_controller/ControllerCommands.TargetBootSequenceAbsentMatchingMismatching ............................   Passed    0.02 sec
+        Start 139: session_and_controller/StatusReporter.ThrowingClientDoesNotStopReporting
+ 72/185 Test #143: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Encoder ...................   Passed    0.02 sec
+        Start 146: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit
+ 73/185 Test #154: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorShutdown .......................   Passed    0.02 sec
+        Start 140: session_and_controller/StatusReporter.BootReportIsSentOnceAcrossSessions
+ 74/185 Test #107: segment_writer_and_sensors/SegmentWriterIncomplete.CountsPartDirectoriesOnly .....................................   Passed    0.01 sec
+        Start  12: time_and_clock/FakeClock.StopCancelsBlockedWait
+ 75/185 Test #148: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureShutdown ......................   Passed    0.01 sec
+        Start 149: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit
+ 76/185 Test #151: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderShutdown ......................   Passed    0.01 sec
+        Start 152: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit
+ 77/185 Test #145: session_and_controller/Stages/SessionFailure.JoinRethrowsStageFailureWithoutFinalizing/Storage ...................   Passed    0.01 sec
+        Start 155: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit
+ 78/185 Test #157: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageShutdown ......................   Passed    0.01 sec
+        Start 131: session_and_controller/ControllerCommands.DuplicateStartAfterStopIsIgnored
+ 79/185 Test #176: gmock_interactions/GMockStatusReporterInteraction.BootReportAbsoluteGridAndFloorSurviveFailures ..................   Passed    0.01 sec
+        Start 172: lsp_contracts/SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+ 80/185 Test #137: session_and_controller/StatusReporter.BootReportThenAbsoluteGrid .................................................   Passed    0.01 sec
+        Start  24: bounded_queue/BoundedQueue.ZeroCapacityIsRejected
+ 81/185 Test #138: session_and_controller/StatusReporter.FailuresAreCountedAndScheduleStaysOnGrid ...................................   Passed    0.01 sec
+        Start  85: encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8
+ 82/185 Test #141: session_and_controller/StatusReporter.StopInterruptsWaitAndEndsReporting .........................................   Passed    0.01 sec
+        Start   2: time_and_clock/TickSchedule.NtscRateFloorsWithoutDrift
+ 83/185 Test #125: session_and_controller/Controller.IdleStartRunningStopIdle .......................................................   Passed    0.01 sec
+        Start 108: segment_writer_and_sensors/CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue
+ 84/185 Test #130: session_and_controller/Controller.StopWhileStartingCancels .......................................................   Passed    0.01 sec
+        Start 171: lsp_contracts/SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+ 85/185 Test #139: session_and_controller/StatusReporter.ThrowingClientDoesNotStopReporting .........................................   Passed    0.01 sec
+        Start 124: session_and_controller/Controller.StartsIdle
+ 86/185 Test #146: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/CaptureInit ..........................   Passed    0.01 sec
+        Start  52: sync_and_assembler/CommonTraits.UniformBasesAreKept
+ 87/185 Test #140: session_and_controller/StatusReporter.BootReportIsSentOnceAcrossSessions .........................................   Passed    0.01 sec
+        Start  83: encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1
+ 88/185 Test  #12: time_and_clock/FakeClock.StopCancelsBlockedWait ..................................................................   Passed    0.01 sec
+        Start  58: sync_and_assembler/SyncMonitor.StopUnlocksImmediately
+ 89/185 Test #149: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/EncoderInit ..........................   Passed    0.01 sec
+        Start   1: time_and_clock/TickSchedule.IntegerRatesAreExact
+ 90/185 Test #152: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/SensorInit ...........................   Passed    0.01 sec
+        Start 170: lsp_contracts/SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+ 91/185 Test #155: session_and_controller/Matrix/ControllerFaultMatrix.FailsCleanlyAndRecovers/StorageInit ..........................   Passed    0.01 sec
+        Start  82: encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8
+ 92/185 Test #131: session_and_controller/ControllerCommands.DuplicateStartAfterStopIsIgnored .......................................   Passed    0.01 sec
+        Start  50: sync_and_assembler/CommonTraits.DomainOrEventMismatchBlocksPromotion
+ 93/185 Test #172: lsp_contracts/SensorSourceContract/CsvSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable ..................   Passed    0.01 sec
+        Start 166: lsp_contracts/VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick
+ 94/185 Test  #24: bounded_queue/BoundedQueue.ZeroCapacityIsRejected ................................................................   Passed    0.01 sec
+        Start  79: encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort
+ 95/185 Test  #85: encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth8 ..........................   Passed    0.01 sec
+        Start 173: lsp_contracts/SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+ 96/185 Test   #2: time_and_clock/TickSchedule.NtscRateFloorsWithoutDrift ...........................................................   Passed    0.01 sec
+        Start  72: encode_fanout/EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo
+ 97/185 Test #108: segment_writer_and_sensors/CsvSensorSource.SkipsMalformedRowAndKeepsNextValidValue ...............................   Passed    0.01 sec
+        Start  54: sync_and_assembler/SyncMonitor.OverloadCountsAsSyncPass
+ 98/185 Test #171: lsp_contracts/SensorSourceContract/CsvSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone ........................   Passed    0.01 sec
+        Start 177: gmock_interactions/GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce
+ 99/185 Test #124: session_and_controller/Controller.StartsIdle .....................................................................   Passed    0.01 sec
+        Start  51: sync_and_assembler/CommonTraits.SourceClockPromotionFollowsTheSameRule
+100/185 Test  #52: sync_and_assembler/CommonTraits.UniformBasesAreKept ..............................................................   Passed    0.01 sec
+        Start   3: time_and_clock/TickSchedule.LargeTicksDoNotOverflowIntermediateProducts
+101/185 Test  #83: encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth1 ..........................   Passed    0.01 sec
+        Start 109: segment_writer_and_sensors/CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards
+102/185 Test  #58: sync_and_assembler/SyncMonitor.StopUnlocksImmediately ............................................................   Passed    0.01 sec
+        Start 174: lsp_contracts/SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable
+103/185 Test   #1: time_and_clock/TickSchedule.IntegerRatesAreExact .................................................................   Passed    0.01 sec
+        Start  16: buffer_pool/BufferPool.CapacityAndSlotSize
+104/185 Test #170: lsp_contracts/SensorSourceContract/FakeSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable .................   Passed    0.01 sec
+        Start  41: sync_and_assembler/FrameSetAssembler.CustomMaxOffset
+105/185 Test  #82: encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth8 ...........................   Passed    0.01 sec
+        Start 169: lsp_contracts/SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone
+106/185 Test  #50: sync_and_assembler/CommonTraits.DomainOrEventMismatchBlocksPromotion .............................................   Passed    0.01 sec
+        Start 129: session_and_controller/Controller.FailedStopGoesIdle
+107/185 Test #166: lsp_contracts/VideoSourceContract/SyntheticVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick ......   Passed    0.01 sec
+        Start  53: sync_and_assembler/SyncMonitor.LocksOnThirtiethConsecutivePass
+108/185 Test  #79: encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Abort ............................................   Passed    0.01 sec
+        Start 162: lsp_contracts/VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick
+109/185 Test #173: lsp_contracts/SensorSourceContract/SimulatedSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone ..................   Passed    0.01 sec
+        Start  22: buffer_pool/BufferPool.ConcurrentAcquireReleaseKeepsCount
+110/185 Test  #72: encode_fanout/EncodeFanout.AdmitsWholeSetAndKeepsPerChannelFifo ..................................................   Passed    0.01 sec
+        Start   9: time_and_clock/SegmentClock.VideoAndSensorShareOneBoundaryFunction
+111/185 Test  #54: sync_and_assembler/SyncMonitor.OverloadCountsAsSyncPass ..........................................................   Passed    0.01 sec
+        Start  27: bounded_queue/BoundedQueue.PopUntilReturnsImmediatelyForPastDeadline
+112/185 Test  #51: sync_and_assembler/CommonTraits.SourceClockPromotionFollowsTheSameRule ...........................................   Passed    0.01 sec
+        Start  48: sync_and_assembler/CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent
+113/185 Test #177: gmock_interactions/GMockControllerInteraction.RedeliveredStartIsDeduplicatedAndFactoryRunsOnce ...................   Passed    0.01 sec
+        Start  84: encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3
+114/185 Test   #3: time_and_clock/TickSchedule.LargeTicksDoNotOverflowIntermediateProducts ..........................................   Passed    0.01 sec
+        Start  25: bounded_queue/BoundedQueue.FifoOrderAndCapacityBoundary
+115/185 Test #109: segment_writer_and_sensors/CsvSensorSource.RejectsShortRowsAndTimeGoingBackwards .................................   Passed    0.01 sec
+        Start 163: lsp_contracts/VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks
+116/185 Test #174: lsp_contracts/SensorSourceContract/SimulatedSensorSource.EndOfStreamIsStickyOrRepeatedReadsStayStable ............   Passed    0.01 sec
+        Start 111: segment_writer_and_sensors/CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty
+117/185 Test  #16: buffer_pool/BufferPool.CapacityAndSlotSize .......................................................................   Passed    0.01 sec
+        Start  55: sync_and_assembler/SyncMonitor.FailureInterruptsLockStreak
+118/185 Test  #41: sync_and_assembler/FrameSetAssembler.CustomMaxOffset .............................................................   Passed    0.01 sec
+        Start  45: sync_and_assembler/FrameSetAssembler.PublishPastDeadlineIsTimeout
+119/185 Test #169: lsp_contracts/SensorSourceContract/FakeSensorSource.ValidSamplesAreFiniteAndTimeIsMonotone .......................   Passed    0.01 sec
+        Start 165: lsp_contracts/VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable
+120/185 Test #129: session_and_controller/Controller.FailedStopGoesIdle .............................................................   Passed    0.01 sec
+        Start  44: sync_and_assembler/FrameSetAssembler.AbsentInputIsTimeout
+121/185 Test  #53: sync_and_assembler/SyncMonitor.LocksOnThirtiethConsecutivePass ...................................................   Passed    0.01 sec
+        Start  81: encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3
+122/185 Test #162: lsp_contracts/VideoSourceContract/FakeVideoSource.SuccessfulReadYieldsFullI420FrameForTheRequestedTick ...........   Passed    0.01 sec
+        Start  73: encode_fanout/EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers
+123/185 Test  #22: buffer_pool/BufferPool.ConcurrentAcquireReleaseKeepsCount ........................................................   Passed    0.01 sec
+        Start  29: bounded_queue/BoundedQueue.AbortDiscardsQueuedItems
+124/185 Test   #9: time_and_clock/SegmentClock.VideoAndSensorShareOneBoundaryFunction ...............................................   Passed    0.01 sec
+        Start  30: bounded_queue/BoundedQueue.ShutdownIsIdempotent
+125/185 Test  #27: bounded_queue/BoundedQueue.PopUntilReturnsImmediatelyForPastDeadline .............................................   Passed    0.01 sec
+        Start 167: lsp_contracts/VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks
+126/185 Test  #31: bounded_queue/BoundedQueue.MultiProducerMultiConsumerPreservesEveryItem ..........................................   Passed    0.24 sec
+        Start 119: session_and_controller/StatusBoard.RecordSegmentRetainsLatestFifty
+127/185 Test  #48: sync_and_assembler/CommonTraits.PromotesOnlyWhenAllChannelsShareDomainAndEvent ...................................   Passed    0.01 sec
+        Start 110: segment_writer_and_sensors/CsvSensorSource.AcceptsFourMeasurementColumns
+128/185 Test  #84: encode_fanout/QueueDepths/FanoutDepth.GateStalledSlowEncoderKeepsChannelsAligned/Depth3 ..........................   Passed    0.01 sec
+        Start  78: encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close
+129/185 Test  #25: bounded_queue/BoundedQueue.FifoOrderAndCapacityBoundary ..........................................................   Passed    0.01 sec
+        Start   8: time_and_clock/SegmentClock.SensorSegmentsAreRelativeToT0
+130/185 Test #163: lsp_contracts/VideoSourceContract/FakeVideoSource.RequestStopIsIdempotentAndReadNeverBlocks ......................   Passed    0.01 sec
+        Start 117: session_and_controller/StatusBoard.NextReportAssignsMonotoneSequence
+131/185 Test #111: segment_writer_and_sensors/CsvSensorSource.MissingFileIsReportedNotSilentlyEmpty .................................   Passed    0.01 sec
+        Start 112: segment_writer_and_sensors/SimulatedSensorSource.FixedSeedIsReproducible
+132/185 Test  #55: sync_and_assembler/SyncMonitor.FailureInterruptsLockStreak .......................................................   Passed    0.01 sec
+        Start  23: buffer_pool/BufferPool.LeaseReleasedOnAnotherThreadAfterPoolDestroyed
+133/185 Test  #45: sync_and_assembler/FrameSetAssembler.PublishPastDeadlineIsTimeout ................................................   Passed    0.01 sec
+        Start  21: buffer_pool/BufferPool.AllSlotsReturnAndAreReusable
+134/185 Test #165: lsp_contracts/VideoSourceContract/SyntheticVideoSource.TraitsAreValidAndStable ...................................   Passed    0.01 sec
+        Start  60: sync_and_assembler/SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak
+135/185 Test  #44: sync_and_assembler/FrameSetAssembler.AbsentInputIsTimeout ........................................................   Passed    0.01 sec
+        Start  65: sync_and_assembler/SyncMonitor.EmptyMonitorIsUnlockedAndConsistent
+136/185 Test  #81: encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth3 ...........................   Passed    0.01 sec
+        Start  40: sync_and_assembler/FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond
+137/185 Test  #73: encode_fanout/EncodeFanout.OneSaturatedChannelRejectsWholeSetWithoutTouchingOthers ...............................   Passed    0.01 sec
+        Start  47: sync_and_assembler/FrameSetAssembler.NeverReportsOverloadItself
+138/185 Test  #29: bounded_queue/BoundedQueue.AbortDiscardsQueuedItems ..............................................................   Passed    0.01 sec
+        Start 161: lsp_contracts/VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable
+139/185 Test  #30: bounded_queue/BoundedQueue.ShutdownIsIdempotent ..................................................................   Passed    0.01 sec
+        Start  57: sync_and_assembler/SyncMonitor.PassBetweenFailuresResetsUnlockCount
+140/185 Test #167: lsp_contracts/VideoSourceContract/SyntheticVideoSource.RequestStopIsIdempotentAndReadNeverBlocks .................   Passed    0.01 sec
+        Start 164: lsp_contracts/VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking
+141/185 Test #119: session_and_controller/StatusBoard.RecordSegmentRetainsLatestFifty ...............................................   Passed    0.01 sec
+        Start   7: time_and_clock/SegmentClock.VideoSegmentsUseScheduledTargetForNtsc
+142/185 Test #110: segment_writer_and_sensors/CsvSensorSource.AcceptsFourMeasurementColumns .........................................   Passed    0.01 sec
+        Start  42: sync_and_assembler/FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel
+143/185 Test  #78: encode_fanout/CloseAndAbort/FanoutShutdown.ShutdownIsIdempotent/Close ............................................   Passed    0.01 sec
+        Start  46: sync_and_assembler/FrameSetAssembler.ReasonPriorityTimeoutMissingOffset
+144/185 Test   #8: time_and_clock/SegmentClock.SensorSegmentsAreRelativeToT0 ........................................................   Passed    0.01 sec
+        Start  18: buffer_pool/BufferPool.MoveTransfersOwnershipWithoutReturning
+145/185 Test #117: session_and_controller/StatusBoard.NextReportAssignsMonotoneSequence .............................................   Passed    0.01 sec
+        Start  11: time_and_clock/FakeClock.ManualModeBlocksUntilAdvanced
+146/185 Test #112: segment_writer_and_sensors/SimulatedSensorSource.FixedSeedIsReproducible .........................................   Passed    0.01 sec
+        Start  80: encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1
+147/185 Test  #23: buffer_pool/BufferPool.LeaseReleasedOnAnotherThreadAfterPoolDestroyed ............................................   Passed    0.01 sec
+        Start   5: time_and_clock/SegmentClock.HalfOpenIntervalBoundaries
+148/185 Test  #21: buffer_pool/BufferPool.AllSlotsReturnAndAreReusable ..............................................................   Passed    0.01 sec
+        Start 168: lsp_contracts/VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking
+149/185 Test  #60: sync_and_assembler/SyncMonitor.GenerationChangeUnlocksAndRequiresNewStreak .......................................   Passed    0.01 sec
+        Start 118: session_and_controller/StatusBoard.SnapshotIsACopy
+150/185 Test  #65: sync_and_assembler/SyncMonitor.EmptyMonitorIsUnlockedAndConsistent ...............................................   Passed    0.01 sec
+        Start  61: sync_and_assembler/SyncMonitor.MaxAndP99IncludeOffsetViolations
+151/185 Test  #40: sync_and_assembler/FrameSetAssembler.OffsetBoundaryAtPlusMinusOneNanosecond ......................................   Passed    0.01 sec
+        Start  66: sync_and_assembler/Accounting.IdentityHoldsAcrossEveryVerdict
+152/185 Test  #47: sync_and_assembler/FrameSetAssembler.NeverReportsOverloadItself ..................................................   Passed    0.01 sec
+        Start  43: sync_and_assembler/FrameSetAssembler.DroppedSetReturnsEveryLease
+153/185 Test #161: lsp_contracts/VideoSourceContract/FakeVideoSource.TraitsAreValidAndStable ........................................   Passed    0.01 sec
+        Start  13: time_and_clock/FakeClock.AutoAdvanceJumpsToDeadline
+154/185 Test  #57: sync_and_assembler/SyncMonitor.PassBetweenFailuresResetsUnlockCount ..............................................   Passed    0.01 sec
+        Start   6: time_and_clock/SegmentClock.NegativeRelativeTimesAreExcluded
+155/185 Test #164: lsp_contracts/VideoSourceContract/FakeVideoSource.PoolExhaustionYieldsMissingWithoutBlocking .....................   Passed    0.01 sec
+        Start  17: buffer_pool/BufferPool.TryAcquireFailsImmediatelyWhenExhausted
+156/185 Test   #7: time_and_clock/SegmentClock.VideoSegmentsUseScheduledTargetForNtsc ...............................................   Passed    0.01 sec
+        Start  28: bounded_queue/BoundedQueue.CloseDrainsThenReportsEnd
+157/185 Test  #42: sync_and_assembler/FrameSetAssembler.AcceptedSetCarriesOneJobPerChannel ..........................................   Passed    0.01 sec
+        Start  15: time_and_clock/StopStateContract.PastDeadlineReturnsTrue
+158/185 Test  #46: sync_and_assembler/FrameSetAssembler.ReasonPriorityTimeoutMissingOffset ..........................................   Passed    0.01 sec
+        Start  19: buffer_pool/BufferPool.MoveAssignOverHeldLeaseReturnsTheOldSlot
+159/185 Test  #18: buffer_pool/BufferPool.MoveTransfersOwnershipWithoutReturning ....................................................   Passed    0.01 sec
+        Start  26: bounded_queue/BoundedQueue.MoveOnlyPayload
+160/185 Test  #11: time_and_clock/FakeClock.ManualModeBlocksUntilAdvanced ...........................................................   Passed    0.01 sec
+        Start  56: sync_and_assembler/SyncMonitor.UnlocksOnThirdConsecutiveFailure
+161/185 Test  #80: encode_fanout/QueueDepths/FanoutDepth.StalledEncoderYieldsDeterministicOverload/Depth1 ...........................   Passed    0.01 sec
+        Start  49: sync_and_assembler/CommonTraits.PartialHardwareChannelsAreNotPromoted
+162/185 Test   #5: time_and_clock/SegmentClock.HalfOpenIntervalBoundaries ...........................................................   Passed    0.01 sec
+        Start  59: sync_and_assembler/SyncMonitor.ExpiryUnlocksWithoutFreshSamples
+163/185 Test #168: lsp_contracts/VideoSourceContract/SyntheticVideoSource.PoolExhaustionYieldsMissingWithoutBlocking ................   Passed    0.01 sec
+        Start   4: time_and_clock/TickSchedule.TargetIsOffsetFromT0
+164/185 Test #118: session_and_controller/StatusBoard.SnapshotIsACopy ...............................................................   Passed    0.01 sec
+        Start  64: sync_and_assembler/SyncMonitor.ReportsSourceTraits
+165/185 Test  #61: sync_and_assembler/SyncMonitor.MaxAndP99IncludeOffsetViolations ..................................................   Passed    0.01 sec
+        Start  75: encode_fanout/EncodeFanout.AbortDiscardsQueuedJobs
+166/185 Test  #66: sync_and_assembler/Accounting.IdentityHoldsAcrossEveryVerdict ....................................................   Passed    0.01 sec
+        Start  14: time_and_clock/StopStateContract.WaitReturnsFalseAfterStop
+167/185 Test  #43: sync_and_assembler/FrameSetAssembler.DroppedSetReturnsEveryLease .................................................   Passed    0.01 sec
+        Start  20: buffer_pool/BufferPool.LeasesOutliveThePoolWithoutUseAfterFree
+168/185 Test  #13: time_and_clock/FakeClock.AutoAdvanceJumpsToDeadline ..............................................................   Passed    0.01 sec
+        Start  74: encode_fanout/EncodeFanout.CloseDrainsThenEnds
+169/185 Test   #6: time_and_clock/SegmentClock.NegativeRelativeTimesAreExcluded .....................................................   Passed    0.01 sec
+        Start  10: time_and_clock/RelativeNs.SignedDifference
+170/185 Test  #17: buffer_pool/BufferPool.TryAcquireFailsImmediatelyWhenExhausted ...................................................   Passed    0.01 sec
+171/185 Test  #28: bounded_queue/BoundedQueue.CloseDrainsThenReportsEnd .............................................................   Passed    0.01 sec
+172/185 Test  #15: time_and_clock/StopStateContract.PastDeadlineReturnsTrue .........................................................   Passed    0.01 sec
+173/185 Test  #19: buffer_pool/BufferPool.MoveAssignOverHeldLeaseReturnsTheOldSlot ..................................................   Passed    0.01 sec
+174/185 Test  #26: bounded_queue/BoundedQueue.MoveOnlyPayload .......................................................................   Passed    0.01 sec
+175/185 Test  #56: sync_and_assembler/SyncMonitor.UnlocksOnThirdConsecutiveFailure ..................................................   Passed    0.01 sec
+176/185 Test  #49: sync_and_assembler/CommonTraits.PartialHardwareChannelsAreNotPromoted ............................................   Passed    0.01 sec
+177/185 Test  #59: sync_and_assembler/SyncMonitor.ExpiryUnlocksWithoutFreshSamples ..................................................   Passed    0.01 sec
+178/185 Test   #4: time_and_clock/TickSchedule.TargetIsOffsetFromT0 .................................................................   Passed    0.01 sec
+179/185 Test  #64: sync_and_assembler/SyncMonitor.ReportsSourceTraits ...............................................................   Passed    0.01 sec
+180/185 Test  #75: encode_fanout/EncodeFanout.AbortDiscardsQueuedJobs ...............................................................   Passed    0.00 sec
+181/185 Test  #14: time_and_clock/StopStateContract.WaitReturnsFalseAfterStop .......................................................   Passed    0.00 sec
+182/185 Test  #20: buffer_pool/BufferPool.LeasesOutliveThePoolWithoutUseAfterFree ...................................................   Passed    0.00 sec
+183/185 Test  #74: encode_fanout/EncodeFanout.CloseDrainsThenEnds ...................................................................   Passed    0.00 sec
+184/185 Test  #10: time_and_clock/RelativeNs.SignedDifference .......................................................................   Passed    0.00 sec
+185/185 Test  #93: spsc_and_batch_bench/FanoutBench.MutexAndSpsc ....................................................................   Passed    1.14 sec
+
+100% tests passed, 0 tests failed out of 185
+
+Label Time Summary:
+smoke    =   5.29 sec*proc (185 tests)
+unit     =   5.29 sec*proc (185 tests)
+
+Total Test time (real) =   1.15 sec
