@@ -5,7 +5,7 @@
 ![Gate: Release+ASan+TSan](https://img.shields.io/badge/Gate-Release%20%2B%20ASan%20%2B%20TSan-blue)
 ![4ch 4K30 Zero-Copy: 0.31 cores / p99 0.20ms](https://img.shields.io/badge/4ch%204K30%20Zero--Copy-0.31%20cores%20%7C%20p99%200.20ms-brightgreen)
 
-물리적 GMSL 보드 없이 **3–4채널 1920×1080 (20–30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인으로 수집·동기화(`<= 2 ms`)·`libx264` 인코딩·원자적 구간 분할 저장하고, HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
+물리적 GMSL 보드 없이 **1–16채널 FHD / 4K (20–30 fps) 영상**과 **센서(온도·습도·가속도) 데이터**를 비동기 멀티스레드 파이프라인(`Lock-Free SPSC` + `50 ms` 배치 집계 + 고정 `BufferPool` / `HwFrameHandle`)으로 수집·동기화(`<= 2 ms`)·인코딩(`GStreamer`/`FFmpeg`/`OpenCV` + `libx264` 및 `CUDA NVDEC→NVENC` GPU Zero-Copy)·정전 내구성 원자적 구간 분할 저장(`fdatasync`/디렉터리 `fsync`)하고, 대상 격리형 HTTP/MQTT 및 Dockerized FastAPI OpenAPI 서버와 연동하는 C++17 시스템입니다.
 
 - **시스템 설계 문서**: [docs/design.md](docs/design.md) (아키텍처 구도도, 스레드·동기화·원자적 저장 설계, 디자인 패턴/RAII, ADR, FMEA, 상용화 로드맵)
 - **인터페이스·스키마 계약서**: [docs/CONTRACTS.md](docs/CONTRACTS.md)
@@ -24,8 +24,9 @@
 ```bash
 sudo apt-get update && sudo apt-get install -y \
   build-essential clang-14 clang-tidy-14 cmake ninja-build pkg-config \
-  libopencv-dev libx264-dev libx265-dev libcurl4-openssl-dev \
-  libmosquitto-dev nlohmann-json3-dev libgtest-dev libgmock-dev \
+  libopencv-dev libx264-dev libx265-dev libavformat-dev libavcodec-dev libavutil-dev \
+  libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-good gstreamer1.0-libav \
+  libcurl4-openssl-dev libmosquitto-dev nlohmann-json3-dev libgtest-dev libgmock-dev \
   ffmpeg mosquitto-clients shellcheck stress-ng python3-venv python3-pip
 ```
 
@@ -45,12 +46,12 @@ cmake --preset tsan
 setarch "$(uname -m)" -R cmake --build --preset tsan
 ```
 
-### 1.3 수집기 로컬 단독 실행 (4채널 1080p 30fps, 10초 분할 저장)
+### 1.3 수집기 로컬 단독 실행 (최종 채택 구성별 예시)
 
 ```bash
 RECORDER="$HOME/build/sv-recorder/release/sv_recorder"
 
-# 합성 4채널(바코드 삽입) + 시뮬레이션 센서 10Hz, 300세트(10초) × 5초 구간 분할
+# [예시 1] 빠른 검증 (합성 4채널 바코드 + 시뮬레이션 센서 10Hz, 10초 × 5초 분할)
 "$RECORDER" --no-network \
   --out "$HOME/sv-data/quickstart" \
   --channels 4 --width 1920 --height 1080 --fps 30 \
@@ -58,6 +59,29 @@ RECORDER="$HOME/build/sv-recorder/release/sv_recorder"
 
 # 독립 검증기로 Annex-B(SPS/PPS+IDR), 바코드, frames/sets/sensors CSV, manifest 일괄 검증
 python3 tools/verify_run.py "$HOME/sv-data/quickstart"/run_* --channels 4
+
+# [예시 2] CPU 다채널 최종 채택 구성 (GStreamer I420 + libx264 + Lock-Free SPSC + 50 ms 배치 집계)
+"$RECORDER" --no-network \
+  --source-mode gstreamer --codec x264 --decoder-threads 1 \
+  --queue-mode spsc --status-batch-ms 50 \
+  --out "$HOME/sv-data/gst-run" --channels 4 --width 1920 --height 1080 --fps 30 \
+  --segment-sec 10 --max-sets 300 --loop \
+  --input "$HOME/sv-data/samples/H/channel_0.mp4" \
+  --input "$HOME/sv-data/samples/H/channel_1.mp4" \
+  --input "$HOME/sv-data/samples/H/channel_2.mp4" \
+  --input "$HOME/sv-data/samples/H/channel_3.mp4"
+
+# [예시 3] GPU 4K Zero-Copy 최종 채택 구성 (CUDA NVDEC -> HEVC NVENC, CPU 복사 0회)
+# (현장 1채널 단절 시 생존 채널 보존이 필요하면 --drop-policy preserve 추가)
+"$RECORDER" --no-network \
+  --source-mode cuda --codec hevc_nvenc \
+  --queue-mode spsc --status-batch-ms 50 \
+  --out "$HOME/sv-data/cuda-4k-run" --channels 4 --width 3840 --height 2160 --fps 30 \
+  --segment-sec 10 --max-sets 300 --loop \
+  --input "$HOME/sv-data/samples/4K/channel_0.mp4" \
+  --input "$HOME/sv-data/samples/4K/channel_0.mp4" \
+  --input "$HOME/sv-data/samples/4K/channel_0.mp4" \
+  --input "$HOME/sv-data/samples/4K/channel_0.mp4"
 ```
 
 ### 1.4 Docker Compose 전체 관제 스택 실행 (FastAPI OpenAPI + Mosquitto + 수집기)
@@ -66,22 +90,24 @@ python3 tools/verify_run.py "$HOME/sv-data/quickstart"/run_* --channels 4
 # 1) MQTT 브로커 + FastAPI OpenAPI 서버 기동 (고정 포트 지정)
 SV_API_HOST_PORT=8000 SV_BROKER_HOST_PORT=1883 docker compose up -d --build
 
-# 2) 수집기를 대기(--idle) 모드로 기동 (HTTP 25s 보고 + MQTT video/status·video/control 연동)
+# 2) 수집기를 대기(--idle) + 대상 제어 잠금(--require-target-id) 모드로 기동
+#    (원격 제어 자체를 차단하고 상태 보고만 하려면 --disable-remote-control 사용)
 "$HOME/build/sv-recorder/release/sv_recorder" \
-  --config config/default_config.json --idle \
+  --config config/default_config.json --idle --require-target-id \
+  --queue-mode spsc --status-batch-ms 50 \
   --out "$HOME/sv-data/live-run" --segment-sec 10 \
   --http-url http://127.0.0.1:8000/status \
   --mqtt-host 127.0.0.1 --mqtt-port 1883 &
 
-# 3) REST API로 녹화 시작 / 상태 조회 / 중지 제어
+# 3) REST API로 특정 수집기(target_collector_id) 지정 시작 / 상태 조회 / 중지 제어
 curl -s http://127.0.0.1:8000/status | python3 -m json.tool
 curl -s -X POST http://127.0.0.1:8000/control \
   -H 'Content-Type: application/json' \
-  -d '{"command":"start","command_id":"demo-start-1"}'
+  -d '{"command":"start","command_id":"demo-start-1","target_collector_id":"sv-01"}'
 sleep 12
 curl -s -X POST http://127.0.0.1:8000/control \
   -H 'Content-Type: application/json' \
-  -d '{"command":"stop","command_id":"demo-stop-1"}'
+  -d '{"command":"stop","command_id":"demo-stop-1","target_collector_id":"sv-01"}'
 
 # 4) 스택 정리
 docker compose down -v
@@ -124,11 +150,11 @@ python3 -m unittest tests/tools/test_verifiers.py -v
 
 | 구분 | 검증 ID | 검증한 기능 및 확인 내용 | 결과 |
 |---|---|---|---|
-| **빌드·정적·새니타이저** | `gate.sh` | Release `159/159`, `shellcheck` 7/7, `clang-tidy` 29 TUs(0 경고), ASan+UBSan `159/159`, Clang TSan `155/155` + 동시성 50회 반복 + 100회 재시작, `SV_CORE_ONLY` `155/155` | **PASS** (180 s) |
-| **CLI·설정·단위/통합** | `ST-01`–`03` | `--validate-only` 정상/오류 종료 코드, 단위·통합 스위트, `server/tests` API 계약 테스트 37/37 | **PASS** |
-| **동기화·분할·단독 디코딩** | `ST-04`–`06` | 3ch·4ch 1080p 합성/파일 입력, 구간 분할(`segment_000~002`), 각 구간 첫 AU `SPS/PPS+IDR`, 오프셋 위반(`>2 ms`)·결손 틱의 세트 단위 드롭 및 빈 영상 구간(`video_empty=true`) 처리 | **PASS** |
-| **센서·백프레셔·I/O 실패** | `ST-07`–`09` | CSV malformed 행 복구 및 오프라인 경계 조인(`D-1/D/D+1`), 느린 인코더/디스크 백프레셔 시 채널 정렬 유지, 쓰기·rename 실패 시 `.part` 비공개 및 이전 구간 보존 | **PASS** |
-| **HTTP·MQTT·OpenAPI E2E** | `ST-10`–`14` | 최초 `404` → 기동 첫 `POST(H0)` 및 25초 주기(`H1`–`H3`), `POST /control` `start/stop` `202`, 동일 `command_id` 멱등/`409` 충돌/`422` 스키마 거부, 역순 `POST /status` `200` 유지, API 다운(`T_recover 18.841 s`) 및 브로커 재시작(`T_recover 4.030 s`) 자동 복구 | **PASS** |
+| **빌드·정적·새니타이저** | `gate.sh` | Release `243/243`, `shellcheck` clean, `clang-tidy` 0 경고, ASan+UBSan `243/243`, Clang TSan `195/195` + 동시성 반복·100회 재시작, `SV_CORE_ONLY` PASS | **PASS** |
+| **CLI·설정·단위/통합** | `ST-01`–`03` | `--validate-only` 정상/오류 종료 코드(`--channels 17` 및 호환 불가 CUDA 조합 거부), 단위·통합 스위트, `server/tests` API 계약 테스트 `47/47`, 도구 테스트 `40/40` | **PASS** |
+| **동기화·분할·단독 디코딩** | `ST-04`–`06` | 3ch·4ch 1080p 합성/파일 입력, 구간 분할(`segment_000~002`), 각 구간 첫 AU `SPS/PPS+IDR`, 오프셋 위반(`>2 ms`)·결손 틱의 세트 단위 드롭(`strict`) 및 생존 채널 보존(`preserve`) 검증 | **PASS** |
+| **센서·백프레셔·정전 내구성** | `ST-07`–`09` | CSV malformed 행 복구 및 오프라인 경계 조인(`D-1/D/D+1`), 느린 인코더/디스크 백프레셔 시 채널 정렬 유지, 전 파일 `fdatasync`/디렉터리 `fsync` 및 쓰기·rename 실패 시 `.part` 비공개 보존 | **PASS** |
+| **HTTP·MQTT·OpenAPI E2E** | `ST-10`–`14` | 최초 `404` → 기동 첫 `POST(H0)` 및 25초 주기(`H1`–`H3`), `POST /control` `start/stop` `202` + `target_collector_id` 라우팅·거부, 동일 `command_id` 멱등/`409` 충돌/`422` 스키마 거부, 역순 `POST /status` `200` 유지, API 다운(`T_recover 23.681 s`) 및 브로커 재시작(`T_recover 3.966 s`) 자동 복구 | **PASS** |
 | **크래시·LWT·정상 종료** | `ST-15`–`16` | `SIGKILL` 직후 브로커 LWT `video/availability` `retained offline` 확인, 재기동 시 잔여 `.part` `incomplete_segments` 집계 보고, `SIGTERM` 정상 드레인 및 종료 코드 0 확인 | **PASS** |
 
 ---
@@ -242,16 +268,16 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 
 | 비교 실험 | 조건 | 주요 실측 결과 |
 |---|---|---|
-| **실시간 파이프라인 Raw `YUV420p` vs `libx264`** | 4ch 1080p30 L, 2 s 워밍업 + 10 s 측정 (`fdatasync` 포함) | Raw: **`4.24 GB`** (`246.23 MB/s`, `28.100 fps`) vs `libx264`: **`427 KB`** (`30.000 fps`, 용량 **약 9,900× 절감**) |
-| **오프라인 4채널 동시 인코딩 `x264` vs `x265`** | `ffmpeg` 순수 코덱, 1080p L/H 콘텐츠 | `x264`: **`3809.5 fps (L)` / `2711.9 fps (H)`** vs `x265`: `663.9 fps (L)` / `189.3 fps (H)` (`x264`가 고엔트로피 기준 **14.3× 빠름**). L 콘텐츠 동일 SSIM-Y 기준 `x265`가 `18.76%` 비트레이트 절감 |
+| **실시간 파이프라인 Raw `YUV420p` vs `libx264`** | 4ch 1080p30 L, 2 s 워밍업 + 10 s 측정 (`fdatasync` 포함) | Raw: **`4.12 GB`** (`221.29 MB/s`, `27.100 fps`) vs `libx264`: **`428 KB`** (`30.000 fps`, 용량 **약 9,600× 절감**) |
+| **오프라인 4채널 동시 인코딩 `x264` vs `x265`** | `ffmpeg` 순수 코덱, 1080p L/H 콘텐츠 | `x264`: **`4067.8 fps (L)` / `2412.1 fps (H)`** vs `x265`: `661.2 fps (L)` / `184.3 fps (H)` (`x264`가 고엔트로피 기준 **13.1× 빠름**). L 콘텐츠 동일 SSIM-Y 기준 `x265`가 `18.76%` 비트레이트 절감 |
 | **레이트 컨트롤 용량 예측성 (`x264` H 콘텐츠)** | `CRF 23` vs `ABR 6M` vs `ABR 6M + VBV (6M/12M)` | `CRF 23`: `24.1 Mbps` (IDR 피크 `183 KB`), `ABR 6M`: `6.6 Mbps` (IDR 피크 `248 KB`), **`VBV 6M/12M`**: `6.98 Mbps` (**IDR 피크 `78 KB`로 3× 억제**, 1초 창 변동계수 CV `0.265 → 0.206`) |
 
-#### (3) vCPU 제한 · 소크 안정성 · 벤치마크 기반 실측 최적화 (`9a3de1f`)
+#### (3) vCPU 제한 · 소크 안정성 · 벤치마크 기반 실측 최적화 (`9a3de1f` · `ab14604`)
 
-- **2 vCPU 과부하 스트레스 (`taskset -c 0,2`)**: `23.200 fps`로 저하되나 **`verify_run.py PASS`** — 극한 자원 부족에서도 채널 정합성과 구간 단독 디코딩 무결성이 깨지지 않음을 확인.
-- **소크 테스트 중 발견한 루프 병목 최적화 (`FileVideoSource`)**: 최초 60초 소크(`E-soak-mini`)에서 10초 루프 경계마다 `cv::VideoCapture::open()`이 4채널×16스레드(64개 FFmpeg 디코더 스레드)를 재생성하며 2프레임 드롭(`29.800 fps`)과 RSS 상승(`+1236 MiB/10m`)을 유발함을 발견했습니다. `cv::CAP_PROP_POS_FRAMES=0` 시크 우선(비지원 컨테이너 폴백)으로 수정한 결과:
-  - M4 File 입력: **`29.800 fps → 30.000 fps`**, `sync_rate` `0.9933 → 1.0000`, CPU `3.179 → 2.958 cores` (-7%)
-  - 60초 소크: FD `15` 고정, 스레드 `91` 고정, RSS는 최초 시크 이후 **`893.5 MiB` 평탄 수렴**(`t=51~60 s` 변동 `+4 KiB`).
+- **2 vCPU 과부하 스트레스 (`taskset -c 0,2`)**: `22.700 fps`로 저하되나 **`verify_run.py PASS`** — 극한 자원 부족에서도 채널 정합성과 구간 단독 디코딩 무결성이 깨지지 않음을 확인.
+- **소크 테스트 중 발견한 루프 병목 최적화 (`FileVideoSource`)**: 최초 60초 소크(`E-soak-mini`)에서 10초 루프 경계마다 `cv::VideoCapture::open()`이 4채널×16스레드(64개 FFmpeg 디코더 스레드)를 재생성하며 2프레임 드롭(`29.800 fps`)과 RSS 상승(`+1236 MiB/10m`)을 유발함을 발견했습니다. `cv::CAP_PROP_POS_FRAMES=0` 시크 우선(비지원 컨테이너 폴백) 및 후속 상용 하드닝(`fs::space()` 캐싱·`SyncMonitor` O(1) 히스토그램)까지 적용한 결과:
+  - M4 File 입력: **`29.800 fps → 30.000 fps`**, `sync_rate` `0.9933 → 1.0000`, CPU **`3.179 → 2.801 cores` (-11.9%)** (전 파일 `fdatasync` + 디렉터리 `fsync` 활성 상태)
+  - 60초 소크: FD `14` 고정, 스레드 `91` 고정, 전 구간 `verify_run.py PASS`.
 
 ### 4.3 4단 Zero-Copy 백엔드 · 16채널/4K 스케일링 & 마이크로벤치마크 비교 평가
 
@@ -318,28 +344,30 @@ bash tools/offline_codec_bench.sh --out "$HOME/sv-data/bench/offline"
 
 ```text
 .
-├── README.md                          # 빌드/실행, 스모크·GTest·성능 테스트 요약 및 재현 가이드
+├── README.md                          # 빌드/실행, 스모크·GTest·4단 Zero-Copy 성능 테스트 요약 및 재현 가이드
 ├── docs/
-│   ├── design.md                      # 시스템 설계 문서 (아키텍처, 동시성, 패턴/RAII, ADR, FMEA, 상용화 로드맵)
+│   ├── design.md                      # 시스템 설계 문서 (아키텍처, 동시성, 패턴/RAII, ADR 1–8, FMEA, 상용화 로드맵)
 │   ├── CONTRACTS.md                   # C++ API, CLI, 디스크 스키마, REST/MQTT 권위 계약서
-│   ├── TEST_SPECIFICATION.md          # GTest Living Documentation (190건 자동 생성 명세서)
+│   ├── TEST_SPECIFICATION.md          # GTest Living Documentation (243건 자동 생성 명세서)
 │   └── reports/
-│       ├── perf_report.md             # 4채널 멀티코덱·안정성 벤치마크 리포트
+│       ├── perf_report.md             # 4채널 멀티코덱·레이트 컨트롤·안정성 벤치마크 리포트
+│       ├── zero_copy_bench_report.md  # 4단 Zero-Copy · 4ch/8ch/16ch FHD & 4ch 4K 비교 리포트
+│       ├── spsc_16ch_report.md        # 16채널 Lock-Free SPSC vs Mutex 비교 리포트
 │       ├── gtest/gtest_summary.json   # GTest 변형별 기계 판독 요약 JSON
 │       └── smoke/.../smoke_report.md  # Full E2E Smoke 47/47 PASS 실행 리포트
-├── include/sv/                        # C++17 공개 헤더 (24개)
+├── include/sv/                        # C++17 공개 헤더 (25개, HwFrameHandle · SpscRingBuffer 포함)
 ├── src/
-│   ├── core/                          # sv_core (표준 라이브러리 전용 파이프라인·동기화·저장·제어)
-│   ├── media/                         # sv_media (OpenCV, libx264) + sv_bench (Raw, Preloaded, NullSink)
-│   ├── net/                           # sv_net (libcurl, libmosquitto, JSON 직렬화)
-│   └── app/                           # sv_recorder CLI 및 Factory 조립
-├── server/                            # FastAPI OpenAPI 서버, SQLite 저장소, MQTT 브리지, 계약 테스트(37건)
+│   ├── core/                          # sv_core (표준 라이브러리 전용 파이프라인·SPSC·O(1) SyncMonitor·fdatasync 저장·제어)
+│   ├── media/                         # sv_media (GStreamer, FFmpeg CPU, CUDA NVDEC/NVENC, OpenCV, libx264) + sv_bench
+│   ├── net/                           # sv_net (libcurl, libmosquitto 대상 격리 제어, JSON 직렬화)
+│   └── app/                           # sv_recorder CLI(1–16ch, 멀티 백엔드, 정책 플래그) 및 Factory 조립
+├── server/                            # FastAPI OpenAPI 서버, SQLite 저장소, MQTT 브리지(target 라우팅), 계약 테스트(47건)
 ├── tests/
-│   ├── unit/                          # GTest 단위 테스트 9개 바이너리 (LSP, GMock, 장애 매트릭스 포함)
-│   ├── integration/                   # GTest 통합 테스트 4개 바이너리 (x264, OpenCV, Net, Bench)
+│   ├── unit/                          # GTest 단위 테스트 12개 바이너리 (LSP, GMock, Pool/SPSC A/B, 정책·하드닝 포함)
+│   ├── integration/                   # GTest 통합 테스트 7개 바이너리 (GStreamer, FFmpeg, CUDA/NVENC, x264, Net, Bench)
 │   ├── e2e/                           # Docker Compose E2E 타임라인 테스트
-│   └── tools/                         # 독립 검증기(22건) 및 Living Docs 생성기(17건) 단위 테스트
-├── tools/                             # gate.sh, smoke_test.sh, bench_suite.sh, verify_run.py, run_gtest_docs.sh 등
+│   └── tools/                         # 독립 검증기 및 Living Docs 생성기 단위 테스트 (40건)
+├── tools/                             # gate.sh, smoke_test.sh, bench_suite.sh, zero_copy_bench.sh, verify_run.py 등
 ├── compose.yaml                       # Mosquitto + FastAPI Docker Compose 정의
 └── config/default_config.json         # 기본 수집기 설정
 ```
