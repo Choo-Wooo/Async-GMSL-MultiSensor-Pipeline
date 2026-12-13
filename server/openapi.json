@@ -85,6 +85,12 @@
               }
             ],
             "title": "Target Boot Seq"
+          },
+          "target_collector_id": {
+            "minLength": 1,
+            "pattern": "^[^/+#\\x00]+$",
+            "title": "Target Collector Id",
+            "type": "string"
           }
         },
         "required": [

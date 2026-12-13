@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from uuid import uuid4
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator
+from pydantic.json_schema import SkipJsonSchema
 
 
 def validate_utc(value: str) -> str:
@@ -120,6 +121,20 @@ class Command(Model):
     command: Literal["start", "stop"]
     command_id: Identifier = Field(default_factory=lambda: uuid4().hex)
     target_boot_seq: Count | None = None
+    target_collector_id: Annotated[Identifier, Field(pattern=r"^[^/+#\x00]+$")] | SkipJsonSchema[None] = Field(
+        default_factory=lambda: None
+    )
+
+    @field_validator("target_collector_id")
+    @classmethod
+    def validate_target(cls, value: str | None) -> str:
+        if value is None:
+            raise ValueError("Expected a single MQTT topic level")
+        return value
+
+
+# Keep the v1 OpenAPI component name for existing clients.
+ControlRequest = Command
 
 
 class CommandReceipt(Model):

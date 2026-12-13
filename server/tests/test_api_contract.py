@@ -323,6 +323,37 @@ def test_st11_control_accepted_202_and_published(client, payloads: PayloadFactor
     _assert_control_published(fake_mqtt, payloads, "cmd-0001", "start")
 
 
+@pytest.mark.parametrize("target", ["", 7, False, None, "a/b", "+", "#", "a\x00b"])
+def test_invalid_control_target_is_422(client, fake_mqtt, target):
+    response = client.post("/control", json={"command": "stop", "target_collector_id": target})
+    assert response.status_code == 422
+    assert not fake_mqtt.published
+
+
+@pytest.mark.parametrize("target,topic", [(None, CONTROL_TOPIC), ("east", "video/east/control")])
+def test_control_routes_to_collector(client, monkeypatch, target, topic):
+    from unittest.mock import Mock
+
+    from server.app.mqtt_bridge import MqttBridge
+
+    bridge = MqttBridge(client.app.state.store, Mock())
+    transport = Mock()
+    transport.publish.return_value.rc = 0
+    transport.publish.return_value.is_published.return_value = True
+    monkeypatch.setattr(bridge, "_client", transport)
+    monkeypatch.setattr(client.app.state, "publisher", bridge)
+    body = {"command": "stop", "command_id": "stop-east", "target_boot_seq": 7}
+    if target is not None:
+        body["target_collector_id"] = target
+    assert client.post("/control", json=body).status_code == 202
+    assert client.post("/control", json=dict(body, target_collector_id="west")).status_code == 409
+    transport.publish.assert_called_once()
+    args, kwargs = transport.publish.call_args
+    assert args[0] == topic
+    assert json.loads(args[1]) == body
+    assert kwargs == {"qos": 1, "retain": False}
+
+
 def test_st11_control_target_boot_seq_is_optional_and_forwarded(client, payloads: PayloadFactory, fake_mqtt):
     """target_boot_seq is optional; when present it is forwarded verbatim and
     checked by the collector (the mismatch path is exercised in the E2E run)."""

@@ -51,7 +51,9 @@ class MqttBridge:
     def publish_control(self, payload: dict) -> bool:
         if not self._client.is_connected():
             return False
-        info = self._client.publish("video/control", json.dumps(payload), qos=1, retain=False)
+        target = payload.get("target_collector_id")
+        topic = f"video/{target}/control" if target is not None else "video/control"
+        info = self._client.publish(topic, json.dumps(payload), qos=1, retain=False)
         if info.rc != mqtt.MQTT_ERR_SUCCESS:
             return False
         info.wait_for_publish(timeout=1.5)

@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from .mqtt_bridge import MqttBridge
-from .schemas import Command, CommandReceipt, Status, StatusResponse
+from .schemas import CommandReceipt, ControlRequest, Status, StatusResponse
 from .store import MemoryStatusStore, SqliteStatusStore, StatusStore
 
 
@@ -77,7 +77,7 @@ def create_app(
         409: {"description": "Conflicting command ID"},
         503: {"description": "Broker did not acknowledge"},
     })
-    def control(command: Command) -> CommandReceipt:
+    def control(command: ControlRequest) -> CommandReceipt:
         payload = command.model_dump(exclude_none=True)
         key = command.command_id
         receipt = CommandReceipt(command_id=key)
