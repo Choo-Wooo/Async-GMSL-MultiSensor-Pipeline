@@ -68,8 +68,8 @@ sv::SessionResources build(const Plan& plan, const std::shared_ptr<sv::test::Ins
     resources.sensor = std::make_unique<sv::test::FakeSensorSource>(plan.sensor, counter);
     sv::SinkFactory recording = sv::test::make_recording_sink_factory(log, plan.keep_events, counter);
     if (plan.sink_factory_throws) {
-        resources.sink_factory = [](const sv::Config&, sv::RunInfo,
-                                    sv::CommitHandler) -> std::unique_ptr<sv::ISegmentSink> {
+        resources.sink_factory = [](const sv::Config&, const sv::RunInfo&,
+                                    const sv::CommitHandler&) -> std::unique_ptr<sv::ISegmentSink> {
             throw std::runtime_error("injected sink init failure");
         };
     } else if (plan.sink_failure) {
@@ -575,6 +575,50 @@ TEST(ControllerCommands, DuplicateStartAfterStopIsIgnored) {
     EXPECT_EQ(rig.factory_calls.load(), 1);
 }
 
+TEST(ControllerCommands, OnlyTargetCollectorStartsAndRequiresTargetForStop) {
+    SV_SPEC("REQ-3.5", "", "Collector routing", "Two collectors", "Submit start and stop", "Only target acts");
+    Rig east;
+    Rig west;
+    auto cfg = east.config();
+    east.board.update([](sv::StatusSnapshot& status) { status.collector_id = "east"; });
+    cfg.network.require_target_collector_id = true;
+    sv::Controller first(cfg, east.factory(), east.clock, east.board);
+    west.board.update([](sv::StatusSnapshot& status) { status.collector_id = "west"; });
+    sv::Controller second(cfg, west.factory(), west.clock, west.board);
+
+    const sv::Command start{"A", sv::Action::Start, 7, "east"};
+    ASSERT_TRUE(first.submit(start));
+    ASSERT_TRUE(second.submit(start));
+    first.poll();
+    second.poll();
+    ASSERT_EQ(first.state(), CollectorState::Running);
+    EXPECT_EQ(second.state(), CollectorState::Idle);
+    EXPECT_EQ(west.factory_calls.load(), 0);
+    EXPECT_EQ(west.board.snapshot().last_command_result, "ignored_target_collector");
+
+    ASSERT_TRUE(first.submit({"B", sv::Action::Stop, 7}));
+    first.poll();
+    EXPECT_EQ(first.state(), CollectorState::Running);
+    EXPECT_EQ(east.board.snapshot().last_command_result, "rejected_missing_target_collector");
+    ASSERT_TRUE(first.submit({"B", sv::Action::Stop, 7, "east"}));
+    first.poll();
+    EXPECT_EQ(first.state(), CollectorState::Idle);
+}
+
+TEST(ControllerCommands, DisabledRemoteControlAllowsLocalRecording) {
+    SV_SPEC("REQ-3.5", "", "Local control", "Remote disabled", "Submit stop", "Local session continues");
+    Rig rig;
+    auto cfg = rig.config();
+    cfg.network.remote_control_enabled = false;
+    sv::Controller controller(cfg, rig.factory(), rig.clock, rig.board);
+    controller.start();
+    EXPECT_FALSE(controller.submit({"A", sv::Action::Stop, 7, cfg.collector_id}));
+    controller.poll();
+    EXPECT_EQ(controller.state(), CollectorState::Running);
+    controller.stop();
+    EXPECT_EQ(controller.state(), CollectorState::Idle);
+}
+
 TEST(ControllerCommands, TargetBootSequenceAbsentMatchingMismatching) {
     SV_SPEC("REQ-3.5", "", "target_boot_seq 없음·일치·불일치 구분",
             "boot_seq 7 보드",
@@ -620,6 +664,7 @@ TEST(ControllerCommands, SubmitFromManyThreadsIsSafe) {
     Rig rig;
     sv::Controller controller(rig.config(), rig.factory(), rig.clock, rig.board);
     std::vector<std::thread> senders;
+    senders.reserve(4);
     for (int t = 0; t < 4; ++t) {
         senders.emplace_back([&controller, t] {
             for (int i = 0; i < 10; ++i) {

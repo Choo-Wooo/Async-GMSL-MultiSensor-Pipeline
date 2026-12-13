@@ -15,6 +15,8 @@ public:
     void generation_changed();
     void stop();
     [[nodiscard]] SyncStatus sync_status(TimePoint now) const override;
+    // Bytes allocated for exact offsets or histogram counters.
+    [[nodiscard]] std::size_t offset_storage_bytes() const;
 private:
     struct Impl;
     std::unique_ptr<Impl> impl_;

@@ -67,7 +67,8 @@ std::string status_json(const StatusSnapshot& s) {
 std::optional<Command> parse_command(const std::string& payload) {
     const auto j = Json::parse(payload, nullptr, false);
     if (!j.is_object() || !j.contains("command") || !j.contains("command_id") ||
-        !j.at("command_id").is_string() || j.size() != (j.contains("target_boot_seq") ? 3U : 2U)) {
+        !j.at("command_id").is_string() ||
+        j.size() != 2U + j.contains("target_boot_seq") + j.contains("target_collector_id")) {
         return std::nullopt;
     }
     Command cmd;
@@ -79,6 +80,12 @@ std::optional<Command> parse_command(const std::string& payload) {
         const auto& target = j.at("target_boot_seq");
         if (!target.is_number_unsigned()) return std::nullopt;
         cmd.target_boot_seq = target.get<std::uint64_t>();
+    }
+    if (j.contains("target_collector_id")) {
+        const auto& target = j.at("target_collector_id");
+        if (!target.is_string()) return std::nullopt;
+        cmd.target_collector_id = target.get<std::string>();
+        if (cmd.target_collector_id->empty()) return std::nullopt;
     }
     return cmd;
 }

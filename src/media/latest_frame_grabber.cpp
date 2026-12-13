@@ -16,6 +16,7 @@ struct LatestFrameGrabber::Impl {
         if (!source) throw std::invalid_argument("Missing live video source");
         metadata = source->traits();
         metadata.live = true;
+        metadata.owns_pool = true;
     }
     Impl(const Impl&) = delete;
     Impl& operator=(const Impl&) = delete;

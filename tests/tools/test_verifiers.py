@@ -484,6 +484,39 @@ class VerifyRunTest(unittest.TestCase):
         rep = run_verify(self.base_run, self.gt, expected_width=1920, expected_height=1080)
         self.assertFailsWith(rep, "manifest")
 
+    def test_03_preserved_tracks_require_matching_masks_and_manifest(self) -> None:
+        seg = os.path.join(self.copy_run("preserved"), "segment_002")
+        sets = os.path.join(seg, "sets.csv")
+        header, rows = _read_csv(sets)
+        for row in rows:
+            if row["verdict"] == "accepted":
+                row["missing_mask"] = "2"
+                row["ch1_publish_ns"] = ""
+            else:
+                row["missing_mask"] = "15"
+                for channel in range(N_CH):
+                    row[f"ch{channel}_publish_ns"] = ""
+        _rewrite_csv(sets, header, rows)
+        frames = os.path.join(seg, "frames.csv")
+        columns, index = _read_csv(frames)
+        _rewrite_csv(frames, columns, [r for r in index if r["channel"] != "1"])
+        os.remove(os.path.join(seg, "channel_1.h264"))
+        path = os.path.join(seg, "manifest.json")
+        manifest = read_json(path)
+        manifest["files"] = [e for e in manifest["files"] if e["path"] != "channel_1.h264"]
+        write_bytes(path, json.dumps(manifest).encode())
+        refresh_manifest(seg)
+        self.assertFailsWith(run_verify(seg, self.gt), "sync_recompute", "frames_sets", "files")
+        manifest = read_json(path)
+        manifest["drop_policy"] = "preserve"
+        write_bytes(path, json.dumps(manifest).encode())
+        rep = run_verify(seg, self.gt)
+        self.assertEqual(rep["status"], "PASS", rep["hard_failures"])
+        rows[-1]["missing_mask"] = "0"
+        _rewrite_csv(sets, header, rows)
+        refresh_manifest(seg)
+        self.assertFailsWith(run_verify(seg, self.gt), "sync_recompute", "frames_sets", "files")
+
     # ------------------------------------------------------- counterexamples
     def test_10_sps_removed_rejected_even_though_ffprobe_exits_zero(self) -> None:
         run = self.copy_run("no_sps")

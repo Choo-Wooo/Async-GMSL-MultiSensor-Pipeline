@@ -14,11 +14,16 @@ void require(bool condition, const char* message) {
     if (!condition) throw std::invalid_argument(message);
 }
 
-void validate_source(const VideoSourceConfig& source) {
+void validate_source(const VideoSourceConfig& source, Codec codec) {
     require(!source.valueless_by_exception(), "missing video source");
     if (const auto* file = std::get_if<FileSourceConfig>(&source)) {
         require(!file->path.empty(), "empty video path");
         require(file->decoder_threads >= 0, "negative decoder thread count");
+        if (file->backend == FileBackend::FfmpegCuda) {
+            require(!file->preloaded, "CUDA decoding cannot be preloaded");
+            require(codec == Codec::H264Nvenc || codec == Codec::HevcNvenc,
+                    "CUDA decoding requires an NVENC encoder");
+        }
     } else if (const auto* webcam = std::get_if<WebcamSourceConfig>(&source)) {
         require(webcam->device >= 0, "negative webcam index");
     } else if (const auto* stream = std::get_if<NetworkSourceConfig>(&source)) {
@@ -58,7 +63,7 @@ void validate_config(const Config& config) {
     require(!config.out.empty(), "empty output path");
     const auto channels = config.sources.size();
     require(channels >= 1 && channels <= 16, "expected one to sixteen channels");
-    for (const auto& source : config.sources) validate_source(source);
+    for (const auto& source : config.sources) validate_source(source, config.codec);
 
     const auto& video = config.video;
     const auto bytes = video.i420_bytes();
@@ -76,6 +81,8 @@ void validate_config(const Config& config) {
             "invalid prefetch interval");
     require(config.queue_mode == QueueMode::Mutex || config.queue_mode == QueueMode::LockFreeSpsc,
             "invalid queue mode");
+    require(config.drop_policy == DropPolicy::StrictAllChannels ||
+            config.drop_policy == DropPolicy::PreserveAvailable, "invalid drop policy");
     require(config.status_batch_ms >= 0 && config.status_batch_ms <= max_ns / 1'000'000,
             "invalid status batch interval");
     if (config.max_sets) {

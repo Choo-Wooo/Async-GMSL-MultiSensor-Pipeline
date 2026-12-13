@@ -52,19 +52,20 @@ struct EncodeFanout::Spsc {
     }
 
     bool push(std::vector<EncodeJob>& jobs) {
-        if (jobs.size() != channels.size() || !producer.enter()) return false;
+        if (!producer.enter()) return false;
         // Only this producer adds jobs, so a free slot stays free until publication.
-        for (const auto& channel : channels) {
-            if (channel->ring.size_approx() >= depth) {
+        for (const auto& job : jobs) {
+            if (channels[job.frame.info.channel]->ring.size_approx() >= depth) {
                 producer.leave();
                 return false;
             }
         }
-        for (std::size_t i = 0; i < channels.size(); ++i) {
-            if (!channels[i]->ring.try_push(std::move(jobs[i]))) std::terminate();
+        for (auto& job : jobs) {
+            auto& channel = *channels[job.frame.info.channel];
+            if (!channel.ring.try_push(std::move(job))) std::terminate();
+            channel.signal();
         }
         producer.leave();
-        for (auto& channel : channels) channel->signal();
         return true;
     }
 
@@ -106,7 +107,8 @@ struct EncodeFanout::Spsc {
     std::atomic<bool> closed{false};
 };
 
-EncodeFanout::EncodeFanout(std::size_t channels, std::size_t capacity, QueueMode mode) {
+EncodeFanout::EncodeFanout(std::size_t channels, std::size_t capacity, QueueMode mode, DropPolicy policy)
+    : policy_(policy) {
     if (!channels || !capacity) throw std::invalid_argument("empty fanout");
     if (mode == QueueMode::LockFreeSpsc) {
         spsc_ = std::make_unique<Spsc>(channels, capacity);
@@ -120,16 +122,25 @@ EncodeFanout::~EncodeFanout() = default;
 
 bool EncodeFanout::try_push(std::vector<EncodeJob> jobs) {
     static_assert(std::is_nothrow_move_constructible_v<EncodeJob>);
+    const auto channels = spsc_ ? spsc_->channels.size() : rings_.size();
+    if (jobs.empty() || (policy_ == DropPolicy::StrictAllChannels && jobs.size() != channels))
+        return false;
+    // Duplicate destinations would invalidate the one-slot capacity check.
+    for (std::size_t i = 0; i < jobs.size(); ++i) {
+        const auto ch = jobs[i].frame.info.channel;
+        if (ch >= channels || (i && jobs[i - 1].frame.info.channel >= ch)) return false;
+    }
     if (spsc_) return spsc_->push(jobs);
     {
         std::lock_guard<std::mutex> lock(mutex_);
-        if (closed_ || jobs.size() != rings_.size()) return false;
-        for (const auto& ring : rings_) {
+        if (closed_) return false;
+        for (const auto& job : jobs) {
+            const auto& ring = rings_[job.frame.info.channel];
             if (ring.size == ring.slots.size()) return false;
         }
-        for (std::size_t i = 0; i < rings_.size(); ++i) {
-            auto& ring = rings_[i];
-            ring.slots[(ring.head + ring.size) % ring.slots.size()].emplace(std::move(jobs[i]));
+        for (auto& job : jobs) {
+            auto& ring = rings_[job.frame.info.channel];
+            ring.slots[(ring.head + ring.size) % ring.slots.size()].emplace(std::move(job));
             ++ring.size;
         }
     }

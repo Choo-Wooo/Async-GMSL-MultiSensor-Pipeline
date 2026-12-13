@@ -495,6 +495,44 @@ TEST(SyncMonitor, MaxAndP99IncludeOffsetViolations) {
     expect_accounting_identity(status);
 }
 
+TEST(SyncMonitor, BoundsOffsetStorageAndKeepsViolationsAfterPromotion) {
+    SV_SPEC("REQ-3.2", "INV-3,INV-4", "장시간 관측 시 오프셋 통계",
+            "4096개까지 정확한 오프셋을 저장",
+            "위반을 포함해 100000개를 관측",
+            "저장 공간은 고정되고 p99 오차는 0.002ms 이내이며 최댓값은 정확함");
+    sv::SyncMonitor monitor;
+    for (std::uint64_t i = 0; i < 4096; ++i)
+        monitor.observe(record(i, sv::DropReason::Offset, 7'123'456), at_tick(i));
+    EXPECT_DOUBLE_EQ(monitor.sync_status(at_tick(4095)).p99_offset_ms, 7.123456);
+    EXPECT_EQ(monitor.offset_storage_bytes(), 4096U * sizeof(std::int64_t));
+
+    monitor.observe(record(4096, sv::DropReason::Offset, 1'234'567'891), at_tick(4096));
+    const auto bytes = monitor.offset_storage_bytes();
+    EXPECT_EQ(bytes, 19'901U * sizeof(std::uint64_t));
+    for (std::uint64_t i = 4097; i < 100'000; ++i)
+        monitor.observe(record(i, sv::DropReason::None, 123), at_tick(i));
+    const auto status = monitor.sync_status(at_tick(100'000));
+    EXPECT_EQ(monitor.offset_storage_bytes(), bytes);
+    EXPECT_NEAR(status.p99_offset_ms, 7.123456, 0.002);
+    EXPECT_DOUBLE_EQ(status.max_offset_ms, 1234.567891);
+    EXPECT_EQ(status.dropped.offset, 4097U);
+}
+
+TEST(SyncMonitor, HistogramUsesNearestRankAcrossCoarseAndOverflowBuckets) {
+    SV_SPEC("REQ-3.2", "INV-3,INV-4", "히스토그램의 p99 순위 경계",
+            "4950개는 10.19ms, 50개는 1초 초과",
+            "1초를 초과한 관측값을 하나 추가",
+            "p99가 10.1ms에서 1000ms로 변경됨");
+    sv::SyncMonitor monitor;
+    for (std::uint64_t i = 0; i < 4950; ++i)
+        monitor.observe(record(i, sv::DropReason::Offset, 10'190'000), at_tick(i));
+    for (std::uint64_t i = 4950; i < 5000; ++i)
+        monitor.observe(record(i, sv::DropReason::Offset, 1'100'000'000), at_tick(i));
+    EXPECT_DOUBLE_EQ(monitor.sync_status(at_tick(4999)).p99_offset_ms, 10.1);
+    monitor.observe(record(5000, sv::DropReason::Offset, 1'100'000'000), at_tick(5000));
+    EXPECT_DOUBLE_EQ(monitor.sync_status(at_tick(5000)).p99_offset_ms, 1000.0);
+}
+
 TEST(SyncMonitor, ReportsSourceTraits) {
     SV_SPEC("REQ-3.2", "", "소스 traits 보고",
             "host_observation traits로 생성한 모니터",

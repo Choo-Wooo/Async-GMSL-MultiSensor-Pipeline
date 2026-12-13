@@ -1,13 +1,32 @@
 #include "sv/sync_monitor.hpp"
 
 #include <algorithm>
-#include <queue>
+#include <array>
 #include <stdexcept>
 #include <utility>
 
 namespace sv {
 namespace {
 double milliseconds(std::int64_t ns) { return static_cast<double>(ns) / 1e6; }
+
+constexpr std::size_t fine_bins = 10'000;
+constexpr std::size_t overflow_bin = fine_bins + 9'900;
+constexpr std::int64_t fine_limit_ns = 10'000'000;
+using Exact = std::array<std::int64_t, 4096>;
+using Histogram = std::array<std::uint64_t, overflow_bin + 1>;
+
+std::size_t bucket(std::int64_t ns) {
+    if (ns <= 0) return 0;
+    if (ns < fine_limit_ns) return static_cast<std::size_t>(ns / 1000);
+    if (ns >= 1'000'000'000) return overflow_bin;
+    return fine_bins + static_cast<std::size_t>((ns - fine_limit_ns) / 100'000);
+}
+
+// Report the lower edge of each bucket, including 1 s for overflow.
+std::int64_t lower_edge(std::size_t index) {
+    if (index < fine_bins) return static_cast<std::int64_t>(index) * 1000;
+    return fine_limit_ns + static_cast<std::int64_t>(index - fine_bins) * 100'000;
+}
 }
 
 struct SyncMonitor::Impl {
@@ -20,8 +39,9 @@ struct SyncMonitor::Impl {
     std::optional<TimePoint> last_pass;
     std::uint64_t passes{}, failures{};
     std::vector<std::optional<std::uint64_t>> epochs;
-    std::priority_queue<std::int64_t> lower;
-    std::priority_queue<std::int64_t, std::vector<std::int64_t>, std::greater<>> upper;
+    std::unique_ptr<Exact> exact = std::make_unique<Exact>();
+    std::unique_ptr<Histogram> histogram;
+    std::uint64_t offset_count{};
 
     void reset_lock() {
         status.locked = false;
@@ -33,20 +53,33 @@ struct SyncMonitor::Impl {
         if (last_pass && now - *last_pass >= freshness) reset_lock();
     }
 
-    // Keep exactly floor(N/100) largest observations above the nearest rank.
     void offset(std::int64_t value) {
-        lower.push(value);
-        if (upper.size() < (lower.size() + upper.size()) / 100 ||
-            (!upper.empty() && lower.top() > upper.top())) {
-            upper.push(lower.top());
-            lower.pop();
+        if (exact && offset_count == exact->size()) {
+            histogram = std::make_unique<Histogram>();
+            for (auto ns : *exact) ++(*histogram)[bucket(ns)];
+            exact.reset();
         }
-        if (upper.size() > (lower.size() + upper.size()) / 100) {
-            lower.push(upper.top());
-            upper.pop();
+        if (exact) {
+            auto end = exact->begin() + offset_count;
+            auto pos = std::upper_bound(exact->begin(), end, value);
+            std::move_backward(pos, end, end + 1);
+            *pos = value;
+        } else {
+            ++(*histogram)[bucket(value)];
         }
+        ++offset_count;
         status.max_offset_ms = std::max(status.max_offset_ms, milliseconds(value));
-        status.p99_offset_ms = milliseconds(lower.top());
+    }
+
+    double p99_ms() const {
+        if (!offset_count) return 0;
+        auto rank = offset_count - offset_count / 100;
+        if (exact) return milliseconds((*exact)[rank - 1]);
+        for (std::size_t i = 0; i < overflow_bin; ++i) {
+            if (rank <= (*histogram)[i]) return milliseconds(lower_edge(i));
+            rank -= (*histogram)[i];
+        }
+        return milliseconds(lower_edge(overflow_bin));
     }
 };
 
@@ -115,7 +148,14 @@ void SyncMonitor::stop() { generation_changed(); }
 SyncStatus SyncMonitor::sync_status(TimePoint now) const {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     impl_->expire(now);
-    return impl_->status;
+    auto result = impl_->status;
+    result.p99_offset_ms = impl_->p99_ms();
+    return result;
+}
+
+std::size_t SyncMonitor::offset_storage_bytes() const {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    return (impl_->exact ? sizeof(Exact) : 0) + (impl_->histogram ? sizeof(Histogram) : 0);
 }
 
 } // namespace sv

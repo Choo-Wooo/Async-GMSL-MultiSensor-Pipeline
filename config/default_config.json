@@ -4,6 +4,7 @@
   "idle": false,
   "segment_sec": 180,
   "codec": "x264",
+  "drop_policy": "strict",
   "queue_depth": 3,
   "pool_slots": 8,
   "storage_capacity": 64,
@@ -27,6 +28,8 @@
   "sensor_hz": 10,
   "network": {
     "enabled": true,
+    "remote_control_enabled": true,
+    "require_target_collector_id": false,
     "http_url": "http://127.0.0.1:8000/status",
     "mqtt_host": "127.0.0.1",
     "mqtt_port": 1883,

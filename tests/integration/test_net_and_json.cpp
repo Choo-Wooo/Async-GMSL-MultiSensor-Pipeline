@@ -13,9 +13,12 @@
 #include "sv/time.hpp"
 
 #include <gtest/gtest.h>
+#include <mosquitto.h>
 #include <nlohmann/json.hpp>
 
+#include <atomic>
 #include <chrono>
+#include <cstdlib>
 #include <cmath>
 #include <memory>
 #include <set>
@@ -351,6 +354,23 @@ TEST(ParseCommand, AcceptsStartAndStopWithOptionalTargetBootSeq) {
     EXPECT_EQ(spaced->action, sv::Action::Start);
 }
 
+TEST(ParseCommand, CollectorTargetIsOptionalAndStrict) {
+    SV_SPEC("REQ-3.5", "", "Collector target", "JSON command", "Parse", "Reject malformed targets");
+    Json body = {{"command", "stop"}, {"command_id", "A"}, {"target_collector_id", "east"}};
+    auto cmd = sv::parse_command(body.dump());
+    ASSERT_TRUE(cmd);
+    EXPECT_EQ(cmd->target_collector_id, "east");
+    body["target_boot_seq"] = 7;
+    cmd = sv::parse_command(body.dump());
+    ASSERT_TRUE(cmd);
+    EXPECT_EQ(cmd->target_boot_seq, 7U);
+    EXPECT_EQ(cmd->target_collector_id, "east");
+    for (const auto& target : Json::array({"", 1, false, nullptr, Json::array()})) {
+        body["target_collector_id"] = target;
+        EXPECT_FALSE(sv::parse_command(body.dump()));
+    }
+}
+
 TEST(ParseCommand, RejectsMalformedPayloadsWithoutThrowing) {
     SV_SPEC("REQ-3.5,REQ-3.6", "", "잘못된 제어 페이로드는 예외 없이 거부",
             "빈 문자열·비JSON·알 수 없는 명령·대문자·빈 ID·음수/문자열/실수 boot_seq 등 14개 페이로드",
@@ -388,6 +408,77 @@ sv::NetworkConfig refused_endpoint() {
     network.mqtt_host = "127.0.0.1";
     network.mqtt_port = 1;
     return network;
+}
+
+TEST(NetworkIntegration, RemoteControlCanBeDisabledWithoutLosingStatus) {
+    SV_SPEC("REQ-3.5", "", "MQTT control", "Isolated broker", "Send both topics", "Status remains available");
+    // Read the test environment before starting any MQTT threads.
+    const auto* port = std::getenv("SV_TEST_MQTT_PORT"); // NOLINT(concurrency-mt-unsafe)
+    if (!port) GTEST_SKIP() << "Set SV_TEST_MQTT_PORT to an isolated local broker port";
+    sv::NetworkRuntime runtime;
+    sv::NetworkConfig config;
+    config.mqtt_port = std::stoi(port);
+    struct Observations {
+        bool subscribed{};
+        bool online{};
+        bool offline{};
+        bool status{};
+    } observed;
+    std::unique_ptr<mosquitto, decltype(&mosquitto_destroy)> probe(
+        mosquitto_new(nullptr, true, &observed), mosquitto_destroy);
+    ASSERT_TRUE(probe);
+    mosquitto_message_callback_set(probe.get(), [](mosquitto*, void* data, const mosquitto_message* msg) {
+        if (msg->retain || !msg->payload) return;
+        auto& seen = *static_cast<Observations*>(data);
+        const std::string body(static_cast<const char*>(msg->payload), static_cast<std::size_t>(msg->payloadlen));
+        if (std::string(msg->topic) == "video/availability") {
+            if (body == "online") seen.online = true;
+            if (body == "offline") seen.offline = true;
+        } else if (std::string(msg->topic) == "video/status") {
+            const auto report = Json::parse(body, nullptr, false);
+            seen.status = report.contains("collector_id") && report.at("collector_id") == "sv-it";
+        }
+    });
+    mosquitto_subscribe_callback_set(probe.get(), [](mosquitto*, void* data, int, int, const int*) {
+        static_cast<Observations*>(data)->subscribed = true;
+    });
+    ASSERT_EQ(mosquitto_connect(probe.get(), "127.0.0.1", config.mqtt_port, 20), MOSQ_ERR_SUCCESS);
+    ASSERT_EQ(mosquitto_subscribe(probe.get(), nullptr, "video/+", 1), MOSQ_ERR_SUCCESS);
+    const auto pump_until = [&probe](auto ready) {
+        const auto deadline = std::chrono::steady_clock::now() + 3s;
+        while (!ready()) {
+            if (std::chrono::steady_clock::now() >= deadline ||
+                mosquitto_loop(probe.get(), 20, 1) != MOSQ_ERR_SUCCESS) return false;
+        }
+        return true;
+    };
+    ASSERT_TRUE(pump_until([&] { return observed.subscribed; }));
+    for (bool enabled : {false, true}) {
+        SCOPED_TRACE(enabled);
+        observed = {};
+        config.remote_control_enabled = enabled;
+        std::atomic<bool> global{}, scoped{};
+        auto client = sv::make_mqtt_client(config, "sv-it");
+        client->start([&](const sv::Command& cmd) {
+            if (cmd.command_id == "global") global = true;
+            if (cmd.command_id == "scoped" && cmd.target_collector_id == "sv-it") scoped = true;
+        });
+        ASSERT_TRUE(pump_until([&] { return observed.online; }));
+        const auto send = [&probe](const char* topic, const std::string& body) {
+            return mosquitto_publish(probe.get(), nullptr, topic, static_cast<int>(body.size()),
+                                     body.data(), 1, false);
+        };
+        ASSERT_EQ(send("video/control", R"({"command":"start","command_id":"global"})"), MOSQ_ERR_SUCCESS);
+        ASSERT_EQ(send("video/sv-it/control",
+                       R"({"command":"stop","command_id":"scoped","target_collector_id":"sv-it"})"),
+                  MOSQ_ERR_SUCCESS);
+        ASSERT_TRUE(client->publish(make_full_snapshot()));
+        ASSERT_TRUE(pump_until([&] { return observed.status && (!enabled || (global && scoped)); }));
+        client->stop();
+        ASSERT_TRUE(pump_until([&] { return observed.offline; }));
+        EXPECT_EQ(global.load(), enabled);
+        EXPECT_EQ(scoped.load(), enabled);
+    }
 }
 
 TEST(NetworkIntegration, HttpPostToRefusedPortFailsWithoutThrowing) {

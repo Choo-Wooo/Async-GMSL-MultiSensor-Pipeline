@@ -50,27 +50,28 @@ std::int64_t delay_for(const VideoSourceConfig& config, std::uint64_t tick) {
 // segments advance even when no encoder has received a job for many ticks.
 struct OutputProgress {
     struct Counts {
-        std::uint64_t accepted{};
-        std::vector<std::uint64_t> emitted;
+        std::uint64_t expected{}, emitted{};
     };
-    std::map<std::uint64_t, Counts> segments;
+    std::map<std::uint64_t, std::vector<Counts>> segments;
     std::vector<std::optional<std::uint64_t>> sent;
     std::optional<std::uint64_t> closed;
 
     explicit OutputProgress(std::size_t channels) : sent(channels) {}
 
-    Counts& counts(std::uint64_t segment) {
-        auto& item = segments[segment];
-        item.emitted.resize(sent.size());
-        return item;
+    std::vector<Counts>& counts(std::uint64_t segment) {
+        return segments.try_emplace(segment, sent.size()).first->second;
     }
 
     void write(ISegmentSink& sink, WriteEvent event) {
         bool advance = false;
         if (const auto* set = std::get_if<SetRecord>(&event)) {
-            if (set->accepted()) ++counts(set->segment_id).accepted;
+            if (set->accepted()) {
+                auto& tracks = counts(set->segment_id);
+                for (std::size_t i = 0; i < tracks.size(); ++i)
+                    if (!(set->missing_mask & (std::uint64_t{1} << i))) ++tracks[i].expected;
+            }
         } else if (const auto* unit = std::get_if<AccessUnit>(&event)) {
-            ++counts(unit->segment_id).emitted.at(unit->info.channel);
+            ++counts(unit->segment_id).at(unit->info.channel).emitted;
             advance = closed && unit->segment_id <= *closed;
         } else if (const auto* done = std::get_if<SegmentDone>(&event)) {
             if (done->producer == Producer::Assembler && done->segment_id != end_stream) {
@@ -88,7 +89,7 @@ struct OutputProgress {
             bool blocked = false;
             for (const auto& entry : segments) {
                 if (entry.first > through) break;
-                if (entry.second.emitted[i] != entry.second.accepted) {
+                if (entry.second[i].emitted != entry.second[i].expected) {
                     blocked = entry.first == 0;
                     through = entry.first - 1;
                     break;
@@ -114,7 +115,6 @@ struct Session::Impl {
     const std::size_t channels;
     const TickSchedule ticks;
     const SegmentClock segments;
-    FrameSetAssembler assembler;
     EncodeFanout fanout;
     BoundedQueue<WriteEvent> storage;
     std::vector<SourceTraits> traits;
@@ -137,6 +137,7 @@ struct Session::Impl {
     std::atomic<std::int64_t> last_valid_ns{-1}, last_refresh_ns{0};
     std::vector<CaptureCount> captured;
     std::vector<EncodeCount> encoded;
+    std::vector<std::uint64_t> written; // Protected by the status board lock.
     std::vector<std::future<void>> results;
     std::vector<JoiningThread> threads;
 
@@ -144,9 +145,10 @@ struct Session::Impl {
         : config(std::move(cfg)), run{std::move(id), {}, {}}, resources(std::move(res)),
           clock(timer), board(status), channels(config.sources.size()),
           ticks(config.video.fps_num, config.video.fps_den), segments(config.segment_ns),
-          assembler(channels), fanout(channels, config.queue_depth, config.queue_mode),
+          fanout(channels, config.queue_depth, config.queue_mode, config.drop_policy),
           storage(config.storage_capacity),
-          remaining(2 * channels + 2), inputs(channels), captured(channels), encoded(channels) {
+          remaining(2 * channels + 2), inputs(channels), captured(channels), encoded(channels),
+          written(channels) {
         validate_config(config);
         if (resources.sources.size() != channels || resources.encoders.size() != channels ||
             !resources.sensor) throw std::invalid_argument("incomplete session resources");
@@ -236,12 +238,14 @@ struct Session::Impl {
             for (std::size_t i = 0; i < channels; ++i) {
                 traits.push_back(resources.sources[i]->traits());
                 const auto* file = std::get_if<FileSourceConfig>(&config.sources[i]);
-                const bool gpu_zero_copy = file && file->backend == FileBackend::FfmpegCuda;
+                const bool unused_pool = traits[i].owns_pool ||
+                    (file && file->backend == FileBackend::FfmpegCuda && !file->preloaded);
                 pools.push_back(std::make_unique<BufferPool>(
-                    gpu_zero_copy ? std::size_t{1} : config.pool_slots,
-                    gpu_zero_copy ? std::size_t{64} : config.video.i420_bytes()));
+                    unused_pool ? std::size_t{1} : config.pool_slots,
+                    unused_pool ? std::size_t{64} : config.video.i420_bytes()));
             }
-            monitor = std::make_unique<SyncMonitor>(std::chrono::seconds(1), common_traits(traits));
+            const auto common = common_traits(traits);
+            monitor = std::make_unique<SyncMonitor>(std::chrono::seconds(1), common);
             const auto lead = std::chrono::milliseconds(config.prefetch_ms);
             const auto steady = clock.now();
             const auto utc = clock.utc_now();
@@ -265,7 +269,7 @@ struct Session::Impl {
             status_ready.store(true, std::memory_order_release);
             CommitHandler commit = [this](const SegmentManifest& manifest) {
                 board.record_segment(manifest);
-                refresh_status();
+                refresh_status(&manifest);
             };
             if (resources.sink_factory) sink = resources.sink_factory(config, run, std::move(commit));
             else sink = std::make_unique<SegmentWriter>(config, run, std::move(commit));
@@ -276,7 +280,7 @@ struct Session::Impl {
             launch("sensor", [this] { sense(); });
             for (std::size_t i = 0; i < channels; ++i)
                 launch("cap" + std::to_string(i), [this, i] { capture(i); });
-            launch("assembler", [this] { assemble(); });
+            launch("assembler", [this, basis = common.sync_basis] { assemble(basis); });
         } catch (...) {
             const auto failure = std::current_exception();
             abort();
@@ -335,6 +339,16 @@ struct Session::Impl {
     void capture(std::size_t i) {
         const auto period = Nanoseconds(ticks.period_ns());
         const bool realtime = dynamic_cast<SystemClock*>(&clock) != nullptr;
+        // A publication wakes peers whose timers may still be queued by the OS.
+        // Each peer checks its own deadline and samples its own publication time.
+        const auto wait_for_target = [this, realtime](TimePoint when) {
+            if (!realtime) return clock.wait_until(when, video_stop);
+            std::unique_lock<std::mutex> lock(gate);
+            changed.wait_until(lock, when, [this, when] {
+                return video_done || eof || clock.now() >= when;
+            });
+            return !video_done && !eof;
+        };
         for (std::uint64_t tick = 0; !config.max_sets || tick < *config.max_sets; ++tick) {
             const auto target = ticks.target(run.t0, tick);
             const auto delay = delay_for(config.sources[i], tick);
@@ -345,7 +359,7 @@ struct Session::Impl {
                 });
                 if (video_done || eof) return;
             }
-            if (traits[i].live && !clock.wait_until(target, video_stop)) return;
+            if (traits[i].live && !wait_for_target(target)) return;
             auto value = resources.sources[i]->read(
                 {i, tick, run.t0, target, period, *pools[i], clock, video_stop});
             if (const auto* error = std::get_if<SourceError>(&value))
@@ -378,7 +392,7 @@ struct Session::Impl {
             }
             if (target > TimePoint::max() - Nanoseconds(delay))
                 throw std::overflow_error("publication time overflow");
-            if ((!traits[i].live || delay) && !clock.wait_until(target + Nanoseconds(delay), video_stop))
+            if ((!traits[i].live || delay) && !wait_for_target(target + Nanoseconds(delay)))
                 return;
             const auto published = relative_ns(clock.now(), run.t0);
             if (auto* frame = std::get_if<PreparedFrame>(&value)) frame->info.publish_ns = published;
@@ -393,10 +407,10 @@ struct Session::Impl {
         }
     }
 
-    void refresh_status() {
+    void refresh_status(const SegmentManifest* committed = nullptr) {
         // Sample under the board lock so a concurrent commit, poll or stop
         // cannot overwrite a newer snapshot with an earlier observation.
-        board.update([this](StatusSnapshot& s) {
+        board.update([this, committed](StatusSnapshot& s) {
             const auto now = clock.now();
             const auto elapsed = relative_ns(now, run.t0);
             auto sync = monitor->sync_status(now);
@@ -406,13 +420,19 @@ struct Session::Impl {
             if (valid >= 0) sync.last_valid_time = format_utc(run.t0_utc + Nanoseconds(valid));
             const auto duration = std::max(elapsed, ticks.target_ns(sync.expected_sets));
             const auto scale = duration > 0 ? 1e9 / static_cast<double>(duration) : 0.0;
+            if (committed && committed->complete) {
+                for (const auto& file : committed->files)
+                    if (file.channel) written.at(*file.channel) += file.count;
+            }
             for (std::size_t i = 0; i < channels; ++i) {
                 auto& channel = s.channel_status[i];
                 channel.queue_length = fanout.queue_length(i);
                 channel.source_epoch = captured[i].epoch.load(std::memory_order_relaxed);
                 channel.fps = static_cast<double>(captured[i].frames.load(std::memory_order_relaxed)) * scale;
                 channel.encoded_fps = static_cast<double>(encoded[i].frames.load(std::memory_order_relaxed)) * scale;
-                channel.written_fps = static_cast<double>(sync.written_sets) * scale;
+                const auto count = config.drop_policy == DropPolicy::PreserveAvailable
+                    ? written[i] : sync.written_sets;
+                channel.written_fps = static_cast<double>(count) * scale;
             }
             s.sync_status = std::move(sync);
             if (last_sensor)
@@ -436,7 +456,8 @@ struct Session::Impl {
         if (!config.status_batch_ms || batch_due(elapsed)) refresh_status();
     }
 
-    void assemble() {
+    void assemble(SyncBasis basis) {
+        const FrameSetAssembler assembler(channels, 2'000'000, basis, config.drop_policy);
         std::uint64_t previous = 0;
         for (std::uint64_t tick = 0; !config.max_sets || tick < *config.max_sets; ++tick) {
             const auto target = ticks.target_ns(tick);
@@ -470,10 +491,10 @@ struct Session::Impl {
             }
             auto set = assembler.assemble(tick, segment, target, deadline, std::move(batch));
             if (set.record.accepted()) {
-                // Budget one record and one output per channel before admission.
+                // Budget one record and one output per available channel before admission.
                 // Other producers can still fill the queue, so the actual writes
                 // remain blocking and no admitted access unit is discarded.
-                const auto needed = std::min(storage.capacity(), channels + 1);
+                const auto needed = std::min(storage.capacity(), set.jobs.size() + 1);
                 // Absorb a brief writer scheduling delay without allowing an
                 // indefinitely slow sink to hold up the next capture tick.
                 const auto budget = std::min(Nanoseconds(ticks.period_ns() / 8), Nanoseconds(2'000'000));

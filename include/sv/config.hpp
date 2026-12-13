@@ -38,6 +38,7 @@ struct SimulatedSensorConfig { std::uint32_t seed{42}; };
 using SensorConfig = std::variant<CsvSensorConfig, SimulatedSensorConfig>;
 enum class Codec { X264, Raw, Null, H264Nvenc, HevcNvenc };
 enum class QueueMode { Mutex, LockFreeSpsc };
+enum class DropPolicy { StrictAllChannels, PreserveAvailable };
 
 struct VideoConfig {
     int width{1920}, height{1080};
@@ -55,6 +56,8 @@ struct NetworkConfig {
     std::string mqtt_host{"127.0.0.1"};
     int mqtt_port{1883};
     TlsConfig tls{};
+    bool remote_control_enabled{true};
+    bool require_target_collector_id{false};
 };
 struct Config {
     std::string collector_id{"sv-01"};
@@ -74,6 +77,7 @@ struct Config {
     NetworkConfig network{};
     QueueMode queue_mode{QueueMode::Mutex};
     std::int64_t status_batch_ms{50}; // Zero publishes rates on every tick.
+    DropPolicy drop_policy{DropPolicy::StrictAllChannels};
 };
 
 // Throws std::invalid_argument for invalid settings. JSON belongs to the app.

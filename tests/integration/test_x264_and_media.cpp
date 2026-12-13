@@ -5,6 +5,7 @@
 #include "int_helpers.hpp"
 #include "int_spec_doc.hpp"
 #include "int_video_fixture.hpp"
+#include "../common/fake_clock.hpp"
 
 #include "sv/buffer_pool.hpp"
 #include "sv/media_adapters.hpp"
@@ -303,6 +304,8 @@ TEST_F(LatestFrameGrabberIntegration, TraitsReportHostObservationWithoutExposure
     EXPECT_EQ(traits.sync_basis, sv::SyncBasis::HostObservation);
     EXPECT_FALSE(traits.exposure_verified);
     EXPECT_TRUE(traits.live);
+    EXPECT_TRUE(traits.owns_pool);
+    EXPECT_FALSE(sv::SourceTraits{}.owns_pool);
 }
 
 TEST_F(LatestFrameGrabberIntegration, EmptySlotYieldsMissing) {
@@ -526,6 +529,72 @@ TEST_F(FileSourceIntegration, LoopRewindPreservesFrameZeroPixelsAcrossEpochs) {
 }
 
 // ============================================================ media session
+
+TEST(MediaSessionE2E, PreserveCommitsDecodableSurvivorsAndStrictDropsAll) {
+    SV_SPEC("REQ-3.2,REQ-3.3", "INV-1,INV-2,INV-5", "One channel drops out and recovers",
+            "Four synthetic channels with channel 1 missing for the first segment and the next tick",
+            "Record two segments with strict and preserve policies",
+            "Preserve writes all surviving tracks and each file decodes independently");
+    for (const auto policy : {sv::DropPolicy::StrictAllChannels, sv::DropPolicy::PreserveAvailable}) {
+        const bool preserve = policy == sv::DropPolicy::PreserveAvailable;
+        SCOPED_TRACE(preserve);
+        sv_it::TempDir tmp("dropout");
+        sv::Config config;
+        config.video = video_config(320, 240);
+        config.out = tmp.path();
+        config.max_sets = 8;
+        config.queue_depth = 8;
+        config.segment_ns = 4 * kPeriodNs;
+        config.drop_policy = policy;
+        config.queue_mode = sv::QueueMode::LockFreeSpsc;
+        config.sources.assign(4, sv::SyntheticSourceConfig{});
+        std::get<sv::SyntheticSourceConfig>(config.sources[1]).missing_ticks = {0, 1, 2, 3, 4};
+        sv::SessionResources resources;
+        for (const auto& source : config.sources) {
+            resources.sources.push_back(std::make_unique<sv::SyntheticVideoSource>(
+                config.video, std::get<sv::SyntheticSourceConfig>(source)));
+            resources.encoders.push_back(sv::make_x264_encoder(config.video));
+        }
+        resources.sensor = std::make_unique<sv::SimulatedSensorSource>(42);
+        sv::test::FakeClock clock(sv::test::WaitMode::AutoAdvance);
+        sv::StatusBoard board;
+        sv::Session session(config, "dropout", std::move(resources), clock, board);
+        session.start();
+        session.join();
+        const auto status = board.snapshot();
+        EXPECT_EQ(status.sync_status.written_sets, preserve ? 8U : 3U);
+        EXPECT_EQ(status.sync_status.dropped.missing, preserve ? 0U : 5U);
+        EXPECT_EQ(sv::SegmentWriter::count_incomplete(config.out), 0U);
+        const auto segments = sv_it::committed_segments(config.out / "run_dropout");
+        ASSERT_EQ(segments.size(), 2U);
+        for (const auto& segment : segments) {
+            const auto sets = sv_it::read_csv(segment.path / "sets.csv");
+            ASSERT_EQ(sets.rows.size(), 4U);
+            for (std::size_t i = 0; i < 4; ++i) {
+                const bool missing = segment.id == 0 || i == 0;
+                EXPECT_EQ(sets.cell(i, "missing_mask"), missing ? "2" : "0");
+                EXPECT_EQ(sets.cell(i, "verdict"), missing && !preserve ? "dropped" : "accepted");
+            }
+            for (std::size_t ch = 0; ch < 4; ++ch) {
+                const auto path = segment.path / ("channel_" + std::to_string(ch) + ".h264");
+                const auto expected = preserve && ch != 1 ? 4 : (segment.id == 0 ? 0 : 3);
+                if (!expected) {
+                    EXPECT_FALSE(fs::exists(path));
+                    continue;
+                }
+                EXPECT_EQ(sv_it::idr_prefix_error(sv_it::read_bytes(path)), "");
+                cv::VideoCapture decoder(path.string(), cv::CAP_FFMPEG);
+                ASSERT_TRUE(decoder.isOpened());
+                cv::Mat pixels;
+                int count = 0;
+                while (decoder.read(pixels)) ++count;
+                EXPECT_EQ(count, expected);
+            }
+        }
+        EXPECT_DOUBLE_EQ(status.channel_status[1].written_fps, 3.0 / 0.32);
+        EXPECT_DOUBLE_EQ(status.channel_status[2].written_fps, (preserve ? 8.0 : 3.0) / 0.32);
+    }
+}
 
 // Three file channels + CSV sensor + real x264 + SegmentWriter, D = 1 s. The
 // shortest EOF (30 frames = 1.2 s) ends the session: segment 0 holds ticks

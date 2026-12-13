@@ -46,6 +46,7 @@ set(SV_UNIT_TESTS
     buffer_pool
     bounded_queue
     sync_and_assembler
+    recording_policy
     encode_fanout
     spsc_and_batch_bench
     segment_writer_and_sensors

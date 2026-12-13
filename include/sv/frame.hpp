@@ -22,6 +22,7 @@ struct SourceTraits {
     double fps{};
     std::string clock_domain{}, reference_event{};
     bool exposure_verified{};
+    bool owns_pool{false};
 };
 
 // Borrowed for one synchronous call only. Never retain or queue this view.

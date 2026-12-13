@@ -1,9 +1,13 @@
 #include "sv/segment_writer.hpp"
 #include "sv/segment_clock.hpp"
+#include "sv/scope_exit.hpp"
 
 #include <algorithm>
+#include <cerrno>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <fcntl.h>
 #include <iomanip>
 #include <limits>
 #include <locale>
@@ -11,6 +15,7 @@
 #include <mutex>
 #include <sstream>
 #include <stdexcept>
+#include <system_error>
 #include <utility>
 #include <unistd.h>
 
@@ -18,17 +23,66 @@ namespace sv {
 namespace {
 namespace fs = std::filesystem;
 
+void fsync_directory(const fs::path& path) {
+    const int fd = ::open(path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (fd < 0) throw fs::filesystem_error("open directory", path, {errno, std::generic_category()});
+    ScopeExit cleanup([fd] { ::close(fd); });
+    if (::fsync(fd) != 0)
+        throw fs::filesystem_error("fsync directory", path, {errno, std::generic_category()});
+    cleanup.dismiss();
+    if (::close(fd) != 0)
+        throw fs::filesystem_error("close directory", path, {errno, std::generic_category()});
+}
+
+// All active segments share the same filesystem and writer lock.
+class SpaceBudget {
+    using Clock = std::chrono::steady_clock;
+public:
+    SpaceBudget(fs::path directory, std::uint64_t minimum)
+        : directory_(std::move(directory)), minimum_(minimum) {}
+
+    void refresh() {
+        available_ = fs::space(directory_).available;
+        if (available_ == std::uintmax_t(-1) || available_ < minimum_) insufficient();
+        written_ = 0;
+        checked_ = Clock::now();
+    }
+
+    void reserve(std::size_t bytes) {
+        constexpr std::uintmax_t interval = 8ULL * 1024 * 1024;
+        constexpr std::uintmax_t margin = 16ULL * 1024 * 1024;
+        const auto headroom = available_ - minimum_ - written_;
+        // Subtract only after bounds checks, including for very large frames.
+        if (written_ >= interval || bytes >= interval - written_ ||
+            bytes > headroom || headroom - bytes < margin ||
+            Clock::now() - checked_ >= std::chrono::seconds(1))
+            refresh();
+        if (bytes > available_ - minimum_ - written_) insufficient();
+        written_ += bytes;
+    }
+
+private:
+    [[noreturn]] void insufficient() const {
+        throw std::runtime_error("Insufficient space in " + directory_.string());
+    }
+    fs::path directory_;
+    std::uintmax_t minimum_, available_{}, written_{};
+    Clock::time_point checked_{};
+};
+
 struct FileClose {
     void operator()(std::FILE* file) const noexcept { std::fclose(file); }
 };
 
 class Output {
 public:
-    explicit Output(const fs::path& path) : path_(path), handle_(std::fopen(path.c_str(), "wbx")) {
+    Output(const fs::path& path, SpaceBudget& space)
+        : space_(space), path_(path), handle_(std::fopen(path.c_str(), "wbx")) {
         if (!handle_) fail("open");
     }
 
     void append(const void* data, std::size_t size) {
+        space_.reserve(size);
         if (size > std::numeric_limits<std::uint64_t>::max() - bytes_ ||
             std::fwrite(data, 1, size, handle_.get()) != size || std::ferror(handle_.get()))
             fail("write");
@@ -40,8 +94,7 @@ public:
 
     FileInfo close(std::uint64_t count, std::optional<std::size_t> channel = {}) {
         if (std::fflush(handle_.get()) != 0) fail("flush");
-        if (path_.extension() == ".yuv" && ::fdatasync(::fileno(handle_.get())) != 0)
-            fail("fdatasync");
+        if (::fdatasync(::fileno(handle_.get())) != 0) fail("fdatasync");
         if (std::fclose(handle_.release()) != 0) fail("close");
         if (fs::file_size(path_) != bytes_) fail("size check");
         return {path_.filename().string(), bytes_, count, channel};
@@ -50,6 +103,7 @@ private:
     [[noreturn]] void fail(const char* action) const {
         throw std::runtime_error(std::string(action) + " failed for " + path_.string());
     }
+    SpaceBudget& space_;
     fs::path path_;
     std::unique_ptr<std::FILE, FileClose> handle_;
     std::uint64_t bytes_{};
@@ -65,8 +119,10 @@ std::ostringstream stream() {
 std::string manifest_json(const SegmentManifest& m, const Config& config) {
     auto out = stream();
     out << "{\n  \"schema_version\":1,\"run_id\":" << std::quoted(m.run_id)
-        << ",\"T0_utc\":" << std::quoted(m.t0_utc)
-        << ",\n  \"segment_id\":" << m.segment_id
+        << ",\"T0_utc\":" << std::quoted(m.t0_utc);
+    if (config.drop_policy == DropPolicy::PreserveAvailable)
+        out << ",\"drop_policy\":\"preserve\"";
+    out << ",\n  \"segment_id\":" << m.segment_id
         << ",\"segment_duration_ns\":" << config.segment_ns
         << ",\"segment_range\":{\"start_ns\":" << m.start_ns << ",\"end_ns\":" << m.end_ns
         << "},\n  \"fps_ratio\":{\"num\":" << config.video.fps_num
@@ -94,21 +150,23 @@ std::string cell(std::optional<std::int64_t> value) {
 
 struct Track {
     std::optional<Output> video;
+    std::vector<std::uint64_t> expected;
     std::vector<std::uint64_t> ticks;
 };
 
 struct Segment {
+    SpaceBudget& space;
     fs::path part;
     Output sets, frames, sensors;
     SegmentManifest manifest;
     std::vector<Track> tracks;
-    std::vector<std::uint64_t> accepted;
     std::optional<std::uint64_t> last_tick;
     std::uint64_t frame_count{};
 
-    Segment(const fs::path& path, const Config& config, const RunInfo& run, std::uint64_t id)
-        : part(path), sets(part / "sets.csv"), frames(part / "frames.csv"),
-          sensors(part / "sensors.csv"), tracks(config.sources.size()) {
+    Segment(const fs::path& path, const Config& config, const RunInfo& run, std::uint64_t id,
+            SpaceBudget& budget)
+        : space(budget), part(path), sets(part / "sets.csv", space), frames(part / "frames.csv", space),
+          sensors(part / "sensors.csv", space), tracks(config.sources.size()) {
         manifest.run_id = run.run_id;
         manifest.t0_utc = format_utc(run.t0_utc);
         manifest.segment_id = id;
@@ -128,7 +186,7 @@ struct Segment {
         sensors.append("sample_id,sample_ns,temperature_c,humidity_pct,acceleration_m_s2,valid\n");
     }
 
-    void add(const SetRecord& set) {
+    void add(const SetRecord& set, DropPolicy policy) {
         if (last_tick && set.set_id <= *last_tick) throw std::runtime_error("Unordered set IDs");
         last_tick = set.set_id;
         auto row = stream();
@@ -147,7 +205,15 @@ struct Segment {
         }
         row << ',' << set.missing_mask << ',' << cell(set.offset_ns) << ',' << set.lateness_ns;
         if (set.accepted()) {
-            accepted.push_back(set.set_id);
+            const auto missing = policy == DropPolicy::PreserveAvailable ? set.missing_mask : 0;
+            bool has_video = false;
+            for (std::size_t i = 0; i < tracks.size(); ++i) {
+                if (missing & (std::uint64_t{1} << i)) continue;
+                tracks[i].expected.push_back(set.set_id);
+                has_video = true;
+            }
+            if (!has_video) throw std::runtime_error("Accepted set has no available channels");
+            ++manifest.accepted_sets;
             row << ",accepted,\n";
         } else {
             row << ",dropped," << to_string(set.drop_reason) << '\n';
@@ -180,7 +246,7 @@ struct Segment {
             if (config.codec == Codec::Raw) ext = ".yuv";
             else if (config.codec == Codec::HevcNvenc) ext = ".h265";
             const auto name = "channel_" + std::to_string(info.channel) + ext;
-            track.video.emplace(part / name);
+            track.video.emplace(part / name, space);
         }
         // Index exactly the contiguous range appended to this channel.
         const auto offset = track.video->offset();
@@ -201,9 +267,10 @@ struct Segment {
 
     void commit(const Config& config) {
         for (const auto& track : tracks)
-            if (track.ticks != accepted) throw std::runtime_error("Accepted and encoded ticks differ");
-        manifest.accepted_sets = manifest.written_sets = accepted.size();
-        manifest.video_empty = accepted.empty();
+            if (track.ticks != track.expected)
+                throw std::runtime_error("Accepted and encoded ticks differ");
+        manifest.written_sets = manifest.accepted_sets;
+        manifest.video_empty = manifest.accepted_sets == 0;
         auto& files = manifest.files;
         files.push_back(sets.close(manifest.expected_sets));
         files.push_back(frames.close(frame_count));
@@ -212,12 +279,15 @@ struct Segment {
             auto& track = tracks[i];
             if (track.video) files.push_back(track.video->close(track.ticks.size(), i));
         }
-        Output metadata(part / "manifest.json");
+        space.refresh();
+        Output metadata(part / "manifest.json", space);
         metadata.append(manifest_json(manifest, config));
         metadata.close(1);
         const auto final = part.parent_path() / part.stem();
         if (fs::exists(final)) throw std::runtime_error("Segment already exists");
+        fsync_directory(part);
         fs::rename(part, final);
+        fsync_directory(final.parent_path());
         manifest.complete = true;
     }
 };
@@ -229,6 +299,7 @@ struct SegmentWriter::Impl {
     CommitHandler on_commit;
     SegmentClock clock;
     fs::path directory;
+    SpaceBudget space;
     std::map<std::uint64_t, Segment> active;
     // Encoder slots first, followed by assembler and sensor. No value means
     // even segment zero can still receive data from this producer.
@@ -239,13 +310,15 @@ struct SegmentWriter::Impl {
     Impl(const Config& settings, RunInfo origin, CommitHandler callback)
         : config(settings), run(std::move(origin)), on_commit(std::move(callback)),
           clock(config.segment_ns), directory(config.out / ("run_" + run.run_id)),
-          through(config.sources.size() + 2) {
-        if (config.sources.empty() || run.run_id.empty() ||
+          space(directory, config.min_free_bytes), through(config.sources.size() + 2) {
+        if (config.sources.empty() || config.sources.size() > std::numeric_limits<std::uint64_t>::digits ||
+            run.run_id.empty() ||
             run.run_id.find_first_of("/\\") != std::string::npos ||
             std::any_of(run.run_id.begin(), run.run_id.end(), [](unsigned char c) { return c < 32; }))
             throw std::invalid_argument("Invalid run ID or channel count");
         fs::create_directories(config.out);
         if (!fs::create_directory(directory)) throw std::runtime_error("Run already exists");
+        fsync_directory(directory.parent_path());
     }
 
     std::size_t slot(Producer producer, std::size_t channel = 0) const {
@@ -256,30 +329,20 @@ struct SegmentWriter::Impl {
         return channel;
     }
 
-    void check_space(std::uint64_t bytes) const {
-        const auto available = fs::space(directory).available;
-        if (available == std::uintmax_t(-1) || available < bytes ||
-            available - bytes < config.min_free_bytes)
-            throw std::runtime_error("Insufficient space in " + directory.string());
-    }
-
-    Segment& segment(std::size_t producer, std::uint64_t id, std::uint64_t bytes = 0) {
+    Segment& segment(std::size_t producer, std::uint64_t id) {
         auto& done = through.at(producer);
         if (done && *done >= id) throw std::runtime_error("Data after segment watermark");
         if (id != 0) done = id - 1;
         const auto limit = std::numeric_limits<std::int64_t>::max() / config.segment_ns;
         if (id >= static_cast<std::uint64_t>(limit)) throw std::overflow_error("Segment range");
         const auto existing = active.find(id);
-        if (existing != active.end()) {
-            if (bytes) check_space(bytes);
-            return existing->second;
-        }
+        if (existing != active.end()) return existing->second;
         auto name = stream();
         name << "segment_" << std::setw(3) << std::setfill('0') << id << ".part";
         const auto path = directory / name.str();
         if (!fs::create_directory(path)) throw std::runtime_error("Segment part already exists");
-        check_space(bytes);
-        return active.try_emplace(id, path, config, run, id).first->second;
+        space.refresh();
+        return active.try_emplace(id, path, config, run, id, space).first->second;
     }
 
     void receive(const SegmentDone& marker) {
@@ -287,11 +350,11 @@ struct SegmentWriter::Impl {
         if (!done || *done < marker.segment_id) done = marker.segment_id;
     }
     void receive(const AccessUnit& unit) {
-        segment(slot(Producer::Encoder, unit.info.channel), unit.segment_id, unit.bytes.size())
+        segment(slot(Producer::Encoder, unit.info.channel), unit.segment_id)
             .add(unit, config);
     }
     void receive(const SetRecord& set) {
-        segment(slot(Producer::Assembler), set.segment_id).add(set);
+        segment(slot(Producer::Assembler), set.segment_id).add(set, config.drop_policy);
     }
     void receive(const SensorSample& sample) {
         if (sample.sample_ns >= 0)
@@ -305,7 +368,6 @@ struct SegmentWriter::Impl {
             if (!final && !std::all_of(through.begin(), through.end(), [id](const auto& mark) {
                     return mark && *mark >= id;
                 })) return;
-            check_space(0);
             first->second.commit(config);
             auto committed = active.extract(first);
             if (on_commit) on_commit(committed.mapped().manifest);

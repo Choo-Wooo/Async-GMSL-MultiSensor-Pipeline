@@ -103,8 +103,11 @@ VideoSourceConfig source_config(const Json& j, std::size_t channel) {
 }
 
 void network_config(const Json& j, NetworkConfig& n) {
-    fields(j, {"enabled", "http_url", "mqtt_host", "mqtt_port", "tls"});
+    fields(j, {"enabled", "http_url", "mqtt_host", "mqtt_port", "tls",
+               "remote_control_enabled", "require_target_collector_id"});
     read(j, "enabled", n.enabled);
+    read(j, "remote_control_enabled", n.remote_control_enabled);
+    read(j, "require_target_collector_id", n.require_target_collector_id);
     read(j, "http_url", n.http_url);
     read(j, "mqtt_host", n.mqtt_host);
     read(j, "mqtt_port", n.mqtt_port);
@@ -134,18 +137,25 @@ std::unique_ptr<IVideoSource> make_source(VideoConfig video, const VideoSourceCo
 }
 } // namespace
 
+DropPolicy parse_drop_policy(const std::string& value) {
+    if (value == "strict") return DropPolicy::StrictAllChannels;
+    if (value == "preserve") return DropPolicy::PreserveAvailable;
+    throw std::invalid_argument("unknown drop policy");
+}
+
 Config load_config(const std::filesystem::path& path) {
     std::ifstream input(path);
     if (!input) throw std::invalid_argument("cannot open configuration");
     const auto j = Json::parse(input);
     fields(j, {"collector_id", "out", "idle", "max_sets", "segment_sec", "codec", "queue_depth",
                "pool_slots", "storage_capacity", "min_free_bytes", "prefetch_ms", "video", "sources",
-               "sensor", "sensor_hz", "network", "queue_mode", "status_batch_ms"});
+               "sensor", "sensor_hz", "network", "queue_mode", "status_batch_ms", "drop_policy"});
     Config c;
     read(j, "collector_id", c.collector_id);
     read(j, "out", c.out);
     read(j, "idle", c.idle);
     read(j, "queue_depth", c.queue_depth);
+    if (j.contains("drop_policy")) c.drop_policy = parse_drop_policy(j.at("drop_policy").get<std::string>());
     if (j.contains("queue_mode")) {
         const auto& mode = j.at("queue_mode");
         if (mode == "mutex") c.queue_mode = QueueMode::Mutex;

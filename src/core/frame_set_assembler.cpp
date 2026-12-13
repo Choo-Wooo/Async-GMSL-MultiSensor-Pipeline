@@ -5,6 +5,22 @@
 #include <stdexcept>
 
 namespace sv {
+namespace {
+struct TimeRange {
+    std::int64_t first{std::numeric_limits<std::int64_t>::max()};
+    std::int64_t last{std::numeric_limits<std::int64_t>::min()};
+
+    void add(std::int64_t time) {
+        first = std::min(first, time);
+        last = std::max(last, time);
+    }
+    std::int64_t spread() const {
+        if (first < 0 && last > std::numeric_limits<std::int64_t>::max() + first)
+            throw std::overflow_error("timestamp range exceeds nanoseconds");
+        return last - first;
+    }
+};
+} // namespace
 
 SourceTraits common_traits(const std::vector<SourceTraits>& sources) {
     if (sources.empty()) throw std::invalid_argument("no sources");
@@ -33,8 +49,9 @@ SourceTraits common_traits(const std::vector<SourceTraits>& sources) {
     return result;
 }
 
-FrameSetAssembler::FrameSetAssembler(std::size_t channels, std::int64_t limit)
-    : channels_(channels), max_offset_ns_(limit) {
+FrameSetAssembler::FrameSetAssembler(std::size_t channels, std::int64_t limit,
+                                     SyncBasis basis, DropPolicy policy)
+    : channels_(channels), max_offset_ns_(limit), basis_(basis), policy_(policy) {
     if (!channels || channels > 64 || limit < 0) throw std::invalid_argument("invalid assembler");
 }
 
@@ -49,8 +66,10 @@ AssembledSet FrameSetAssembler::assemble(std::uint64_t tick, std::uint64_t segme
     record.target_ns = target_ns;
     record.channels.resize(channels_);
     bool timeout = false;
-    auto earliest = std::numeric_limits<std::int64_t>::max();
-    auto latest = std::numeric_limits<std::int64_t>::min();
+    const bool preserve = policy_ == DropPolicy::PreserveAvailable;
+    bool use_hardware = basis_ == SyncBasis::Hardware;
+    TimeRange published, hardware;
+    std::size_t available = 0;
     for (std::size_t i = 0; i < channels_; ++i) {
         auto& info = record.channels[i];
         auto& input = inputs[i];
@@ -69,21 +88,27 @@ AssembledSet FrameSetAssembler::assemble(std::uint64_t tick, std::uint64_t segme
         }
         info.channel = i;
         info.set_id = tick;
-        if (info.publish_ns) {
-            earliest = std::min(earliest, *info.publish_ns);
-            latest = std::max(latest, *info.publish_ns);
-        } else {
+        if (!info.publish_ns || (preserve && *info.publish_ns > deadline_ns)) {
             record.missing_mask |= std::uint64_t{1} << i;
+            continue;
         }
+        ++available;
+        published.add(*info.publish_ns);
+        if (info.hardware_time) hardware.add(*info.hardware_time);
+        else use_hardware = false;
     }
-    if (latest > target_ns) record.lateness_ns = latest - target_ns;
-    if (!record.missing_mask) record.offset_ns = latest - earliest;
-    if (timeout) record.drop_reason = DropReason::Timeout;
-    else if (record.missing_mask) record.drop_reason = DropReason::Missing;
+    if (published.last > target_ns) record.lateness_ns = TimeRange{target_ns, published.last}.spread();
+    // Partial sets are accepted once. Only unmasked channels have an encode job.
+    const bool partial = preserve && available != 0;
+    if (!record.missing_mask || partial)
+        record.offset_ns = use_hardware ? hardware.spread() : published.spread();
+    if (timeout && !partial) record.drop_reason = DropReason::Timeout;
+    else if (record.missing_mask && !partial) record.drop_reason = DropReason::Missing;
     else if (*record.offset_ns > max_offset_ns_) record.drop_reason = DropReason::Offset;
     else {
-        result.jobs.reserve(channels_);
+        result.jobs.reserve(available);
         for (std::size_t i = 0; i < channels_; ++i) {
+            if (record.missing_mask & (std::uint64_t{1} << i)) continue;
             auto& frame = std::get<PreparedFrame>(*inputs[i]);
             frame.info.channel = i;
             frame.info.set_id = tick;

@@ -115,20 +115,29 @@ struct Controller::Impl {
         transition(CollectorState::Idle);
     }
 
-    void process(const Command& command) {
+    std::string execute(const Command& command) {
+        if (command.target_collector_id && *command.target_collector_id != board.snapshot().collector_id) {
+            return "ignored_target_collector";
+        }
+        if (!command.target_collector_id && config.network.require_target_collector_id) {
+            return "rejected_missing_target_collector";
+        }
         const auto entry = seen.emplace(command.command_id, command);
         const auto& first = entry.first->second;
-        std::string result;
         if (!entry.second) {
-            result = first.action == command.action && first.target_boot_seq == command.target_boot_seq
-                   ? "duplicate" : "conflict";
-        } else if (command.target_boot_seq && *command.target_boot_seq != board.snapshot().boot_seq) {
-            result = "boot_mismatch";
-        } else {
-            if (command.action == Action::Start) start();
-            else stop();
-            result = state == CollectorState::Failed ? "failed" : "ok";
+            return first.action == command.action && first.target_boot_seq == command.target_boot_seq &&
+                   first.target_collector_id == command.target_collector_id ? "duplicate" : "conflict";
         }
+        if (command.target_boot_seq && *command.target_boot_seq != board.snapshot().boot_seq) {
+            return "boot_mismatch";
+        }
+        if (command.action == Action::Start) start();
+        else stop();
+        return state == CollectorState::Failed ? "failed" : "ok";
+    }
+
+    void process(const Command& command) {
+        const auto result = execute(command);
         board.update([&command, &result](StatusSnapshot& s) {
             s.last_command_id = command.command_id;
             s.last_command_result = result;
@@ -151,7 +160,8 @@ void Controller::stop() { impl_->stop(); }
 CollectorState Controller::state() const { return impl_->state; }
 
 bool Controller::submit(Command command) {
-    return !command.command_id.empty() && impl_->commands.try_push(std::move(command));
+    return impl_->config.network.remote_control_enabled && !command.command_id.empty() &&
+           impl_->commands.try_push(std::move(command));
 }
 
 void Controller::poll() {

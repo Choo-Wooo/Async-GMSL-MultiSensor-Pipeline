@@ -34,9 +34,11 @@ constexpr char usage[] = R"(sv_recorder [--config FILE] [--validate-only] [--hel
   --decoder-threads N (default 1) --x264-threads N --opencv-threads N
   --queue-depth N --pool-slots N
   --queue-mode mutex|spsc (default mutex, JSON queue_mode)
+  --drop-policy strict|preserve (default strict, JSON drop_policy)
   --status-batch-ms N (default 50, 0 publishes every tick, JSON status_batch_ms)
   --sensor-csv FILE --seed N
   --idle --no-network --http-url URL --mqtt-host HOST --mqtt-port PORT
+  --disable-remote-control --require-target-id
 )";
 
 template<class T>
@@ -109,6 +111,8 @@ Config options(int argc, char** argv, bool& validate_only) {
         if (key == "--loop") { sources.loop = true; continue; }
         if (key == "--idle") { c.idle = true; continue; }
         if (key == "--no-network") { c.network.enabled = false; continue; }
+        if (key == "--disable-remote-control") { c.network.remote_control_enabled = false; continue; }
+        if (key == "--require-target-id") { c.network.require_target_collector_id = true; continue; }
         if (++i >= argc) throw std::invalid_argument("missing option value");
         const std::string value = argv[i];
         if (value.empty() || value.rfind("--", 0) == 0) throw std::invalid_argument("missing value");
@@ -144,6 +148,7 @@ Config options(int argc, char** argv, bool& validate_only) {
         } else if (key == "--x264-threads") v.x264_threads = number<int>(value);
         else if (key == "--opencv-threads") v.opencv_threads = number<int>(value);
         else if (key == "--queue-depth") c.queue_depth = number<std::size_t>(value);
+        else if (key == "--drop-policy") c.drop_policy = parse_drop_policy(value);
         else if (key == "--queue-mode") {
             if (value == "mutex") c.queue_mode = QueueMode::Mutex;
             else if (value == "spsc") c.queue_mode = QueueMode::LockFreeSpsc;
@@ -194,6 +199,7 @@ std::uint64_t next_boot(const std::filesystem::path& out, UtcTime now) {
         throw std::runtime_error("cannot persist boot sequence");
     }
     std::filesystem::rename(temp, path);
+    if (::fsync(dir) != 0) throw std::runtime_error("cannot persist boot sequence rename");
     return next;
 }
 

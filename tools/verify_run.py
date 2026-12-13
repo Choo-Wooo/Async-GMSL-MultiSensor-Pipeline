@@ -26,7 +26,8 @@ Hard checks (status ``FAIL``, exit 1):
   -map 0:v:0 -f null -`` (exit 0, empty stderr);
 * three-way content check: decoded barcode == ground truth for the tick ==
   ``frames.csv`` (channel, source_seq, set_id order) == ``sets.csv`` accepted
-  column for every channel; duplicates/regressions fail; zero verified frames
+  column for every channel, excluding masked ticks only for preserve runs.
+  Duplicates/regressions fail. Zero verified frames
   fail;
 * every ``sets.csv`` row recomputed from raw ``publish_ns`` in integer ns
   (offset = max - min over complete observations, 2,000,000 ns passes,
@@ -240,6 +241,16 @@ class Segment:
     summary: Dict[str, Any] = field(default_factory=dict)
     usable: bool = True
 
+    @property
+    def preserve(self) -> bool:
+        return self.manifest.get("drop_policy") == "preserve"
+
+    def expected_ticks(self, channel: int) -> List[int]:
+        if not self.preserve:
+            return self.accepted_ids
+        return [row.set_id for row in self.sets
+                if row.verdict == "accepted" and not (row.mask & (1 << channel))]
+
 
 # --------------------------------------------------------------------------- #
 # Verifier
@@ -322,6 +333,8 @@ class RunVerifier:
             return
         if m["schema_version"] != 1:
             self.r.fail("manifest", f"schema_version {m['schema_version']} != 1", s.name)
+        if m.get("drop_policy", "strict") not in ("strict", "preserve"):
+            self.r.fail("manifest", "invalid drop_policy", s.name)
         if m["complete"] is not True:
             self.r.fail("manifest", "complete is not true", s.name)
         if s.seg_id >= 0 and m["segment_id"] != s.seg_id:
@@ -387,7 +400,8 @@ class RunVerifier:
                 self.r.fail("files", f"required file {req} missing", s.name)
         ext = ".yuv" if self.o.raw_mode else ".h264"
         chan_files = sorted(p for p in present if re.fullmatch(r"channel_\d+\.(h264|yuv)", p))
-        expected = [f"channel_{c}{ext}" for c in range(s.channels)]
+        expected = [f"channel_{c}{ext}" for c in range(s.channels)
+                    if not s.preserve or s.expected_ticks(c)]
         if s.video_empty:
             if chan_files:
                 self.r.fail("files", f"video_empty segment contains channel files {chan_files}", s.name)
@@ -441,14 +455,19 @@ class RunVerifier:
             if row.mask < 0 or row.mask > full:
                 self.r.fail("sync_recompute", f"{tag}: missing_mask {row.mask} out of range", s.name)
             present = [p for c, p in enumerate(row.publish) if p is not None and not (row.mask >> c) & 1]
-            complete = row.mask == 0 and len(present) == s.channels
+            evaluable = row.mask == 0 and len(present) == s.channels
+            if s.preserve:
+                for c, pub in enumerate(row.publish):
+                    if bool(row.mask & (1 << c)) != (pub is None or pub > row.target_ns + half_lo):
+                        self.r.fail("sync_recompute", f"{tag}: mask disagrees with channel {c} timing", s.name)
+                evaluable = bool(present)
             if row.mask == 0 and len(present) != s.channels:
                 self.r.fail("sync_recompute", f"{tag}: missing_mask 0 but publish_ns absent", s.name)
-            offset = (max(present) - min(present)) if complete else None
-            if complete and row.offset_ns != offset:
+            offset = (max(present) - min(present)) if evaluable else None
+            if evaluable and row.offset_ns != offset:
                 self.r.fail("sync_recompute",
                             f"{tag}: offset_ns {row.offset_ns} != recomputed max-min {offset}", s.name)
-            if not complete and row.offset_ns is not None:
+            if not evaluable and row.offset_ns is not None:
                 self.r.fail("sync_recompute", f"{tag}: offset_ns set for an incomplete observation", s.name)
             late_lo = any(p > row.target_ns + half_lo for p in present)   # past deadline (floor)
             late_hi = any(p > row.target_ns + half_hi for p in present)   # past deadline (ceil)
@@ -456,7 +475,7 @@ class RunVerifier:
             if row.verdict == "accepted":
                 if row.reason:
                     self.r.fail("sync_recompute", f"{tag}: accepted with drop_reason {row.reason!r}", s.name)
-                if not complete:
+                if not evaluable:
                     self.r.fail("sync_recompute", f"{tag}: accepted but incomplete (mask {row.mask})", s.name)
                 elif offset is not None and offset > MAX_OFFSET_NS:
                     self.r.fail("sync_recompute",
@@ -472,6 +491,8 @@ class RunVerifier:
                 continue
             derived["dropped_sets"] += 1
             derived[row.reason] += 1
+            if s.preserve and present and row.reason in ("timeout", "missing"):
+                self.r.fail("sync_recompute", f"{tag}: dropped despite available channels", s.name)
             if row.reason == "timeout":
                 if row.mask == 0 and not late_lo:
                     self.r.fail("sync_recompute", f"{tag}: timeout but every channel published in time", s.name)
@@ -481,7 +502,7 @@ class RunVerifier:
                 if late_hi:
                     self.r.fail("sync_recompute", f"{tag}: missing but a late publish (timeout has priority)", s.name)
             elif row.reason == "offset":
-                if not complete:
+                if not evaluable:
                     self.r.fail("sync_recompute", f"{tag}: offset drop on incomplete set", s.name)
                 elif offset is not None and offset <= MAX_OFFSET_NS:
                     self.r.fail("sync_recompute",
@@ -489,7 +510,7 @@ class RunVerifier:
                 if late_hi:
                     self.r.fail("sync_recompute", f"{tag}: offset drop but late publish (timeout priority)", s.name)
             elif row.reason == "overload":
-                if not complete or (offset is not None and offset > MAX_OFFSET_NS) or late_hi:
+                if not evaluable or (offset is not None and offset > MAX_OFFSET_NS) or late_hi:
                     self.r.fail("sync_recompute", f"{tag}: overload drop on a set that failed sync", s.name)
                 derived["sync_passed"] += 1
         s.derived = derived
@@ -579,10 +600,11 @@ class RunVerifier:
         for c in range(s.channels):
             rows_c = s.frames.get(c, [])
             ids = [int(r["set_id"]) for r in rows_c]
-            if ids != s.accepted_ids:
+            expected = s.expected_ticks(c)
+            if ids != expected:
                 self.r.fail("frames_sets", f"frames.csv set_ids ({len(ids)}) != sets.csv accepted column "
-                            f"({len(s.accepted_ids)}): first difference at index "
-                            f"{next((k for k, (a, b) in enumerate(zip(ids, s.accepted_ids)) if a != b), min(len(ids), len(s.accepted_ids)))}",
+                            f"({len(expected)}): first difference at index "
+                            f"{next((k for k, (a, b) in enumerate(zip(ids, expected)) if a != b), min(len(ids), len(expected)))}",
                             s.name, c)
             prev_key = None
             for r in rows_c:
@@ -792,9 +814,9 @@ class RunVerifier:
             self._check_manifest(s)
             if not s.usable:
                 continue
-            listed = self._check_files(s)
             self._load_sets(s)
             self._recompute_sets(s)
+            listed = self._check_files(s)
             self._check_accounting(s, listed)
             self._check_mapping(s)
             self._load_frames(s, listed)
@@ -844,6 +866,8 @@ class RunVerifier:
             return
         first = segs[0]
         for s in segs[1:]:
+            if s.preserve != first.preserve:
+                self.r.fail("run_consistency", f"drop_policy differs from {first.name}", s.name)
             for key in ("run_id", "T0_utc", "fps_ratio", "width", "height", "channels"):
                 if s.manifest.get(key) != first.manifest.get(key):
                     self.r.fail("run_consistency", f"manifest {key} differs from {first.name}", s.name)

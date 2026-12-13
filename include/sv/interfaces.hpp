@@ -51,6 +51,7 @@ struct Command {
     std::string command_id{};
     Action action{Action::Start};
     std::optional<std::uint64_t> target_boot_seq{};
+    std::optional<std::string> target_collector_id{};
 };
 using CommandHandler = std::function<void(Command)>;
 

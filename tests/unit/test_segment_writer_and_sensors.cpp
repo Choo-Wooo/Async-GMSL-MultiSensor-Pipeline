@@ -1,4 +1,5 @@
 #include "sv/segment_writer.hpp"
+#include "sv/scope_exit.hpp"
 #include "sv/sensor_sources.hpp"
 
 #include "fake_clock.hpp"
@@ -22,6 +23,7 @@
 #include <regex>
 #include <sstream>
 #include <string>
+#include <unistd.h>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -87,8 +89,10 @@ public:
     explicit Feeder(sv::ISegmentSink& sink) : sink_(sink) {}
 
     void accepted_tick(std::uint64_t tick, std::uint64_t segment, bool keyframe,
-                       const std::vector<std::size_t>& channels_with_units = {0, 1}) {
+                       const std::vector<std::size_t>& channels_with_units = {0, 1},
+                       std::uint64_t missing_mask = 0) {
         sv::SetRecord record;
+        record.missing_mask = missing_mask;
         record.set_id = tick;
         record.segment_id = segment;
         record.target_ns = static_cast<std::int64_t>(tick) * kTickNs;
@@ -186,13 +190,16 @@ protected:
         result.codec = sv::Codec::X264;
         return result;
     }
-    [[nodiscard]] std::unique_ptr<sv::SegmentWriter> make_writer() {
+    [[nodiscard]] std::unique_ptr<sv::SegmentWriter> make_writer(
+        sv::DropPolicy policy = sv::DropPolicy::StrictAllChannels) {
+        auto settings = config();
+        settings.drop_policy = policy;
         sv::RunInfo run;
         run.run_id = "t1";
         run.t0 = sv::TimePoint{} + std::chrono::hours(1);
         run.t0_utc = sv::UtcTime(std::chrono::seconds(sv::test::kFakeUtcEpochSeconds));
         return std::make_unique<sv::SegmentWriter>(
-            config(), run, [this](const sv::SegmentManifest& manifest) { commits_.push_back(manifest); });
+            settings, run, [this](const sv::SegmentManifest& manifest) { commits_.push_back(manifest); });
     }
 
     void expect_byte_ranges_cover_channel_files(const fs::path& dir) {
@@ -292,6 +299,108 @@ TEST_F(SegmentWriterTest, WatermarksCommitSegmentAtomically) {
     EXPECT_EQ(commits_.size(), 1U);
     EXPECT_FALSE(fs::exists(segment(1)));
     EXPECT_EQ(sv::SegmentWriter::count_incomplete(out()), 0U);
+}
+
+TEST_F(SegmentWriterTest, CommitCallbackSeesFinalManifestAndClosedFiles) {
+    SV_SPEC("REQ-3.3", "INV-5", "확정 콜백에서 최종 파일 확인",
+            "두 채널 영상과 센서 표본", "finish 호출", "콜백에서 완성된 파일과 크기 확인");
+    sv::RunInfo run{};
+    run.run_id = "t1";
+    sv::SegmentWriter writer(config(), run, [this](const sv::SegmentManifest& manifest) {
+        EXPECT_TRUE(manifest.complete);
+        EXPECT_FALSE(fs::exists(segment(0, true)));
+        const auto json = text_of(segment(0) / "manifest.json");
+        EXPECT_TRUE(json_has(json, "complete", "true"));
+        EXPECT_EQ(json.find("drop_policy"), std::string::npos);
+        ASSERT_EQ(manifest.files.size(), 5U);
+        for (const auto& file : manifest.files)
+            EXPECT_EQ(fs::file_size(segment(0) / file.path), file.bytes);
+        commits_.push_back(manifest);
+    });
+    Feeder(writer).accepted_tick(0, 0, true);
+    writer.finish();
+    EXPECT_EQ(commits_.size(), 1U);
+}
+
+TEST_F(SegmentWriterTest, UnreadablePartDirectoryBlocksSyncAndPublication) {
+    SV_SPEC("REQ-3.3", "INV-5", "임시 디렉터리 동기화 실패",
+            "임시 디렉터리 읽기 권한 제거", "finish 호출", "공개와 콜백 차단");
+    auto writer = make_writer();
+    Feeder(*writer).accepted_tick(0, 0, true);
+    const auto part = segment(0, true);
+    const auto original = fs::status(part).permissions();
+    sv::ScopeExit restore([&] {
+        std::error_code ignored;
+        fs::permissions(part, original, ignored);
+    });
+    // Keep write and search permissions so creating the manifest still succeeds.
+    fs::permissions(part, fs::perms::owner_write | fs::perms::owner_exec);
+    if (::access(part.c_str(), R_OK) == 0) GTEST_SKIP() << "Directory permissions bypassed";
+    EXPECT_THROW(writer->finish(), fs::filesystem_error);
+    EXPECT_TRUE(fs::exists(part / "manifest.json"));
+    EXPECT_FALSE(fs::exists(segment(0)));
+    EXPECT_TRUE(commits_.empty());
+}
+
+TEST_F(SegmentWriterTest, StrictStillRequiresEveryTrackForAcceptedTicks) {
+    SV_SPEC("REQ-3.3", "INV-1,INV-5", "기본 정책의 부분 세트 거부",
+            "누락 표시한 채널 영상 없음", "finish 호출", "확정 차단");
+    auto writer = make_writer();
+    Feeder(*writer).accepted_tick(0, 0, true, {0}, 2);
+    EXPECT_THROW(writer->finish(), std::runtime_error);
+    EXPECT_TRUE(commits_.empty());
+    EXPECT_FALSE(fs::exists(segment(0)));
+}
+
+TEST_F(SegmentWriterTest, PreserveCountsPartialSetsOnceAndIndexesOnlyAvailableTracks) {
+    SV_SPEC("REQ-3.3", "INV-1,INV-5", "부분 세트의 채널별 기록",
+            "채널별 누락과 전체 세트 혼합", "구간 확정", "세트별 한 번 집계하고 가용 채널만 기록");
+    auto writer = make_writer(sv::DropPolicy::PreserveAvailable);
+    Feeder feed(*writer);
+    feed.accepted_tick(0, 0, true, {0}, 2);
+    feed.accepted_tick(1, 0, true, {1}, 1);
+    feed.accepted_tick(2, 0, false);
+    feed.dropped_tick(3, 0, sv::DropReason::Offset);
+    writer->finish();
+    ASSERT_EQ(commits_.size(), 1U);
+    EXPECT_EQ(commits_[0].expected_sets, 4U);
+    EXPECT_EQ(commits_[0].accepted_sets, 3U);
+    EXPECT_EQ(commits_[0].written_sets, 3U);
+    EXPECT_FALSE(commits_[0].video_empty);
+    const auto json = text_of(segment(0) / "manifest.json");
+    EXPECT_TRUE(json_has(json, "drop_policy", "\"preserve\""));
+    EXPECT_TRUE(json_has(json, "dropped_sets", "1"));
+    const auto sets = sv::test::read_lines(segment(0) / "sets.csv");
+    ASSERT_EQ(sets.size(), 5U);
+    const auto row = sv::test::split_csv(sets[1]);
+    ASSERT_EQ(row.size(), 15U);
+    EXPECT_EQ(row[10], "2");
+    EXPECT_EQ(row[13], "accepted");
+    EXPECT_TRUE(row[14].empty());
+    EXPECT_EQ(sv::test::read_lines(segment(0) / "frames.csv").size(), 5U);
+    expect_byte_ranges_cover_channel_files(segment(0));
+}
+
+TEST_F(SegmentWriterTest, PreserveRejectsEncodedMissingChannel) {
+    SV_SPEC("REQ-3.3", "INV-1,INV-5", "누락 채널의 영상 거부",
+            "누락 표시한 채널도 인코딩", "finish 호출", "확정 차단");
+    auto writer = make_writer(sv::DropPolicy::PreserveAvailable);
+    Feeder(*writer).accepted_tick(0, 0, true, {0, 1}, 2);
+    EXPECT_THROW(writer->finish(), std::runtime_error);
+    EXPECT_TRUE(commits_.empty());
+    EXPECT_FALSE(fs::exists(segment(0)));
+}
+
+TEST_F(SegmentWriterTest, PreserveRejectsSwappedTicksWithEqualTrackCounts) {
+    SV_SPEC("REQ-3.3", "INV-1,INV-5", "채널별 틱 불일치 거부",
+            "두 채널의 틱만 교환", "finish 호출", "개수가 같아도 확정 차단");
+    auto writer = make_writer(sv::DropPolicy::PreserveAvailable);
+    Feeder feed(*writer);
+    feed.accepted_tick(0, 0, true, {1}, 2);
+    feed.accepted_tick(1, 0, true, {0}, 1);
+    EXPECT_THROW(writer->finish(), std::runtime_error);
+    EXPECT_TRUE(commits_.empty());
+    EXPECT_FALSE(fs::exists(segment(0)));
 }
 
 TEST_F(SegmentWriterTest, FinishCommitsShortLastSegment) {

@@ -17,6 +17,7 @@ void check(int rc) {
 
 struct CallbackContext {
     CommandHandler enqueue;
+    std::string scoped_control;
     std::atomic<bool> accepting{false};
     std::atomic<bool> connected{false};
     std::mutex mutex;
@@ -28,7 +29,9 @@ void on_connect(mosquitto* client, void* data, int rc) noexcept {
     auto& ctx = *static_cast<CallbackContext*>(data);
     std::lock_guard<std::mutex> lock(ctx.mutex);
     if (rc || !ctx.accepting) return;
-    if (mosquitto_subscribe(client, nullptr, control, 1) == MOSQ_ERR_SUCCESS) {
+    if (!ctx.enqueue ||
+        (mosquitto_subscribe(client, nullptr, control, 1) == MOSQ_ERR_SUCCESS &&
+         mosquitto_subscribe(client, nullptr, ctx.scoped_control.c_str(), 1) == MOSQ_ERR_SUCCESS)) {
         ctx.connected = true;
         mosquitto_publish(client, nullptr, availability, 6, "online", 1, true);
     }
@@ -52,7 +55,8 @@ void on_publish(mosquitto*, void* data, int id) noexcept {
 void on_message(mosquitto*, void* data, const mosquitto_message* message) noexcept {
     auto& ctx = *static_cast<CallbackContext*>(data);
     if (!ctx.accepting || !message || message->retain || !message->payload ||
-        message->payloadlen <= 0 || std::strcmp(message->topic, control) != 0) return;
+        message->payloadlen <= 0 ||
+        (std::strcmp(message->topic, control) != 0 && ctx.scoped_control != message->topic)) return;
     try {
         const std::string payload(static_cast<const char*>(message->payload),
                                   static_cast<std::size_t>(message->payloadlen));
@@ -69,13 +73,17 @@ public:
     ~MqttClient() override { stop(); }
 
     void start(CommandHandler handler) override {
-        if (client_ || !handler) throw std::logic_error("invalid MQTT start");
+        if (client_ || (config_.remote_control_enabled && !handler)) throw std::logic_error("invalid MQTT start");
         Handle client(mosquitto_new(id_.c_str(), true, &context_), mosquitto_destroy);
         if (!client) throw std::runtime_error("MQTT initialization failed");
         auto* m = client.get();
         mosquitto_connect_callback_set(m, on_connect);
         mosquitto_disconnect_callback_set(m, on_disconnect);
-        mosquitto_message_callback_set(m, on_message);
+        if (config_.remote_control_enabled) {
+            context_.scoped_control = "video/" + id_ + "/control";
+            context_.enqueue = std::move(handler);
+            mosquitto_message_callback_set(m, on_message);
+        }
         mosquitto_publish_callback_set(m, on_publish);
         check(mosquitto_will_set(m, availability, 7, "offline", 1, true));
         check(mosquitto_reconnect_delay_set(m, 1, 5, true));
@@ -86,7 +94,6 @@ public:
                                     tls.cert_file.empty() ? nullptr : tls.cert_file.c_str(),
                                     tls.key_file.empty() ? nullptr : tls.key_file.c_str(), nullptr));
         }
-        context_.enqueue = std::move(handler);
         context_.accepting = true;
         context_.offline_id = 0;
         const int rc = mosquitto_connect_async(m, config_.mqtt_host.c_str(), config_.mqtt_port, 20);
